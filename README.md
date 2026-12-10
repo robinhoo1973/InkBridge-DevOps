@@ -6,7 +6,7 @@ InkBridge 的专用 CI 仓库。产品代码不在这里。
 
 | Workflow | Guest | Runner |
 |---|---|---|
-| `e2e-linux.yml` | Ubuntu 24.04 GUI | Linux x64 + KVM |
+| `e2e-linux.yml` | Debian 13 minimal + XFCE | Linux x64 + KVM |
 | `e2e-windows.yml` | Windows 11 Evaluation GUI | Linux x64 + KVM |
 | `e2e-macos.yml` | macOS (Tart / Apple Virtualization) | Apple Silicon Mac |
 

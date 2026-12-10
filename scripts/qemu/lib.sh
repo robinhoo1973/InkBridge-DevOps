@@ -217,6 +217,14 @@ sha256_file() {
   fi
 }
 
+sha512_file() {
+  if command -v sha512sum >/dev/null 2>&1; then
+    sha512sum "$1" | awk '{print $1}'
+  else
+    shasum -a 512 "$1" | awk '{print $1}'
+  fi
+}
+
 write_metadata() {
   local os=$1 version=$2 golden=$3
   local sha created revision

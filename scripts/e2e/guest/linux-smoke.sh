@@ -9,17 +9,15 @@ ONLINE=${ONLINE:-false}
 WEREAD_CONFIG_DIR=${WEREAD_CONFIG_DIR:-}
 STATE=${STATE_DIR:-/tmp/ib-e2e-state}
 LOG=/tmp/ib-e2e-app.log
-DISPLAY_NUM=:99
+DISPLAY_NUM=${DISPLAY_NUM:-:0}
 export DISPLAY=$DISPLAY_NUM
 fail=0
 app_pid=""
-xvfb_pid=""
 
 emit() { printf 'E2E_STEP %s %s %s\n' "$1" "$2" "${3:-}"; }
 
 cleanup() {
   [ -n "$app_pid" ] && kill "$app_pid" 2>/dev/null || true
-  [ -n "$xvfb_pid" ] && kill "$xvfb_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
 
@@ -34,16 +32,15 @@ run_case() {
   esac
 }
 
-ensure_xvfb() {
-  if ! xdpyinfo -display "$DISPLAY_NUM" >/dev/null 2>&1; then
-    Xvfb "$DISPLAY_NUM" -screen 0 1440x900x24 >/tmp/ib-e2e-xvfb.log 2>&1 &
-    xvfb_pid=$!
-    for _ in $(seq 1 30); do
-      xdpyinfo -display "$DISPLAY_NUM" >/dev/null 2>&1 && return 0
-      sleep 1
-    done
-    return 1
-  fi
+ensure_display() {
+  for _ in $(seq 1 120); do
+    if xdpyinfo -display "$DISPLAY_NUM" >/dev/null 2>&1; then
+      xhost +local: >/dev/null 2>&1 || true
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
 }
 
 wait_window() {
@@ -89,7 +86,7 @@ case_install() {
 }
 
 case_launch() {
-  ensure_xvfb || return 1
+  ensure_display || return 1
   start_app -local-only
 }
 
@@ -109,7 +106,7 @@ case_session() {
   if [ "$ONLINE" != "true" ]; then
     return 2
   fi
-  ensure_xvfb || return 1
+  ensure_display || return 1
   stop_app
   WEREAD_CONFIG_DIR="$WEREAD_CONFIG_DIR" start_app
   sleep 8

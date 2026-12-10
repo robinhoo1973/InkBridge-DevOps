@@ -115,10 +115,13 @@ never mutated.
 
 ### Linux
 
-- Downloads the official Ubuntu 24.04 cloud image and verifies `SHA256SUMS`.
+- Downloads the official Debian 13 genericcloud image and verifies
+  `SHA512SUMS`.
 - Creates a NoCloud seed ISO with cloud-init.
-- Boots, waits for SSH, installs Xvfb, Openbox, CJK fonts, GL/ImageMagick and
-  build headers.
+- Boots, waits for SSH, installs a minimal XFCE desktop with LightDM
+  autologin, CJK fonts, GL/ImageMagick and xdotool.
+- Enables `xhost +local:` at XFCE startup so the SSH test driver can open
+  windows on `:0`.
 - Shuts down, compresses the disk to `golden.qcow2`.
 
 ### Windows
@@ -135,6 +138,16 @@ never mutated.
 
 The first Windows install is the slow path (20-60 minutes). Later runs restore
 the cache and boot in a few minutes.
+
+Do not use WinPE or third-party "mini Windows" ISOs for this suite:
+
+- WinPE is a deployment environment, not a full Windows desktop. It lacks the
+  normal installer, shell, tray, browser authentication and persistent user
+  session that InkBridge exercises.
+- Third-party "mini Windows" images are unofficial, frequently unlicensed and
+  not representative of a supported Windows install.
+- If a smaller official image is needed, use the official Windows 11 Enterprise
+  LTSC Evaluation ISO and point `WINDOWS_ISO_URL` at it.
 
 ### macOS
 
