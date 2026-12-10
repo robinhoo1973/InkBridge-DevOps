@@ -1,0 +1,100 @@
+name: e2e-triage
+
+on:
+  workflow_run:
+    workflows: [e2e-linux, e2e-windows, e2e-macos]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Map OS and artifact
+        id: map
+        run: |
+          set -euo pipefail
+          case "${{ github.event.workflow_run.name }}" in
+            e2e-linux)
+              echo "os=linux" >>"$GITHUB_OUTPUT"
+              echo "artifact=e2e-linux-report" >>"$GITHUB_OUTPUT"
+              ;;
+            e2e-windows)
+              echo "os=windows" >>"$GITHUB_OUTPUT"
+              echo "artifact=e2e-windows-report" >>"$GITHUB_OUTPUT"
+              ;;
+            e2e-macos)
+              echo "os=macos" >>"$GITHUB_OUTPUT"
+              echo "artifact=e2e-macos-report" >>"$GITHUB_OUTPUT"
+              ;;
+            *)
+              echo "unknown workflow: ${{ github.event.workflow_run.name }}" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Download report artifact
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p report
+          gh run download "${{ github.event.workflow_run.id }}" \
+            --repo "${{ github.repository }}" \
+            --name "${{ steps.map.outputs.artifact }}" \
+            --dir report
+
+      - name: Summarize report
+        run: |
+          set -euo pipefail
+          if [ -f report/results.json ]; then
+            jq -r '
+              "verdict=\(.verdict) reason=\(.reason)",
+              "phases:",
+              (.phases[] | "- \(.name): \(.status) \(.detail)"),
+              "cases:",
+              (.cases[]? | "- \(.name): \(.status) \(.detail)")
+            ' report/results.json >summary.txt
+          else
+            echo "No report artifact was downloaded." >summary.txt
+          fi
+          cat summary.txt
+
+      - name: Create failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          OS: ${{ steps.map.outputs.os }}
+        run: |
+          set -euo pipefail
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "$RUN_ID in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "issue already exists: #$existing"
+            exit 0
+          fi
+          {
+            echo "E2E failure: **$OS**"
+            echo
+            echo "- Run: $RUN_URL"
+            echo "- Commit: \`$SHA\`"
+            echo "- Branch: \`$BRANCH\`"
+            echo
+            echo '```'
+            cat summary.txt
+            echo '```'
+            echo
+            echo "Agent handoff: classify as infra/session/fixture/product before changing code."
+          } >body.md
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "[e2e:$OS] failure run $RUN_ID" \
+            --body-file body.md

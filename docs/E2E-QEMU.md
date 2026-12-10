@@ -237,6 +237,7 @@ Repository variables:
 |---|---|
 | `E2E_STATE_ROOT` | Persistent root for cache, work, and reports; default `$HOME/.cache/inkbridge-e2e` |
 | `QEMU_CACHE_ROOT` | Override the cache path only |
+| `QEMU_CACHE_COMPRESS` | `1` compresses golden qcow2; default `0` for faster boots |
 | `TART_BASE_IMAGE` | macOS base image, default `ghcr.io/cirruslabs/macos-sonoma-base:latest` |
 | `WINDOWS_IMAGE_INDEX` | Windows WIM index, default `1` (Enterprise/LTSC Evaluation) |
 

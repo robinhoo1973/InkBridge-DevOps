@@ -83,8 +83,13 @@ case "$CMD" in
     [ -f "$SRC" ] || die "disk not found: $SRC"
     golden="$(os_cache_dir)/golden.qcow2"
     tmp="${golden}.tmp"
-    log "compressing $SRC -> $tmp"
-    qemu-img convert -p -O qcow2 -c "$SRC" "$tmp"
+    if [ "${QEMU_CACHE_COMPRESS:-0}" = "1" ]; then
+      log "compressing $SRC -> $tmp"
+      qemu-img convert -p -O qcow2 -c "$SRC" "$tmp"
+    else
+      log "writing uncompressed golden $tmp (faster boot)"
+      qemu-img convert -p -O qcow2 "$SRC" "$tmp"
+    fi
     mv "$tmp" "$golden"
     write_metadata "$OS_FAMILY" "${QEMU_OS_VERSION:-qemu:${SRC}}" "$golden"
     phase cache PASS "golden qcow2 saved"
