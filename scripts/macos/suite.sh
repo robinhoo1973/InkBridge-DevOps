@@ -32,7 +32,7 @@ phase() {
 }
 
 screenshot() {
-  local name=$1 status=$2 raw="$REPORT_DIR/screenshots/.${name}.raw.png"
+  local name=$1 status=$2 raw="$REPORT_DIR/screenshots/raw-${name}.png"
   local out="$REPORT_DIR/screenshots/${name}-${status}.png"
   if pgrep -f "$app_pattern" >/dev/null 2>&1; then
     osascript -e 'tell application "InkBridgeTest" to activate' >/dev/null 2>&1 || \

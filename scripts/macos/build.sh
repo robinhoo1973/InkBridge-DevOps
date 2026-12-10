@@ -28,8 +28,8 @@ if [ -n "$GLFW_DIR" ] && [ -f "$GLFW_DIR/glfw/src/nsgl_context.m" ]; then
   rm -rf "$OUT/glfw-src"
   cp -R "$GLFW_DIR" "$OUT/glfw-src"
   chmod -R u+w "$OUT/glfw-src"
-  sed -i '' '/addAttrib(NSOpenGLPFAAccelerated);/d' "$OUT/glfw-src/glfw/src/nsgl_context.m"
-  grep -q 'addAttrib(NSOpenGLPFAAccelerated)' "$OUT/glfw-src/glfw/src/nsgl_context.m" && {
+  sed -i '' '/ADD_ATTRIB(NSOpenGLPFAAccelerated);/d' "$OUT/glfw-src/glfw/src/nsgl_context.m"
+  grep -q 'ADD_ATTRIB(NSOpenGLPFAAccelerated)' "$OUT/glfw-src/glfw/src/nsgl_context.m" && {
     echo "failed to patch GLFW NSGL context" >&2
     exit 1
   }
