@@ -49,8 +49,22 @@ require_cmd() {
 }
 
 download_file() {
-  local url=$1 out=$2 dir base tmp connections
+  local url=$1 out=$2 dir base tmp connections src
   [ -s "$out" ] && return 0
+  case "$url" in
+    file://*)
+      src=${url#file://}
+      [ -f "$src" ] || die "local media not found: $src"
+      mkdir -p "$(dirname "$out")"
+      cp -f "$src" "$out"
+      return 0
+      ;;
+  esac
+  if [ -f "$url" ]; then
+    mkdir -p "$(dirname "$out")"
+    cp -f "$url" "$out"
+    return 0
+  fi
   dir=$(dirname "$out")
   base=$(basename "$out")
   tmp="${base}.tmp"

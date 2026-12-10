@@ -237,7 +237,7 @@ Repository variables:
 | `QEMU_CACHE_ROOT` | Override the cache path only |
 | `QEMU_CACHE_COMPRESS` | `1` compresses golden qcow2; default `0` for faster boots |
 | `QEMU_IMAGE_REVISION` | Cache revision; bump to force a rebuild |
-| `WINDOWS_ISO_URL` | Windows ISO URL |
+| `WINDOWS_ISO_URL` | Windows ISO URL, or `file:///mnt/c/...` for a locally built Tiny11 ISO |
 | `WINDOWS_ISO_SHA256` | Optional ISO checksum |
 | `WINDOWS_IMAGE_INDEX` | Windows WIM index, default `1` (Enterprise/LTSC Evaluation) |
 | `ARIA2_CONNECTIONS` | Download connections, default `8` |
