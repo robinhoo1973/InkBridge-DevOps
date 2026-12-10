@@ -143,9 +143,12 @@ macOS. Hosted `ubuntu-latest` is not sufficient.
 
 ### Windows
 
-- Requires a direct Windows 11 Enterprise Evaluation (or Enterprise LTSC
-  Evaluation) ISO URL in the `WINDOWS_ISO_URL` repository variable. The ISO
-  is not redistributed.
+- Requires a Windows 11 Enterprise Evaluation (or Enterprise LTSC Evaluation)
+  ISO URL in the `WINDOWS_ISO_URL` repository variable. The ISO is not
+  redistributed.
+- The current official baseline is Windows 11 Enterprise LTSC 2024 Evaluation
+  x64 en-US: `https://go.microsoft.com/fwlink/?linkid=2289029`,
+  SHA256 `67CEC5865EAA037A72DDC633A717A10A2BED50778862267223DDB9C60EF5DA68`.
 - Renders `scripts/qemu/windows-autounattend.xml` with a random local admin
   password and the runner SSH public key.
 - Installs with QEMU + OVMF, Q35, IDE disk and e1000e NIC, so no virtio driver
