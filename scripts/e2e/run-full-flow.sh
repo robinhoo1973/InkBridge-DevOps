@@ -85,6 +85,7 @@ if [ -z "$SUITE" ]; then
   esac
 fi
 [ -f "$SUITE" ] || { phase tests FAIL "suite not found"; exit 1; }
+printf '%s\n' "$(basename "$SUITE")" >"$REPORT_DIR/suite.txt"
 cp "$SUITE" "$PRODUCT/$(basename "$SUITE")"
 
 copy_bundle() {

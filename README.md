@@ -23,6 +23,9 @@ InkBridge 的专用 CI 仓库。产品代码不在这里。
 详细设计、runner 依赖、secret、缓存布局见
 [docs/E2E-QEMU.md](docs/E2E-QEMU.md)。
 
+覆盖矩阵与“smoke / 全流程”边界见
+[docs/TEST-MATRIX.md](docs/TEST-MATRIX.md)。
+
 ## 触发
 
 手动：

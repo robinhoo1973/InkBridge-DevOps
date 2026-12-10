@@ -42,6 +42,10 @@ def main():
     phases = read_tsv(os.path.join(report_dir, "phases.tsv"))
     cases = read_tsv(os.path.join(report_dir, "cases.tsv"))
     shots = sorted(glob.glob(os.path.join(report_dir, "screenshots", "*.png")))
+    suite = ""
+    suite_path = os.path.join(report_dir, "suite.txt")
+    if os.path.exists(suite_path):
+        suite = open(suite_path, encoding="utf-8").read().strip()
 
     failed_phases = [p for p in phases if p["status"] in FAIL_STATUSES]
     failed_cases = [c for c in cases if c["status"] in FAIL_STATUSES]
@@ -59,6 +63,7 @@ def main():
     payload = {
         "os": args.os,
         "product_ref": args.product_ref,
+        "suite": suite,
         "finished": finished,
         "verdict": verdict,
         "reason": reason,
@@ -81,6 +86,8 @@ def main():
     if reason:
         md.append("- Reason: %s" % reason)
     md.append("- Product ref: `%s`" % (args.product_ref or "unknown"))
+    if suite:
+        md.append("- Suite: `%s`" % suite)
     md.append("- Finished: %s" % finished)
     if payload["run_url"]:
         md.append("- Run: %s" % payload["run_url"])
@@ -161,6 +168,8 @@ def main():
             if reason:
                 f.write("- Reason: %s\n" % reason)
             f.write("- Product ref: `%s`\n" % (args.product_ref or "unknown"))
+            if suite:
+                f.write("- Suite: `%s`\n" % suite)
             f.write("- Report: `report/report.md`, `report/report.html`\n")
 
     print("%s %s %s" % (args.os, verdict, reason))
