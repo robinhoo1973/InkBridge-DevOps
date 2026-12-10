@@ -1,0 +1,7 @@
+self-hosted-runner:
+  labels:
+    - inkbridge-e2e
+    - qemu
+    - guest-linux
+    - guest-windows
+    - guest-macos

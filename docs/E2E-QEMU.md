@@ -1,0 +1,219 @@
+# QEMU E2E design
+
+Three workflows, one per OS:
+
+- `.github/workflows/e2e-linux.yml`
+- `.github/workflows/e2e-windows.yml`
+- `.github/workflows/e2e-macos.yml`
+
+Each workflow follows the same program flow:
+
+1. Check for a cached clean OS image.
+2. If missing, download install media, install the OS and GUI test environment from scratch, then cache the clean image.
+3. Boot a disposable overlay from the cached image.
+4. Create and attach a virtual Kindle volume.
+5. Run the full-flow suite; every case runs even if an earlier case fails.
+6. Render and upload a report; enforce the verdict last.
+
+## Runner requirements
+
+QEMU with KVM is not available on standard GitHub-hosted Linux runners. These
+workflows therefore use self-hosted runners.
+
+| Workflow | Runner labels | Host |
+|---|---|---|
+| Linux | `self-hosted`, `linux`, `x64`, `inkbridge-e2e`, `qemu`, `guest-linux` | Linux x64 with `/dev/kvm` |
+| Windows | `self-hosted`, `linux`, `x64`, `inkbridge-e2e`, `qemu`, `guest-windows` | Linux x64 with `/dev/kvm`; Windows runs as a QEMU guest |
+| macOS | `self-hosted`, `macOS`, `arm64`, `inkbridge-e2e`, `qemu`, `guest-macos` | Apple Silicon Mac |
+
+Linux/Windows host packages:
+
+```bash
+sudo apt-get install -y \
+  qemu-system-x86 qemu-utils cloud-image-utils genisoimage \
+  parted dosfstools mtools ovmf mingw-w64 zip \
+  imagemagick curl jq
+```
+
+Install Go 1.24.4 or newer on the runner; the guest installs its own GUI
+libraries, but the host builds the product binary.
+
+
+
+The runner user needs read/write access to `/dev/kvm` and a persistent home
+directory for the image cache.
+
+macOS host:
+
+```bash
+brew install cirruslabs/cli/tart go
+```
+
+The macOS guest runs through Tart (Apple Virtualization.framework), because
+Apple's license permits macOS virtualization only on Apple-branded hardware and
+QEMU cannot boot current macOS guests reliably. The workflow is still VM-based,
+cached, snapshotted and disposable. The runner needs a logged-in GUI session so
+Fyne can create a window; Tart exposes the VM display through VNC.
+
+## Cache
+
+The cache is local to the runner, not `actions/cache`: a Windows qcow2 plus
+overlays can exceed the 10 GB repository cache limit.
+
+Default locations:
+
+- Linux: `$HOME/.cache/inkbridge-e2e`
+- macOS: `$HOME/Library/Caches/inkbridge-e2e`
+
+Override with the repository variable `QEMU_CACHE_ROOT`.
+
+Layout:
+
+```text
+$QEMU_CACHE_ROOT/
+  linux/
+    base/ubuntu-noble-server-cloudimg-amd64.img
+    golden.qcow2
+    metadata.json
+  windows/
+    base/windows11-eval.iso
+    golden.qcow2
+    OVMF_VARS.fd
+    metadata.json
+  macos/
+    metadata.json            # Tart base VM is stored by Tart
+  ssh/id_ed25519{,.pub}      # runner-local guest key
+```
+
+`metadata.json` stores the cache revision. Bump `QEMU_IMAGE_REVISION` to force a
+rebuild. Each run creates a qcow2 overlay or a Tart clone; the golden image is
+never mutated.
+
+## Provisioning
+
+### Linux
+
+- Downloads the official Ubuntu 24.04 cloud image and verifies `SHA256SUMS`.
+- Creates a NoCloud seed ISO with cloud-init.
+- Boots, waits for SSH, installs Xvfb, Openbox, CJK fonts, GL/ImageMagick and
+  build headers.
+- Shuts down, compresses the disk to `golden.qcow2`.
+
+### Windows
+
+- Requires a direct Windows 11 evaluation ISO URL in the `WINDOWS_ISO_URL`
+  secret. The ISO is not redistributed.
+- Renders `scripts/qemu/windows-autounattend.xml` with a random local admin
+  password and the runner SSH public key.
+- Installs with QEMU + OVMF, Q35, IDE disk and e1000e NIC, so no virtio driver
+  injection is needed.
+- Uses LabConfig bypasses for TPM/Secure Boot checks.
+- Installs OpenSSH Server and the administrator authorized key on first logon.
+- Shuts down, saves `OVMF_VARS.fd`, compresses the disk to `golden.qcow2`.
+
+The first Windows install is the slow path (20-60 minutes). Later runs restore
+the cache and boot in a few minutes.
+
+### macOS
+
+- Clones a Cirrus Labs macOS base VM with Tart.
+- Injects the runner SSH key through `tart exec`.
+- Caches the base VM; each run clones it, runs the suite, then deletes the clone.
+
+## Kindle volume
+
+Linux/Windows:
+
+- 512 MiB raw image.
+- MBR partition table, one FAT32 partition, label `Kindle`.
+- Populated with `documents/My Clippings.txt`, a test AZW3 placeholder and
+  fixture metadata.
+- Attached to the running guest through QMP as `usb-storage` on an XHCI
+  controller. The guest sees a removable USB disk.
+
+macOS:
+
+- 512 MiB MS-DOS DMG, label `Kindle`.
+- Copied into the guest and attached with `hdiutil` at `/Volumes/Kindle`.
+- Apple Virtualization does not expose arbitrary USB mass storage, so the
+  volume is attached as a disk image. The product still exercises its
+  `/Volumes/Kindle` detection path.
+
+## Full-flow suite contract
+
+The runner expects the product repository to provide:
+
+- `tests/e2e/full-flow-linux.sh`
+- `tests/e2e/full-flow-windows.ps1`
+- `tests/e2e/full-flow-macos.sh`
+
+The suite prints one line per case:
+
+```text
+E2E_STEP <name> <PASS|FAIL|SKIP> <detail>
+```
+
+It must run all cases even after a failure and exit non-zero if any required
+case failed. If the product suite is absent, the workflow runs the built-in
+smoke suite in `scripts/e2e/guest/`, which covers install, launch, Kindle
+detection, restart and optional session startup.
+
+The host takes a QEMU/Tart screenshot after each `E2E_STEP` line.
+
+## Secrets and variables
+
+Repository secrets:
+
+| Name | Required | Purpose |
+|---|---|---|
+| `WEREAD_CREDENTIALS_B64` | for `online=true` | Base64 of `credentials.json`; decoded to a 0600 temp file |
+| `WINDOWS_ISO_URL` | for Windows | Direct Windows 11 evaluation ISO URL |
+| `WINDOWS_ISO_SHA256` | optional | Expected Windows ISO checksum |
+| `PRODUCT_TOKEN` | optional | Read token if InkBridge is private |
+
+Repository variables:
+
+| Name | Purpose |
+|---|---|
+| `QEMU_CACHE_ROOT` | Persistent cache path on the runner |
+| `TART_BASE_IMAGE` | macOS base image, default `ghcr.io/cirruslabs/macos-sonoma-base:latest` |
+
+The `e2e` environment should require reviewers for secret access.
+
+## Trigger
+
+Manual:
+
+```bash
+gh workflow run e2e-linux.yml --repo robinhoo1973/InkBridge-DevOps -f product_ref=main
+gh workflow run e2e-windows.yml --repo robinhoo1973/InkBridge-DevOps -f product_ref=main
+gh workflow run e2e-macos.yml --repo robinhoo1973/InkBridge-DevOps -f product_ref=main
+```
+
+From InkBridge, send a `repository_dispatch` event of type `inkbridge-e2e`
+with `product_ref` (and optionally `online` / `kindle`) in `client_payload`.
+Use string values for the optional flags.
+
+## Report
+
+Every workflow always:
+
+1. Renders `report/report.md`, `report/report.html`, `report/results.json`.
+2. Writes `report/verdict` and `report/summary.txt`.
+3. Uploads the report and screenshots as `e2e-<os>-report` (30 days).
+4. Writes the job summary.
+5. Fails last if the verdict is not `PASS`.
+
+Logs are redacted for token/cookie patterns before upload. Raw credentials are
+never written under `report/`.
+
+## Known limits
+
+- Windows install media must be supplied by the operator; the repository does
+  not redistribute ISO files.
+- macOS requires Apple hardware. Linux QEMU cannot legally run macOS.
+- The built-in suite is a smoke baseline. Full product coverage must come from
+  the product repository suite.
+- The macOS screenshot path uses `screencapture` inside the guest and falls back
+  to VNC. The runner must grant Screen Recording permission for reliable
+  screenshots.

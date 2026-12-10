@@ -1,0 +1,7 @@
+report/
+work/
+*.img
+*.qcow2
+*.iso
+*.log
+__pycache__/

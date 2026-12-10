@@ -1,0 +1,126 @@
+name: e2e-windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      product_ref:
+        description: InkBridge ref (SHA recommended)
+        required: false
+        default: main
+        type: string
+      online:
+        description: Use the WeRead session secret
+        required: false
+        default: false
+        type: boolean
+      kindle:
+        description: Attach the virtual Kindle SD volume
+        required: false
+        default: true
+        type: boolean
+  repository_dispatch:
+    types: [inkbridge-e2e]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-qemu-x64
+  cancel-in-progress: false
+
+env:
+  OS_FAMILY: windows
+  QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
+  MIN_FREE_GB: "80"
+  PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
+  ONLINE: ${{ github.event.inputs.online || github.event.client_payload.online || 'false' }}
+  KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}
+
+jobs:
+  e2e:
+    environment: e2e
+    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
+    timeout-minutes: 480
+    steps:
+      - name: Check out DevOps scripts
+        uses: actions/checkout@v4
+
+      - name: Check out InkBridge
+        uses: actions/checkout@v4
+        with:
+          repository: robinhoo1973/InkBridge
+          ref: ${{ env.PRODUCT_REF }}
+          path: product
+          token: ${{ secrets.PRODUCT_TOKEN || github.token }}
+
+      - name: Prepare WeRead session
+        if: env.ONLINE == 'true'
+        env:
+          WEREAD_CREDENTIALS_B64: ${{ secrets.WEREAD_CREDENTIALS_B64 }}
+        run: |
+          set -euo pipefail
+          [ -n "$WEREAD_CREDENTIALS_B64" ] || { echo "WEREAD_CREDENTIALS_B64 is not set" >&2; exit 1; }
+          umask 077
+          mkdir -p "$RUNNER_TEMP/ib-weread"
+          printf '%s' "$WEREAD_CREDENTIALS_B64" | base64 -d > "$RUNNER_TEMP/ib-weread/credentials.json"
+          chmod 600 "$RUNNER_TEMP/ib-weread/credentials.json"
+          echo "WEREAD_CONFIG_DIR=$RUNNER_TEMP/ib-weread" >> "$GITHUB_ENV"
+
+      - name: Preflight
+        env:
+          WINDOWS_ISO_URL: ${{ secrets.WINDOWS_ISO_URL }}
+          WINDOWS_ISO_SHA256: ${{ secrets.WINDOWS_ISO_SHA256 }}
+        run: scripts/qemu/preflight.sh "$OS_FAMILY"
+
+      - name: Look up clean OS cache
+        id: cache
+        run: scripts/qemu/cache.sh lookup "$OS_FAMILY"
+
+      - name: Provision clean Windows guest
+        if: steps.cache.outputs.hit != 'true'
+        env:
+          WINDOWS_ISO_URL: ${{ secrets.WINDOWS_ISO_URL }}
+          WINDOWS_ISO_SHA256: ${{ secrets.WINDOWS_ISO_SHA256 }}
+        run: scripts/qemu/provision-windows.sh
+
+      - name: Boot disposable Windows guest
+        id: boot
+        run: scripts/qemu/boot.sh "$OS_FAMILY"
+
+      - name: Create and attach Kindle SD
+        if: env.KINDLE == 'true' && steps.boot.outcome == 'success'
+        run: scripts/qemu/kindle.sh attach "$OS_FAMILY"
+
+      - name: Run full-flow suite
+        id: tests
+        if: always()
+        continue-on-error: true
+        run: scripts/e2e/run-full-flow.sh "$OS_FAMILY"
+
+      - name: Stop VM
+        if: always()
+        run: scripts/qemu/stop.sh "$OS_FAMILY"
+
+      - name: Render report
+        if: always()
+        run: scripts/e2e/report.sh "$OS_FAMILY"
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-windows-report
+          path: |
+            report/report.md
+            report/report.html
+            report/results.json
+            report/summary.txt
+            report/verdict
+            report/logs/
+            report/screenshots/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Enforce verdict
+        if: always()
+        run: scripts/e2e/gate.sh "$OS_FAMILY"

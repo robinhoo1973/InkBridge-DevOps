@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# Guest-side smoke suite. Prints E2E_STEP lines and never stops at the first failure.
+set -u
+
+APP_BIN=${APP_BIN:?}
+INSTALL_ARCHIVE=${INSTALL_ARCHIVE:-}
+KINDLE_ROOT=${KINDLE_ROOT:-/media/runner/Kindle}
+ONLINE=${ONLINE:-false}
+WEREAD_CONFIG_DIR=${WEREAD_CONFIG_DIR:-}
+STATE=${STATE_DIR:-/tmp/ib-e2e-state}
+LOG=/tmp/ib-e2e-app.log
+DISPLAY_NUM=:99
+export DISPLAY=$DISPLAY_NUM
+fail=0
+app_pid=""
+xvfb_pid=""
+
+emit() { printf 'E2E_STEP %s %s %s\n' "$1" "$2" "${3:-}"; }
+
+cleanup() {
+  [ -n "$app_pid" ] && kill "$app_pid" 2>/dev/null || true
+  [ -n "$xvfb_pid" ] && kill "$xvfb_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+
+run_case() {
+  local name=$1
+  shift
+  "$@"
+  case $? in
+    0) emit "$name" PASS ;;
+    2) emit "$name" SKIP "not applicable" ;;
+    *) emit "$name" FAIL "see $LOG"; fail=1 ;;
+  esac
+}
+
+ensure_xvfb() {
+  if ! xdpyinfo -display "$DISPLAY_NUM" >/dev/null 2>&1; then
+    Xvfb "$DISPLAY_NUM" -screen 0 1440x900x24 >/tmp/ib-e2e-xvfb.log 2>&1 &
+    xvfb_pid=$!
+    for _ in $(seq 1 30); do
+      xdpyinfo -display "$DISPLAY_NUM" >/dev/null 2>&1 && return 0
+      sleep 1
+    done
+    return 1
+  fi
+}
+
+wait_window() {
+  for _ in $(seq 1 40); do
+    if xdotool search --onlyvisible --name 'Kindle' >/dev/null 2>&1; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+app_alive() {
+  [ -n "$app_pid" ] && kill -0 "$app_pid" 2>/dev/null
+}
+
+no_panic() {
+  ! grep -Eiq 'panic|fatal error|SIGSEGV' "$LOG" 2>/dev/null
+}
+
+start_app() {
+  local args=(-state-dir "$STATE")
+  "$APP_BIN" "${args[@]}" "$@" >"$LOG" 2>&1 &
+  app_pid=$!
+  wait_window && app_alive && no_panic
+}
+
+stop_app() {
+  [ -n "$app_pid" ] && kill "$app_pid" 2>/dev/null || true
+  wait "$app_pid" 2>/dev/null || true
+  app_pid=""
+}
+
+case_install() {
+  rm -rf /tmp/ib-install /tmp/ib-bin /tmp/ib-home
+  mkdir -p /tmp/ib-home
+  INKBRIDGE_ARCHIVE="$INSTALL_ARCHIVE" \
+    INKBRIDGE_HOME=/tmp/ib-install \
+    INKBRIDGE_BIN=/tmp/ib-bin \
+    HOME=/tmp/ib-home \
+    sh /tmp/ib-e2e/install.sh >/tmp/ib-e2e-install.log 2>&1 || return 1
+  test -x /tmp/ib-bin/inkbridge
+}
+
+case_launch() {
+  ensure_xvfb || return 1
+  start_app -local-only
+}
+
+case_kindle() {
+  [ "${KINDLE:-true}" = "true" ] || return 2
+  lsblk -J -o NAME,LABEL,MOUNTPOINT | grep -q '"Kindle"' || return 1
+  test -d "$KINDLE_ROOT/documents" || return 1
+  test -f "$KINDLE_ROOT/documents/My Clippings.txt"
+}
+
+case_restart() {
+  stop_app
+  start_app -local-only
+}
+
+case_session() {
+  if [ "$ONLINE" != "true" ]; then
+    return 2
+  fi
+  ensure_xvfb || return 1
+  stop_app
+  WEREAD_CONFIG_DIR="$WEREAD_CONFIG_DIR" start_app
+  sleep 8
+  app_alive && no_panic
+}
+
+run_case install case_install
+run_case launch case_launch
+run_case kindle case_kindle
+run_case restart case_restart
+run_case session case_session
+
+exit "$fail"
