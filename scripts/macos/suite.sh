@@ -119,10 +119,17 @@ case_install() {
   rm -rf /tmp/ib-online-home
   mkdir -p /tmp/ib-online-home
   if ! HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >/tmp/ib-e2e-install.log 2>&1; then
+    cp -f /tmp/ib-e2e-install.log "$REPORT_DIR/logs/macos-install.log" 2>/dev/null || true
+    CASE_DETAIL="official installer failed; see logs/macos-install.log"
     return 1
   fi
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
-  test -x "$APP_BIN" || return 1
+  if ! test -x "$APP_BIN"; then
+    cp -f /tmp/ib-e2e-install.log "$REPORT_DIR/logs/macos-install.log" 2>/dev/null || true
+    CASE_DETAIL="installed binary missing: $APP_BIN"
+    return 1
+  fi
+  cp -f /tmp/ib-e2e-install.log "$REPORT_DIR/logs/macos-install.log" 2>/dev/null || true
   # GitHub's macOS VM has no accelerated GL context. The released binary
   # hard-codes NSOpenGLPFAAccelerated; the locally built binary is the same
   # source with that attribute removed. Validate the installer, then run the
