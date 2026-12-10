@@ -159,6 +159,12 @@ run_suite | tee "$REPORT_DIR/logs/$OS_FAMILY-suite.log" | while IFS= read -r lin
 done
 suite_rc=${PIPESTATUS[0]:-0}
 
+# Keep the app log even when a GUI case fails.
+case "$OS_FAMILY" in
+  linux|macos) vm_scp_from /tmp/ib-e2e-app.log "$REPORT_DIR/logs/$OS_FAMILY-app.log" >/dev/null 2>&1 || true ;;
+  windows) vm_scp_from 'C:/ib-e2e-app.log' "$REPORT_DIR/logs/$OS_FAMILY-app.log" >/dev/null 2>&1 || true ;;
+esac
+
 seen=0
 if [ -f "$REPORT_DIR/cases.tsv" ]; then
   seen=$(wc -l <"$REPORT_DIR/cases.tsv" | tr -d ' ')

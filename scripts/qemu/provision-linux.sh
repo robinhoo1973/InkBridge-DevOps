@@ -106,15 +106,21 @@ sudo cloud-init status --wait || true
 echo "lightdm shared/default-x-display-manager select lightdm" | sudo debconf-set-selections
 sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+  linux-image-amd64 \
   xserver-xorg xinit x11-utils x11-xserver-utils xserver-xorg-video-vesa \
   xfce4-session xfwm4 xfce4-panel xfce4-settings xfce4-terminal xfdesktop4 thunar \
   lightdm lightdm-gtk-greeter dbus-x11 \
   fonts-noto-cjk imagemagick xdotool \
   libgl1 libgl1-mesa-dri libxkbcommon-x11-0 libxi6 libxcursor1 \
   libxrandr2 libxinerama1 libxxf86vm1 \
-  ca-certificates curl unzip python3
+  ca-certificates curl unzip python3 usbutils
 sudo fc-cache -f >/dev/null 2>&1 || true
 fc-list | grep -qi 'Noto Sans CJK' || { echo 'CJK font missing' >&2; exit 1; }
+cloud_pkgs=$(dpkg -l | awk '/^ii  linux-image-.*-cloud-amd64/ {print $2}')
+if [ -n "$cloud_pkgs" ]; then
+  sudo DEBIAN_FRONTEND=noninteractive apt-get purge -y $cloud_pkgs
+fi
+sudo update-grub
 sudo groupadd -f autologin || true
 sudo usermod -aG autologin runner || true
 sudo mkdir -p /etc/lightdm/lightdm.conf.d /etc/xdg/autostart

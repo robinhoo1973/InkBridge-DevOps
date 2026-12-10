@@ -137,6 +137,9 @@ macOS. Hosted `ubuntu-latest` is not sufficient.
 - Creates a NoCloud seed ISO with cloud-init.
 - Boots, waits for SSH, installs a minimal XFCE desktop with LightDM
   autologin, CJK fonts, GL/ImageMagick and xdotool.
+- Installs the generic `linux-image-amd64` kernel and purges the cloud kernel.
+  The cloud kernel lacks `usb_storage`, `xhci_hcd` and DRM modules, so Xorg and
+  the virtual Kindle cannot work with it.
 - Enables `xhost +local:` at XFCE startup so the SSH test driver can open
   windows on `:0`.
 - Shuts down, compresses the disk to `golden.qcow2`.

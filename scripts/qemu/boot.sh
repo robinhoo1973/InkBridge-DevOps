@@ -64,6 +64,11 @@ case "$OS_FAMILY" in
     fi
     qemu_pid=$(cat "$WORK/qemu.pid")
     wait_ssh 900 || { tail -n 80 "$WORK/console.log" >&2 || true; die "guest SSH did not become ready"; }
+    kernel=$(vm_ssh uname -r)
+    log "guest kernel: $kernel"
+    case "$kernel" in
+      *cloud*) die "cloud kernel lacks USB/DRM modules; re-provision the Linux guest" ;;
+    esac
     cat >"$(vm_env_file)" <<EOF
 VM_SSH_HOST=127.0.0.1
 VM_SSH_PORT=$VM_SSH_PORT
