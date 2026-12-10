@@ -21,10 +21,12 @@ case "$OS_FAMILY" in
   *) IMG="$WORK/kindle.img" ;;
 esac
 STAGE="$WORK/kindle-root"
+KINDLE_FIXTURE_VERSION=2
 
 populate_stage() {
   rm -rf "$STAGE"
   mkdir -p "$STAGE/documents" "$STAGE/system" "$STAGE/koreader/weread/cache/testbook"
+  mkdir -p "$STAGE/documents/测试书.sdr" "$STAGE/documents/测试书_B012345678.sdr"
   cat >"$STAGE/documents/My Clippings.txt" <<'EOF'
 测试书 (测试作者)
 - 您在第 10 页（位置 #100-102）的标注 | 添加于 2026年1月1日星期四 上午12:00:00
@@ -33,27 +35,42 @@ populate_stage() {
 ==========
 EOF
   printf 'test-fixture' >"$STAGE/documents/测试书.azw3"
+  printf 'cloud-alias-fixture' >"$STAGE/documents/测试书_B012345678.azw3"
+  python3 "$ROOT/scripts/qemu/krds_fixture.py" \
+    "$STAGE/documents/测试书.sdr/测试书.azw3f" 1234
+  python3 "$ROOT/scripts/qemu/krds_fixture.py" \
+    "$STAGE/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f" 5678
+  python3 "$ROOT/scripts/qemu/krds_fixture.py" \
+    "$STAGE/documents/测试书_B012345678.sdr/测试书_B012345678.azw3r" 6789
   : >"$STAGE/system/version.txt"
   printf '%s' '{"title":"测试书","author":"测试作者","book_id":"testbook"}' \
     >"$STAGE/koreader/weread/cache/testbook/metadata.json"
 }
 
+fixture_current() {
+  [ -f "$IMG" ] && [ "$(cat "$WORK/kindle-fixture.version" 2>/dev/null || true)" = "$KINDLE_FIXTURE_VERSION" ]
+}
+
 create_linux_image() {
-  [ -f "$IMG" ] && return 0
+  fixture_current && return 0
   log "creating 512MiB Kindle FAT32 image"
+  rm -f "$IMG"
   truncate -s 512M "$IMG"
   parted -s "$IMG" mklabel msdos mkpart primary fat32 1MiB 100%
   mkfs.vfat -F 32 -n Kindle --offset 2048 "$IMG" >/dev/null
   populate_stage
   MTOOLS_SKIP_CHECK=1 mmd -i "$IMG@@1M" ::/documents ::/system ::/koreader ::/koreader/weread ::/koreader/weread/cache ::/koreader/weread/cache/testbook
   MTOOLS_SKIP_CHECK=1 mcopy -i "$IMG@@1M" -s "$STAGE/documents" "$STAGE/system" "$STAGE/koreader" ::/
+  printf '%s\n' "$KINDLE_FIXTURE_VERSION" >"$WORK/kindle-fixture.version"
 }
 
 create_macos_image() {
-  [ -f "$IMG" ] && return 0
+  fixture_current && return 0
   log "creating 512MiB Kindle MS-DOS DMG"
+  rm -f "$IMG"
   populate_stage
   hdiutil create -quiet -size 512m -fs MS-DOS -volname Kindle -format UDRW -srcfolder "$STAGE" "$IMG"
+  printf '%s\n' "$KINDLE_FIXTURE_VERSION" >"$WORK/kindle-fixture.version"
 }
 
 case "$CMD" in

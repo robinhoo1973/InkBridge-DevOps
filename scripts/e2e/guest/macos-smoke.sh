@@ -89,7 +89,10 @@ case_launch() {
 case_kindle() {
   [ "${KINDLE:-true}" = "true" ] || return 2
   test -d "$KINDLE_ROOT/documents" || return 1
-  test -f "$KINDLE_ROOT/documents/My Clippings.txt"
+  test -f "$KINDLE_ROOT/documents/My Clippings.txt" || return 1
+  test -f "$KINDLE_ROOT/documents/测试书_B012345678.azw3" || return 1
+  test -d "$KINDLE_ROOT/documents/测试书_B012345678.sdr" || return 1
+  test -f "$KINDLE_ROOT/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f"
 }
 
 case_restart() {

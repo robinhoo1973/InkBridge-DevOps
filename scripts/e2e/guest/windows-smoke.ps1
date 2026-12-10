@@ -84,7 +84,12 @@ function Case-Kindle {
     if ($env:KINDLE -ne "true") { $script:CaseResult = 2; return }
     $v = Get-Volume | Where-Object { $_.FileSystemLabel -like "*Kindle*" } | Select-Object -First 1
     if (-not $v) { $script:CaseResult = $false; return }
-    $script:CaseResult = (Test-Path ("{0}:\documents\My Clippings.txt" -f $v.DriveLetter))
+    $docs = "{0}:\documents" -f $v.DriveLetter
+    $script:CaseResult = (
+        (Test-Path "$docs\My Clippings.txt") -and
+        (Test-Path "$docs\测试书_B012345678.azw3") -and
+        (Test-Path "$docs\测试书_B012345678.sdr\测试书_B012345678.azw3f")
+    )
 }
 
 function Case-Restart {
