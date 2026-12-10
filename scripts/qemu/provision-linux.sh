@@ -113,6 +113,8 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommen
   libgl1 libgl1-mesa-dri libxkbcommon-x11-0 libxi6 libxcursor1 \
   libxrandr2 libxinerama1 libxxf86vm1 \
   ca-certificates curl unzip python3
+sudo fc-cache -f >/dev/null 2>&1 || true
+fc-list | grep -qi 'Noto Sans CJK' || { echo 'CJK font missing' >&2; exit 1; }
 sudo groupadd -f autologin || true
 sudo usermod -aG autologin runner || true
 sudo mkdir -p /etc/lightdm/lightdm.conf.d /etc/xdg/autostart
