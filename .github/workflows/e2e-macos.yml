@@ -25,94 +25,119 @@ permissions:
   contents: read
 
 concurrency:
-  group: e2e-macos
+  group: e2e-macos-native
   cancel-in-progress: false
 
 env:
   OS_FAMILY: macos
-  E2E_STATE_ROOT: ${{ vars.E2E_STATE_ROOT }}
-  QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
-  QEMU_OS_VERSION: macos-tart-base
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
   ONLINE: ${{ github.event.inputs.online || github.event.client_payload.online || 'false' }}
   KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}
 
 jobs:
   preflight:
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    runs-on: macos-15-intel
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Preflight
-        run: scripts/qemu/preflight.sh "$OS_FAMILY"
+      - name: Probe Aqua session and screenshot
+        run: |
+          chmod +x scripts/macos/preflight.sh
+          scripts/macos/preflight.sh
+      - name: Upload preflight evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-macos-preflight
+          path: ${{ runner.temp }}/preflight/
+          if-no-files-found: warn
+          retention-days: 14
 
-  cache:
-    needs: preflight
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
-    timeout-minutes: 15
-    outputs:
-      hit: ${{ steps.lookup.outputs.hit }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Look up clean OS cache
-        id: lookup
-        run: scripts/qemu/cache.sh lookup "$OS_FAMILY"
-
-  provision:
-    needs: [preflight, cache]
-    if: always() && needs.preflight.result == 'success' && needs.cache.result == 'success' && needs.cache.outputs.hit != 'true'
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Provision clean macOS guest
-        run: scripts/qemu/provision-macos.sh
-
-  boot:
-    needs: [preflight, cache, provision]
-    if: |
-      always() &&
-      needs.preflight.result == 'success' &&
-      needs.cache.result == 'success' &&
-      (needs.cache.outputs.hit == 'true' || needs.provision.result == 'success')
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+  build:
+    runs-on: macos-15-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Boot disposable macOS guest
-        run: scripts/qemu/boot.sh "$OS_FAMILY"
-
-  kindle:
-    needs: boot
-    if: always() && needs.boot.result == 'success'
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Create and attach Kindle volume
-        if: env.KINDLE == 'true'
-        run: scripts/qemu/kindle.sh attach "$OS_FAMILY"
-
-  test:
-    needs: [boot, kindle]
-    if: always() && needs.boot.result == 'success'
-    environment: e2e
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: Checkout product
+        uses: actions/checkout@v4
         with:
           repository: robinhoo1973/InkBridge
           ref: ${{ env.PRODUCT_REF }}
           path: product
           token: ${{ secrets.PRODUCT_TOKEN || github.token }}
-      - uses: ./.github/actions/e2e-state
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.4"
+          cache-dependency-path: product/go/go.sum
+      - name: Build macOS GUI
+        run: |
+          chmod +x scripts/macos/build.sh
+          scripts/macos/build.sh "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/build"
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-macos-build
+          path: ${{ runner.temp }}/build/
+          if-no-files-found: error
+          retention-days: 14
+
+  kindle:
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create Kindle DMG
+        run: |
+          chmod +x scripts/macos/kindle.sh
+          scripts/macos/kindle.sh "$RUNNER_TEMP/kindle"
+      - name: Upload Kindle volume
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-macos-kindle
+          path: ${{ runner.temp }}/kindle/kindle.dmg
+          if-no-files-found: error
+          retention-days: 14
+
+  test:
+    needs: [preflight, build, kindle]
+    if: always() && needs.preflight.result == 'success' && needs.build.result == 'success' && needs.kindle.result == 'success'
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize report
+        run: |
+          mkdir -p /tmp/ib-e2e/report/logs /tmp/ib-e2e/report/screenshots /tmp/ib-e2e/src
+          printf '%s\n' "macos-full" >/tmp/ib-e2e/report/suite.txt
+          printf '%s\ttest\tSTART\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >/tmp/ib-e2e/report/phases.tsv
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-macos-build
+          path: ${{ runner.temp }}/dist
+      - name: Download Kindle volume
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-macos-kindle
+          path: ${{ runner.temp }}/kindle
+      - name: Stage product
+        run: |
+          tar -xzf "$RUNNER_TEMP/dist/source.tgz" -C /tmp/ib-e2e/src
+          test -f /tmp/ib-e2e/src/install.sh
+      - name: Compile screenshot overlay
+        run: |
+          mkdir -p /tmp/ib-e2e
+          swiftc -O "$GITHUB_WORKSPACE/scripts/macos/overlay.swift" -o /tmp/ib-e2e/overlay
+      - name: Mount Kindle volume
+        run: |
+          set +e
+          hdiutil detach /Volumes/Kindle >/dev/null 2>&1 || true
+          hdiutil attach -nobrowse -mountpoint /Volumes/Kindle "$RUNNER_TEMP/kindle/kindle.dmg" >/tmp/ib-e2e/kindle-mount.log 2>&1
+          rc=$?
+          if [ "$rc" -ne 0 ]; then
+            echo "KINDLE_MOUNT_ERROR=$rc" >> "$GITHUB_ENV"
+            cat /tmp/ib-e2e/kindle-mount.log
+          fi
       - name: Prepare WeRead session
         if: env.ONLINE == 'true'
         env:
@@ -121,51 +146,77 @@ jobs:
           set -euo pipefail
           [ -n "$WEREAD_CREDENTIALS_B64" ] || { echo "WEREAD_CREDENTIALS_B64 is not set" >&2; exit 1; }
           umask 077
-          mkdir -p "$RUNNER_TEMP/ib-weread"
-          printf '%s' "$WEREAD_CREDENTIALS_B64" | base64 -D > "$RUNNER_TEMP/ib-weread/credentials.json"
-          chmod 600 "$RUNNER_TEMP/ib-weread/credentials.json"
-          echo "WEREAD_CONFIG_DIR=$RUNNER_TEMP/ib-weread" >> "$GITHUB_ENV"
-      - name: Run full-flow suite
-        run: scripts/e2e/run-full-flow.sh "$OS_FAMILY"
-
-  cleanup:
-    needs: [boot, kindle, test]
-    if: always()
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Stop VM
-        run: scripts/qemu/stop.sh "$OS_FAMILY"
+          mkdir -p /tmp/ib-weread
+          printf '%s' "$WEREAD_CREDENTIALS_B64" | base64 -D > /tmp/ib-weread/credentials.json
+          chmod 600 /tmp/ib-weread/credentials.json
+          echo "WEREAD_CONFIG_DIR=/tmp/ib-weread" >> "$GITHUB_ENV"
+      - name: Run macOS full-flow suite
+        run: |
+          cp scripts/macos/suite.sh /tmp/ib-e2e/suite.sh
+          chmod +x /tmp/ib-e2e/suite.sh
+          APP_BIN=/tmp/ib-install/inkbridge \
+          INSTALL_ARCHIVE="$RUNNER_TEMP/dist/inkbridge_local_macos.tar.gz" \
+          SOURCE_DIR=/tmp/ib-e2e/src \
+          KINDLE_ROOT=/Volumes/Kindle \
+          ONLINE="${ONLINE:-false}" \
+          WEREAD_CONFIG_DIR="${WEREAD_CONFIG_DIR:-}" \
+          REPORT_DIR=/tmp/ib-e2e/report \
+          OVERLAY=/tmp/ib-e2e/overlay \
+          bash /tmp/ib-e2e/suite.sh
+      - name: Upload raw report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-macos-raw
+          path: /tmp/ib-e2e/report/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Detach Kindle volume
+        if: always()
+        run: hdiutil detach /Volumes/Kindle >/dev/null 2>&1 || true
 
   report:
-    needs: cleanup
+    needs: [test]
     if: always()
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
-    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-        id: state
+      - name: Download raw report
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-macos-raw
+          path: report
       - name: Render report
-        run: scripts/e2e/report.sh "$OS_FAMILY"
+        run: |
+          mkdir -p report
+          python3 scripts/e2e/report.py \
+            --dir report \
+            --os macos \
+            --product-ref "$PRODUCT_REF"
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: e2e-macos-report
-          path: ${{ steps.state.outputs.report_dir }}/
-          if-no-files-found: error
+          path: report/
+          if-no-files-found: warn
           retention-days: 30
 
   gate:
-    needs: report
+    needs: [report]
     if: always()
-    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
+      - name: Download report
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-macos-report
+          path: report
       - name: Enforce verdict
-        run: scripts/e2e/gate.sh "$OS_FAMILY"
+        run: |
+          test -f report/verdict
+          test "$(tr -d '[:space:]' < report/verdict)" = PASS

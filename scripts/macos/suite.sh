@@ -1,0 +1,189 @@
+#!/usr/bin/env bash
+# Native macOS E2E suite. Runs in the GitHub-hosted Aqua session, prints
+# E2E_STEP lines, writes cases.tsv and a status-labelled screenshot per case,
+# and continues after failures.
+set -u
+
+APP_BIN=${APP_BIN:-/tmp/ib-install/inkbridge}
+INSTALL_ARCHIVE=${INSTALL_ARCHIVE:?}
+SOURCE_DIR=${SOURCE_DIR:?}
+KINDLE_ROOT=${KINDLE_ROOT:-/Volumes/Kindle}
+ONLINE=${ONLINE:-false}
+WEREAD_CONFIG_DIR=${WEREAD_CONFIG_DIR:-}
+REPORT_DIR=${REPORT_DIR:?}
+OVERLAY=${OVERLAY:-/tmp/ib-e2e/overlay}
+STATE=${STATE_DIR:-/tmp/ib-e2e-state}
+APP=/tmp/ib-e2e/InkBridgeTest.app
+LOG=/tmp/ib-e2e-app.log
+ERRLOG=/tmp/ib-e2e-app.err.log
+app_pattern="$APP/Contents/MacOS/inkbridge"
+fail=0
+
+mkdir -p "$REPORT_DIR/logs" "$REPORT_DIR/screenshots"
+printf '%s\n' "macos-full" >"$REPORT_DIR/suite.txt"
+: >"$REPORT_DIR/phases.tsv"
+
+emit() { printf 'E2E_STEP %s %s %s\n' "$1" "$2" "${3:-}"; }
+phase() {
+  printf '%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" "$2" "${3:-}" >>"$REPORT_DIR/phases.tsv"
+}
+
+screenshot() {
+  local name=$1 status=$2 raw="$REPORT_DIR/screenshots/.${name}.raw.png"
+  local out="$REPORT_DIR/screenshots/${name}-${status}.png"
+  if pgrep -f "$app_pattern" >/dev/null 2>&1; then
+    osascript -e 'tell application "InkBridgeTest" to activate' >/dev/null 2>&1 || \
+      open -a "$APP" >/dev/null 2>&1 || true
+    sleep 1
+  fi
+  screencapture -x "$raw" >/dev/null 2>&1 || return 0
+  if [ -x "$OVERLAY" ]; then
+    "$OVERLAY" "$raw" "$out" "InkBridge E2E ${name}-${status}" >/dev/null 2>&1 || cp -f "$raw" "$out"
+  else
+    cp -f "$raw" "$out"
+  fi
+  rm -f "$raw"
+}
+
+run_case() {
+  local name=$1
+  shift
+  "$@"
+  case $? in
+    0) emit "$name" PASS; screenshot "$name" PASS ;;
+    2) emit "$name" SKIP "not applicable"; screenshot "$name" SKIP ;;
+    *) emit "$name" FAIL "see $LOG"; screenshot "$name" FAIL; fail=1 ;;
+  esac
+}
+
+create_bundle() {
+  rm -rf "$APP"
+  mkdir -p "$APP/Contents/MacOS"
+  cp "$APP_BIN" "$APP/Contents/MacOS/inkbridge"
+  chmod +x "$APP/Contents/MacOS/inkbridge"
+  cat >"$APP/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>inkbridge</string>
+<key>CFBundleIdentifier</key><string>test.inkbridge.e2e</string>
+<key>CFBundleName</key><string>InkBridgeTest</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>NSHighResolutionCapable</key><true/>
+</dict></plist>
+PLIST
+}
+
+stop_app() {
+  pkill -f "$app_pattern" >/dev/null 2>&1 || true
+  sleep 1
+}
+
+start_app() {
+  local with_session=$1 keep_state=${2:-false}
+  stop_app
+  if [ "$keep_state" != "true" ]; then rm -rf "$STATE"; fi
+  rm -f "$LOG" "$ERRLOG"
+  if [ "$with_session" = "true" ]; then
+    launchctl setenv WEREAD_CONFIG_DIR "$WEREAD_CONFIG_DIR" >/dev/null 2>&1 || true
+    open -n --stdout "$LOG" --stderr "$LOG" "$APP" --args -state-dir "$STATE" >/dev/null 2>&1
+  else
+    launchctl unsetenv WEREAD_CONFIG_DIR >/dev/null 2>&1 || true
+    open -n --stdout "$LOG" --stderr "$LOG" "$APP" --args -local-only -state-dir "$STATE" >/dev/null 2>&1
+  fi
+  for _ in $(seq 1 45); do
+    pgrep -f "$app_pattern" >/dev/null 2>&1 && sleep 2 && return 0
+    sleep 1
+  done
+  return 1
+}
+
+no_panic() {
+  ! grep -Eiq 'panic|fatal error|SIGSEGV' "$LOG" 2>/dev/null
+}
+
+case_desktop() {
+  [ "$(stat -f '%Su' /dev/console 2>/dev/null)" = "$(id -un)" ] || return 1
+  [ "$(launchctl managername 2>/dev/null)" = "Aqua" ] || return 1
+  pgrep -x WindowServer >/dev/null 2>&1 || return 1
+  screencapture -x "$REPORT_DIR/screenshots/.desktop-check.png" >/dev/null 2>&1 || return 1
+  rm -f "$REPORT_DIR/screenshots/.desktop-check.png"
+}
+
+case_install() {
+  rm -rf /tmp/ib-install /tmp/ib-bin /tmp/ib-home
+  mkdir -p /tmp/ib-home
+  INKBRIDGE_ARCHIVE="$INSTALL_ARCHIVE" \
+    INKBRIDGE_HOME=/tmp/ib-install \
+    INKBRIDGE_BIN=/tmp/ib-bin \
+    HOME=/tmp/ib-home \
+    sh "$SOURCE_DIR/install.sh" >/tmp/ib-e2e-install.log 2>&1 || return 1
+  test -x /tmp/ib-install/inkbridge
+}
+
+case_launch() {
+  create_bundle
+  start_app false && no_panic
+}
+
+case_kindle() {
+  [ "$KINDLE_ROOT" != "" ] || return 2
+  [ -d "$KINDLE_ROOT/documents" ] || return 1
+  [ -f "$KINDLE_ROOT/documents/My Clippings.txt" ] || return 1
+  [ -f "$KINDLE_ROOT/documents/测试书_B012345678.azw3" ] || return 1
+  [ -d "$KINDLE_ROOT/documents/测试书_B012345678.sdr" ] || return 1
+  [ -f "$KINDLE_ROOT/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f" ] || return 1
+  pgrep -f "$app_pattern" >/dev/null 2>&1
+}
+
+case_fixture() {
+  [ "$KINDLE_ROOT" != "" ] || return 2
+  local clip="$KINDLE_ROOT/documents/My Clippings.txt"
+  local krds="$KINDLE_ROOT/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f"
+  grep -q '自动化测试' "$clip" || return 1
+  [ -s "$krds" ] || return 1
+  [ -d "$KINDLE_ROOT/documents/测试书_B012345678.sdr" ] || return 1
+}
+
+case_write() {
+  [ "$KINDLE_ROOT" != "" ] || return 2
+  local probe="$KINDLE_ROOT/documents/inkbridge-write-probe.txt"
+  printf 'write-probe' >"$probe" || return 1
+  [ "$(cat "$probe")" = "write-probe" ] || return 1
+  rm -f "$probe"
+}
+
+case_restart() {
+  local has_state=false
+  [ -n "$(find "$STATE" -type f 2>/dev/null | head -n 1)" ] && has_state=true
+  stop_app
+  start_app false true && no_panic && [ "$has_state" = "true" ]
+}
+
+case_session() {
+  [ "$ONLINE" = "true" ] || return 2
+  [ -n "$WEREAD_CONFIG_DIR" ] && [ -f "$WEREAD_CONFIG_DIR/credentials.json" ] || return 2
+  create_bundle
+  start_app true && no_panic
+}
+
+cleanup() {
+  stop_app
+  launchctl unsetenv WEREAD_CONFIG_DIR >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+
+phase "suite" "START"
+run_case desktop case_desktop
+run_case install case_install
+run_case launch case_launch
+run_case kindle case_kindle
+run_case fixture case_fixture
+run_case write case_write
+run_case restart case_restart
+run_case session case_session
+
+if [ -f "$LOG" ]; then cp -f "$LOG" "$REPORT_DIR/logs/macos-app.log" 2>/dev/null || true; fi
+if [ -f "$ERRLOG" ]; then cp -f "$ERRLOG" "$REPORT_DIR/logs/macos-app.err.log" 2>/dev/null || true; fi
+if [ "$fail" -eq 0 ]; then phase "suite" PASS "all cases completed"; else phase "suite" FAIL "one or more cases failed"; fi
+exit "$fail"
