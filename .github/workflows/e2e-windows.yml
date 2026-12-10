@@ -110,6 +110,14 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Initialize report
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\ib-e2e\report\logs, C:\ib-e2e\report\screenshots, C:\ib-e2e\src | Out-Null
+          "windows-full" | Set-Content -LiteralPath C:\ib-e2e\report\suite.txt -Encoding ascii
+          $ts = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
+          "$ts`ttest`tSTART" | Set-Content -LiteralPath C:\ib-e2e\report\phases.tsv -Encoding utf8
+          "REPORT_DIR=C:\ib-e2e\report" >> $env:GITHUB_ENV
       - name: Download build
         uses: actions/download-artifact@v4
         with:
@@ -120,32 +128,48 @@ jobs:
         with:
           name: e2e-windows-kindle
           path: ${{ runner.temp }}/kindle
-      - name: Mount Kindle VHDX
+      - name: Stage product
         shell: pwsh
         run: |
-          $vhd = Get-ChildItem "$env:RUNNER_TEMP\kindle" -Filter *.vhdx | Select-Object -First 1
-          if (-not $vhd) { throw "kindle.vhdx was not downloaded" }
-          Mount-DiskImage -ImagePath $vhd.FullName | Out-Null
-          Start-Sleep -Seconds 2
-          $vol = Get-DiskImage -ImagePath $vhd.FullName | Get-Volume
-          if (-not $vol -or -not $vol.DriveLetter) { throw "Kindle VHDX has no drive letter" }
-          if ($vol.DriveLetter -ne "K") {
-            Set-Partition -DriveLetter $vol.DriveLetter -NewDriveLetter K
-            Set-Volume -DriveLetter K -NewFileSystemLabel Kindle
-          }
-          Get-Volume -DriveLetter K | Format-List
-          "KINDLE_ROOT=K:\" >> $env:GITHUB_ENV
-          "KINDLE_VHDX=$($vhd.FullName)" >> $env:GITHUB_ENV
-      - name: Stage product and report
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path C:\ib-e2e\src, C:\ib-e2e\report | Out-Null
+          New-Item -ItemType Directory -Force -Path C:\ib-e2e\src | Out-Null
           tar -xzf "$env:RUNNER_TEMP\dist\source.tgz" -C C:\ib-e2e\src
           if (-not (Test-Path "C:\ib-e2e\src\install.ps1")) { throw "install.ps1 missing from source bundle" }
           "APP_BIN=C:\ib-install\inkbridge.exe" >> $env:GITHUB_ENV
           "SOURCE_DIR=C:\ib-e2e\src" >> $env:GITHUB_ENV
           "INSTALL_ARCHIVE=$env:RUNNER_TEMP\dist\install.zip" >> $env:GITHUB_ENV
-          "REPORT_DIR=C:\ib-e2e\report" >> $env:GITHUB_ENV
+      - name: Mount Kindle VHDX
+        shell: pwsh
+        run: |
+          try {
+            $vhd = Get-ChildItem "$env:RUNNER_TEMP\kindle" -Filter *.vhdx | Select-Object -First 1
+            if (-not $vhd) { throw "kindle.vhdx was not downloaded" }
+            $image = Mount-DiskImage -ImagePath $vhd.FullName -PassThru
+            Start-Sleep -Seconds 3
+            $disk = $image | Get-Disk
+            if ($disk.IsOffline) { Set-Disk -Number $disk.Number -IsOffline $false }
+            if ($disk.IsReadOnly) { Set-Disk -Number $disk.Number -IsReadOnly $false }
+            "=== disks ==="; Get-Disk | Format-Table Number,FriendlyName,PartitionStyle,OperationalStatus,IsOffline,IsReadOnly -AutoSize
+            "=== partitions ==="; Get-Partition | Format-Table DiskNumber,PartitionNumber,DriveLetter,Type,Size -AutoSize
+            "=== volumes ==="; Get-Volume | Format-Table DriveLetter,FileSystemLabel,FileSystem,Size,HealthStatus -AutoSize
+            $part = Get-Partition -DiskNumber $disk.Number | Where-Object { $_.Size -gt 0 } | Select-Object -First 1
+            if (-not $part) { throw "Kindle VHDX has no partition" }
+            if (-not $part.DriveLetter) {
+              Add-PartitionAccessPath -DiskNumber $disk.Number -PartitionNumber $part.PartitionNumber -AssignDriveLetter
+              Start-Sleep -Seconds 2
+              $part = Get-Partition -DiskNumber $disk.Number -PartitionNumber $part.PartitionNumber
+            }
+            if (-not $part.DriveLetter) { throw "Kindle VHDX partition has no drive letter" }
+            $letter = [string]$part.DriveLetter
+            Set-Volume -DriveLetter $letter -NewFileSystemLabel Kindle
+            Get-Volume -DriveLetter $letter | Format-List
+            "KINDLE_ROOT=$letter:\" >> $env:GITHUB_ENV
+            "KINDLE_VHDX=$($vhd.FullName)" >> $env:GITHUB_ENV
+          } catch {
+            $msg = $_.Exception.Message
+            "KINDLE_MOUNT_ERROR=$msg" >> $env:GITHUB_ENV
+            Add-Content -LiteralPath C:\ib-e2e\report\logs\kindle-mount.log -Value $msg
+            Write-Warning "Kindle mount failed: $msg"
+          }
       - name: Prepare WeRead session
         if: env.ONLINE == 'true'
         shell: pwsh
