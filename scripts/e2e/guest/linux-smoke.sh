@@ -35,8 +35,11 @@ run_case() {
 ensure_display() {
   for _ in $(seq 1 120); do
     if xdpyinfo -display "$DISPLAY_NUM" >/dev/null 2>&1; then
-      xhost +local: >/dev/null 2>&1 || true
-      return 0
+      for _ in $(seq 1 120); do
+        xhost +local: >/dev/null 2>&1 && return 0
+        sleep 1
+      done
+      return 1
     fi
     sleep 1
   done
