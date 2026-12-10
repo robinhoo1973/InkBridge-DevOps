@@ -162,7 +162,7 @@ jobs:
             $letter = [string]$part.DriveLetter
             Set-Volume -DriveLetter $letter -NewFileSystemLabel Kindle
             Get-Volume -DriveLetter $letter | Format-List
-            "KINDLE_ROOT=$letter:\" >> $env:GITHUB_ENV
+            "KINDLE_ROOT=${letter}:\" >> $env:GITHUB_ENV
             "KINDLE_VHDX=$($vhd.FullName)" >> $env:GITHUB_ENV
           } catch {
             $msg = $_.Exception.Message
