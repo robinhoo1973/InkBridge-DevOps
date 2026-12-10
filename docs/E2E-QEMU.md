@@ -237,15 +237,10 @@ Repository variables:
 | `QEMU_CACHE_ROOT` | Override the cache path only |
 | `QEMU_CACHE_COMPRESS` | `1` compresses golden qcow2; default `0` for faster boots |
 | `QEMU_IMAGE_REVISION` | Cache revision; bump to force a rebuild |
-| `DEBIAN_RELEASE` | Debian codename, default `trixie` |
-| `DEBIAN_VERSION` | Debian version, default `13` |
-| `DEBIAN_IMAGE_URL` | Debian genericcloud qcow2 URL override |
-| `DEBIAN_SUMS_URL` | Debian SHA512SUMS URL override |
 | `WINDOWS_ISO_URL` | Windows ISO URL |
 | `WINDOWS_ISO_SHA256` | Optional ISO checksum |
 | `WINDOWS_IMAGE_INDEX` | Windows WIM index, default `1` (Enterprise/LTSC Evaluation) |
 | `ARIA2_CONNECTIONS` | Download connections, default `8` |
-| `TART_BASE_IMAGE` | macOS base image, default `ghcr.io/cirruslabs/macos-sonoma-base:latest` |
 
 Variables are not masked in logs. Do not put signed URLs containing tokens,
 SAS signatures or cookies in variables.

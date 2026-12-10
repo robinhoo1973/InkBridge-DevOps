@@ -33,7 +33,6 @@ env:
   E2E_STATE_ROOT: ${{ vars.E2E_STATE_ROOT }}
   QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
   QEMU_OS_VERSION: macos-tart-base
-  TART_BASE_IMAGE: ${{ vars.TART_BASE_IMAGE || 'ghcr.io/cirruslabs/macos-sonoma-base:latest' }}
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
   ONLINE: ${{ github.event.inputs.online || github.event.client_payload.online || 'false' }}
   KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}
