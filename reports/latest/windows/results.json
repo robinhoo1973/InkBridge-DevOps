@@ -1,0 +1,91 @@
+{
+  "os": "windows",
+  "product_ref": "main",
+  "suite": "windows-full",
+  "finished": "2026-12-10T10:41:02Z",
+  "verdict": "PASS",
+  "reason": "",
+  "phases": [
+    {
+      "time": "2026-12-10T10:40:22Z",
+      "name": "test",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T10:40:36Z",
+      "name": "desktop",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T10:40:51Z",
+      "name": "suite",
+      "status": "PASS",
+      "detail": "all cases completed"
+    }
+  ],
+  "cases": [
+    {
+      "time": "2026-12-10T10:40:37Z",
+      "name": "desktop",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T10:40:37Z",
+      "name": "install",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T10:40:43Z",
+      "name": "launch",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T10:40:45Z",
+      "name": "kindle",
+      "status": "PASS",
+      "detail": "root=E:\\ label=KINDLE"
+    },
+    {
+      "time": "2026-12-10T10:40:46Z",
+      "name": "fixture",
+      "status": "PASS",
+      "detail": "clippings=93 sdr=True krds=34"
+    },
+    {
+      "time": "2026-12-10T10:40:47Z",
+      "name": "write",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T10:40:49Z",
+      "name": "restart",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T10:40:50Z",
+      "name": "session",
+      "status": "SKIP",
+      "detail": "online=false"
+    }
+  ],
+  "screenshots": [
+    "screenshots/desktop-PASS.png",
+    "screenshots/desktop-probe.png",
+    "screenshots/fixture-PASS.png",
+    "screenshots/install-PASS.png",
+    "screenshots/kindle-PASS.png",
+    "screenshots/launch-PASS.png",
+    "screenshots/restart-PASS.png",
+    "screenshots/session-SKIP.png",
+    "screenshots/write-PASS.png"
+  ],
+  "run_url": "",
+  "run_id": "48527218388"
+}

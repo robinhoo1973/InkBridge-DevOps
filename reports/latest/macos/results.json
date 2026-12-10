@@ -1,0 +1,84 @@
+{
+  "os": "macos",
+  "product_ref": "main",
+  "suite": "macos-full",
+  "finished": "2026-12-10T11:08:59Z",
+  "verdict": "PASS",
+  "reason": "",
+  "phases": [
+    {
+      "time": "2026-12-10T11:08:01Z",
+      "name": "suite",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:25Z",
+      "name": "suite",
+      "status": "PASS",
+      "detail": "all cases completed"
+    }
+  ],
+  "cases": [
+    {
+      "time": "2026-12-10T11:08:02Z",
+      "name": "desktop",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:02Z",
+      "name": "install",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:07Z",
+      "name": "launch",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:11Z",
+      "name": "kindle",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:13Z",
+      "name": "fixture",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:14Z",
+      "name": "write",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:21Z",
+      "name": "restart",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T11:08:24Z",
+      "name": "session",
+      "status": "SKIP",
+      "detail": "not applicable"
+    }
+  ],
+  "screenshots": [
+    "screenshots/desktop-PASS.png",
+    "screenshots/fixture-PASS.png",
+    "screenshots/install-PASS.png",
+    "screenshots/kindle-PASS.png",
+    "screenshots/launch-PASS.png",
+    "screenshots/restart-PASS.png",
+    "screenshots/session-SKIP.png",
+    "screenshots/write-PASS.png"
+  ],
+  "run_url": "",
+  "run_id": "48532075405"
+}

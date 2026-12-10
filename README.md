@@ -26,6 +26,14 @@ InkBridge 的专用 CI 仓库。产品代码不在这里。
 覆盖矩阵与“smoke / 全流程”边界见
 [docs/TEST-MATRIX.md](docs/TEST-MATRIX.md)。
 
+## 最新测试报告
+
+三平台合并报告：[reports/latest/index.md](reports/latest/index.md)
+
+- [Linux](reports/latest/linux/report.md)
+- [Windows](reports/latest/windows/report.md)
+- [macOS](reports/latest/macos/report.md)
+
 ## 触发
 
 手动：

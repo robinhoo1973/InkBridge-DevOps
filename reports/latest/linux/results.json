@@ -1,0 +1,140 @@
+{
+  "os": "linux",
+  "product_ref": "main",
+  "finished": "2026-12-10T09:36:29Z",
+  "verdict": "PASS",
+  "reason": "",
+  "phases": [
+    {
+      "time": "2026-12-10T09:34:04Z",
+      "name": "preflight",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:34:04Z",
+      "name": "preflight",
+      "status": "PASS",
+      "detail": "KVM=yes free=871GB"
+    },
+    {
+      "time": "2026-12-10T09:34:26Z",
+      "name": "cache",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:34:26Z",
+      "name": "cache",
+      "status": "PASS",
+      "detail": "golden qcow2 cached"
+    },
+    {
+      "time": "2026-12-10T09:34:45Z",
+      "name": "boot",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:34:53Z",
+      "name": "boot",
+      "status": "PASS",
+      "detail": "guest reachable"
+    },
+    {
+      "time": "2026-12-10T09:35:09Z",
+      "name": "kindle",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:35:12Z",
+      "name": "kindle",
+      "status": "PASS",
+      "detail": "virtual Kindle attached"
+    },
+    {
+      "time": "2026-12-10T09:35:34Z",
+      "name": "tests",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:35:36Z",
+      "name": "build",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:35:40Z",
+      "name": "bundle",
+      "status": "PASS",
+      "detail": "product and suite copied"
+    },
+    {
+      "time": "2026-12-10T09:35:49Z",
+      "name": "tests",
+      "status": "PASS",
+      "detail": "5 cases"
+    },
+    {
+      "time": "2026-12-10T09:36:06Z",
+      "name": "cleanup",
+      "status": "START",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:36:07Z",
+      "name": "cleanup",
+      "status": "PASS",
+      "detail": "QEMU stopped; overlay removed"
+    },
+    {
+      "time": "2026-12-10T09:36:29Z",
+      "name": "report",
+      "status": "START",
+      "detail": ""
+    }
+  ],
+  "cases": [
+    {
+      "time": "2026-12-10T09:35:41Z",
+      "name": "install",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:35:42Z",
+      "name": "launch",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:35:47Z",
+      "name": "kindle",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:35:48Z",
+      "name": "restart",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "time": "2026-12-10T09:35:48Z",
+      "name": "session",
+      "status": "SKIP",
+      "detail": "not applicable"
+    }
+  ],
+  "screenshots": [
+    "screenshots/linux-install-PASS-20261210T093541Z.png",
+    "screenshots/linux-kindle-PASS-20261210T093547Z.png",
+    "screenshots/linux-launch-PASS-20261210T093542Z.png",
+    "screenshots/linux-restart-PASS-20261210T093548Z.png",
+    "screenshots/linux-session-SKIP-20261210T093548Z.png"
+  ],
+  "run_url": "",
+  "run_id": "48515828006"
+}
