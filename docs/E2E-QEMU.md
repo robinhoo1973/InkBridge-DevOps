@@ -185,7 +185,8 @@ Repository variables:
 
 | Name | Purpose |
 |---|---|
-| `QEMU_CACHE_ROOT` | Persistent cache path on the runner |
+| `E2E_STATE_ROOT` | Persistent root for cache, work, and reports; default `$HOME/.cache/inkbridge-e2e` |
+| `QEMU_CACHE_ROOT` | Override the cache path only |
 | `TART_BASE_IMAGE` | macOS base image, default `ghcr.io/cirruslabs/macos-sonoma-base:latest` |
 
 The `e2e` environment should require reviewers for secret access.
