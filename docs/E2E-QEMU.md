@@ -111,6 +111,23 @@ $QEMU_CACHE_ROOT/
 rebuild. Each run creates a qcow2 overlay or a Tart clone; the golden image is
 never mutated.
 
+## OS configuration contract
+
+| OS | Base | GUI | Login / access | Test channel |
+|---|---|---|---|---|
+| Linux | Debian 13 genericcloud minimal | XFCE on `:0` via LightDM | `runner` autologin, SSH key, `xhost +local:` | SSH + QMP screenshots |
+| Windows | Windows 11 Enterprise/LTSC Evaluation | Full desktop, CJK fonts | `runner` local admin autologon, OpenSSH key | SSH + QMP screenshots |
+| macOS | Apple Silicon Tart base | macOS desktop | `admin`, SSH key | SSH + Tart VNC/screencapture |
+
+VM hardware:
+
+- Linux: Q35 + KVM, virtio disk/net, XHCI for the Kindle USB disk.
+- Windows: Q35 + OVMF, AHCI disk, e1000e NIC, XHCI for the Kindle USB disk.
+- macOS: Apple Virtualization via Tart; Kindle volume is an attached DMG.
+
+The self-hosted runner must have KVM for Linux/Windows, and Apple Silicon for
+macOS. Hosted `ubuntu-latest` is not sufficient.
+
 ## Provisioning
 
 ### Linux
