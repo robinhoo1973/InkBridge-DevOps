@@ -14,7 +14,7 @@ on:
         default: false
         type: boolean
       kindle:
-        description: Attach the virtual Kindle SD volume
+        description: Attach the virtual Kindle VHDX
         required: false
         default: true
         type: boolean
@@ -30,149 +30,193 @@ concurrency:
 
 env:
   OS_FAMILY: windows
-  E2E_STATE_ROOT: ${{ vars.E2E_STATE_ROOT }}
-  QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
-  QEMU_OS_VERSION: windows11-eval
-  MIN_FREE_GB: "80"
-  WINDOWS_IMAGE_INDEX: ${{ vars.WINDOWS_IMAGE_INDEX || '1' }}
-  ARIA2_CONNECTIONS: ${{ vars.ARIA2_CONNECTIONS || '8' }}
-  QEMU_IMAGE_REVISION: ${{ vars.QEMU_IMAGE_REVISION || '1' }}
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
   ONLINE: ${{ github.event.inputs.online || github.event.client_payload.online || 'false' }}
   KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}
 
 jobs:
   preflight:
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
+    runs-on: windows-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Preflight
-        run: scripts/qemu/preflight.sh "$OS_FAMILY"
+      - name: Probe runner desktop
+        shell: pwsh
+        run: ./scripts/windows/preflight.ps1
+      - name: Upload preflight evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-windows-preflight
+          path: ${{ runner.temp }}/preflight/
+          if-no-files-found: warn
+          retention-days: 14
 
-  cache:
-    needs: preflight
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
-    timeout-minutes: 15
-    outputs:
-      hit: ${{ steps.lookup.outputs.hit }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Look up clean OS cache
-        id: lookup
-        run: scripts/qemu/cache.sh lookup "$OS_FAMILY"
-
-  provision:
-    needs: [preflight, cache]
-    if: always() && needs.preflight.result == 'success' && needs.cache.result == 'success' && needs.cache.outputs.hit != 'true'
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
-    timeout-minutes: 240
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Provision clean Windows guest
-        env:
-          WINDOWS_ISO_URL: ${{ vars.WINDOWS_ISO_URL }}
-          WINDOWS_ISO_SHA256: ${{ vars.WINDOWS_ISO_SHA256 }}
-        run: scripts/qemu/provision-windows.sh
-
-  boot:
-    needs: [preflight, cache, provision]
-    if: |
-      always() &&
-      needs.preflight.result == 'success' &&
-      needs.cache.result == 'success' &&
-      (needs.cache.outputs.hit == 'true' || needs.provision.result == 'success')
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
+  build:
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Boot disposable Windows guest
-        run: scripts/qemu/boot.sh "$OS_FAMILY"
-
-  kindle:
-    needs: boot
-    if: always() && needs.boot.result == 'success'
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Create and attach Kindle SD
-        if: env.KINDLE == 'true'
-        run: scripts/qemu/kindle.sh attach "$OS_FAMILY"
-
-  test:
-    needs: [boot, kindle]
-    if: always() && needs.boot.result == 'success'
-    environment: e2e
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: Checkout product
+        uses: actions/checkout@v4
         with:
           repository: robinhoo1973/InkBridge
           ref: ${{ env.PRODUCT_REF }}
           path: product
           token: ${{ secrets.PRODUCT_TOKEN || github.token }}
-      - uses: ./.github/actions/e2e-state
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.4"
+          cache-dependency-path: product/go/go.sum
+      - name: Install MinGW
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gcc-mingw-w64-x86-64 zip
+      - name: Build Windows GUI
+        run: |
+          chmod +x scripts/windows/build.sh
+          scripts/windows/build.sh "$GITHUB_WORKSPACE/product" "$RUNNER_TEMP/build"
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-windows-build
+          path: ${{ runner.temp }}/build/
+          if-no-files-found: error
+          retention-days: 14
+
+  kindle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-utils dosfstools mtools parted python3
+      - name: Create Kindle VHDX
+        run: |
+          chmod +x scripts/windows/kindle.sh
+          scripts/windows/kindle.sh "$RUNNER_TEMP/kindle"
+      - name: Upload Kindle disk
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-windows-kindle
+          path: ${{ runner.temp }}/kindle/kindle.vhdx
+          if-no-files-found: error
+          retention-days: 14
+
+  test:
+    needs: [preflight, build, kindle]
+    if: always() && needs.preflight.result == 'success' && needs.build.result == 'success' && needs.kindle.result == 'success'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download build
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-windows-build
+          path: ${{ runner.temp }}/dist
+      - name: Download Kindle disk
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-windows-kindle
+          path: ${{ runner.temp }}/kindle
+      - name: Mount Kindle VHDX
+        shell: pwsh
+        run: |
+          $vhd = Get-ChildItem "$env:RUNNER_TEMP\kindle" -Filter *.vhdx | Select-Object -First 1
+          if (-not $vhd) { throw "kindle.vhdx was not downloaded" }
+          Mount-DiskImage -ImagePath $vhd.FullName | Out-Null
+          Start-Sleep -Seconds 2
+          $vol = Get-DiskImage -ImagePath $vhd.FullName | Get-Volume
+          if (-not $vol -or -not $vol.DriveLetter) { throw "Kindle VHDX has no drive letter" }
+          if ($vol.DriveLetter -ne "K") {
+            Set-Partition -DriveLetter $vol.DriveLetter -NewDriveLetter K
+            Set-Volume -DriveLetter K -NewFileSystemLabel Kindle
+          }
+          Get-Volume -DriveLetter K | Format-List
+          "KINDLE_ROOT=K:\" >> $env:GITHUB_ENV
+          "KINDLE_VHDX=$($vhd.FullName)" >> $env:GITHUB_ENV
+      - name: Stage product and report
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\ib-e2e\src, C:\ib-e2e\report | Out-Null
+          tar -xzf "$env:RUNNER_TEMP\dist\source.tgz" -C C:\ib-e2e\src
+          if (-not (Test-Path "C:\ib-e2e\src\install.ps1")) { throw "install.ps1 missing from source bundle" }
+          "APP_BIN=C:\ib-install\inkbridge.exe" >> $env:GITHUB_ENV
+          "SOURCE_DIR=C:\ib-e2e\src" >> $env:GITHUB_ENV
+          "INSTALL_ARCHIVE=$env:RUNNER_TEMP\dist\install.zip" >> $env:GITHUB_ENV
+          "REPORT_DIR=C:\ib-e2e\report" >> $env:GITHUB_ENV
       - name: Prepare WeRead session
         if: env.ONLINE == 'true'
+        shell: pwsh
         env:
           WEREAD_CREDENTIALS_B64: ${{ secrets.WEREAD_CREDENTIALS_B64 }}
         run: |
-          set -euo pipefail
-          [ -n "$WEREAD_CREDENTIALS_B64" ] || { echo "WEREAD_CREDENTIALS_B64 is not set" >&2; exit 1; }
-          umask 077
-          mkdir -p "$RUNNER_TEMP/ib-weread"
-          printf '%s' "$WEREAD_CREDENTIALS_B64" | base64 -d > "$RUNNER_TEMP/ib-weread/credentials.json"
-          chmod 600 "$RUNNER_TEMP/ib-weread/credentials.json"
-          echo "WEREAD_CONFIG_DIR=$RUNNER_TEMP/ib-weread" >> "$GITHUB_ENV"
-      - name: Run full-flow suite
-        run: scripts/e2e/run-full-flow.sh "$OS_FAMILY"
-
-  cleanup:
-    needs: [boot, kindle, test]
-    if: always()
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-      - name: Stop VM
-        run: scripts/qemu/stop.sh "$OS_FAMILY"
+          if (-not $env:WEREAD_CREDENTIALS_B64) { throw "WEREAD_CREDENTIALS_B64 is not set" }
+          New-Item -ItemType Directory -Force -Path C:\ib-weread | Out-Null
+          [IO.File]::WriteAllBytes("C:\ib-weread\credentials.json", [Convert]::FromBase64String($env:WEREAD_CREDENTIALS_B64))
+          "WEREAD_CONFIG_DIR=C:\ib-weread" >> $env:GITHUB_ENV
+      - name: Run Windows full-flow suite
+        shell: pwsh
+        run: |
+          & "$env:GITHUB_WORKSPACE\scripts\windows\suite.ps1"
+          exit $LASTEXITCODE
+      - name: Upload raw report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-windows-raw
+          path: C:\ib-e2e\report\
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Dismount Kindle VHDX
+        if: always() && env.KINDLE_VHDX
+        shell: pwsh
+        run: |
+          try { Dismount-DiskImage -ImagePath $env:KINDLE_VHDX | Out-Null } catch { Write-Warning $_.Exception.Message }
 
   report:
-    needs: cleanup
+    needs: [test]
     if: always()
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
-    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
-        id: state
+      - name: Download raw report
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-windows-raw
+          path: report
       - name: Render report
-        run: scripts/e2e/report.sh "$OS_FAMILY"
+        run: |
+          mkdir -p report
+          python3 scripts/e2e/report.py \
+            --dir report \
+            --os windows \
+            --product-ref "$PRODUCT_REF"
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: e2e-windows-report
-          path: ${{ steps.state.outputs.report_dir }}/
-          if-no-files-found: error
+          path: report/
+          if-no-files-found: warn
           retention-days: 30
 
   gate:
-    needs: report
+    needs: [report]
     if: always()
-    runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/e2e-state
+      - name: Download report
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-windows-report
+          path: report
       - name: Enforce verdict
-        run: scripts/e2e/gate.sh "$OS_FAMILY"
+        run: |
+          test -f report/verdict
+          test "$(tr -d '[:space:]' < report/verdict)" = PASS
