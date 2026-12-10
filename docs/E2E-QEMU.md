@@ -36,6 +36,15 @@ workflows therefore use self-hosted runners.
 | Windows | `self-hosted`, `linux`, `x64`, `inkbridge-e2e`, `qemu`, `guest-windows` | Linux x64 with `/dev/kvm`; Windows runs as a QEMU guest |
 | macOS | `self-hosted`, `macOS`, `arm64`, `inkbridge-e2e`, `qemu`, `guest-macos` | Apple Silicon Mac |
 
+Runner host naming:
+
+- `inkbridge-devops-linux` — Linux host; may also run the Windows QEMU guest via the `guest-windows` label.
+- `inkbridge-devops-windows` — reserved for a native Windows host.
+- `inkbridge-devops-macos` — Apple Silicon host for the macOS guest.
+
+Do not use machine-specific names such as a Windows account name as the runner
+or host name.
+
 Linux/Windows host packages:
 
 ```bash
