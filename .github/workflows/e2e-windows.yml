@@ -33,6 +33,7 @@ env:
   E2E_STATE_ROOT: ${{ vars.E2E_STATE_ROOT }}
   QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
   MIN_FREE_GB: "80"
+  WINDOWS_IMAGE_INDEX: ${{ vars.WINDOWS_IMAGE_INDEX || '1' }}
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
   ONLINE: ${{ github.event.inputs.online || github.event.client_payload.online || 'false' }}
   KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}

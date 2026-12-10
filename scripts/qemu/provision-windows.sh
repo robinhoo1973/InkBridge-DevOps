@@ -49,11 +49,16 @@ OVMF_VARS_SRC=${OVMF_VARS_SRC:-/usr/share/OVMF/OVMF_VARS_4M.fd}
 ensure_ssh_key
 pubkey=$(cat "$(ssh_key_path).pub")
 admin_password=$(python3 -c 'import secrets; print(secrets.token_urlsafe(18))')
-python3 - "$ROOT/scripts/qemu/windows-autounattend.xml" "$WORK/autounattend.xml" "$admin_password" "$pubkey" <<'PY'
+image_index=${WINDOWS_IMAGE_INDEX:-1}
+python3 - "$ROOT/scripts/qemu/windows-autounattend.xml" "$WORK/autounattend.xml" "$admin_password" "$pubkey" "$image_index" <<'PY'
 import sys
-src, dst, password, pubkey = sys.argv[1:5]
+src, dst, password, pubkey, image_index = sys.argv[1:6]
 text = open(src, encoding="utf-8").read()
-text = text.replace("@@ADMIN_PASSWORD@@", password).replace("@@SSH_PUBKEY@@", pubkey)
+text = (
+    text.replace("@@ADMIN_PASSWORD@@", password)
+    .replace("@@SSH_PUBKEY@@", pubkey)
+    .replace("@@IMAGE_INDEX@@", image_index)
+)
 open(dst, "w", encoding="utf-8").write(text)
 PY
 rm -f "$WORK/autounattend.iso"
