@@ -68,7 +68,7 @@ jobs:
     needs: [preflight, cache]
     if: always() && needs.preflight.result == 'success' && needs.cache.result == 'success' && needs.cache.outputs.hit != 'true'
     runs-on: [self-hosted, linux, x64, inkbridge-e2e, qemu, guest-windows]
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/e2e-state
