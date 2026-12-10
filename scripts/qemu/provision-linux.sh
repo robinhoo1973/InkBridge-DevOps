@@ -32,19 +32,8 @@ cleanup() {
 }
 trap 'rc=$?; cleanup; if [ "$rc" -ne 0 ]; then phase provision FAIL "exit $rc"; fi' EXIT
 
-download() {
-  local url=$1 out=$2
-  if [ ! -f "$out" ]; then
-    log "downloading $url"
-    curl -fL --retry 3 --retry-delay 5 -o "$out.tmp" "$url"
-    mv "$out.tmp" "$out"
-  fi
-}
-
-if [ ! -f "$BASE" ]; then
-  download "$IMAGE_URL" "$BASE"
-fi
-download "$SUMS_URL" "$CACHE/base/SHA256SUMS"
+download_file "$IMAGE_URL" "$BASE"
+download_file "$SUMS_URL" "$CACHE/base/SHA256SUMS"
 expected=$(awk -v f="$(basename "$BASE")" '
   {
     name = $2

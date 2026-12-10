@@ -35,11 +35,7 @@ cleanup() {
 trap 'rc=$?; cleanup; if [ "$rc" -ne 0 ]; then phase provision FAIL "exit $rc"; fi' EXIT
 
 ISO="$CACHE/base/windows11-eval.iso"
-if [ ! -f "$ISO" ]; then
-  log "downloading Windows 11 evaluation ISO"
-  curl -fL --retry 3 --retry-delay 10 -o "$ISO.tmp" "$WINDOWS_ISO_URL"
-  mv "$ISO.tmp" "$ISO"
-fi
+download_file "$WINDOWS_ISO_URL" "$ISO"
 if [ -n "${WINDOWS_ISO_SHA256:-}" ]; then
   actual=$(sha256_file "$ISO")
   [ "$actual" = "$WINDOWS_ISO_SHA256" ] || die "Windows ISO checksum mismatch"

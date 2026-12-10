@@ -48,6 +48,31 @@ require_cmd() {
   command -v "$1" >/dev/null 2>&1 || die "missing command: $1"
 }
 
+download_file() {
+  local url=$1 out=$2 dir base tmp connections
+  [ -s "$out" ] && return 0
+  dir=$(dirname "$out")
+  base=$(basename "$out")
+  tmp="${base}.tmp"
+  mkdir -p "$dir"
+  log "downloading $(basename "$out")"
+  if command -v aria2c >/dev/null 2>&1; then
+    connections=${ARIA2_CONNECTIONS:-8}
+    if aria2c --allow-overwrite=true --auto-file-renaming=false \
+      --file-allocation=none --summary-interval=0 --console-log-level=warn \
+      --max-tries=5 --retry-wait=5 --continue=true \
+      -x "$connections" -s "$connections" -k 1M \
+      -d "$dir" -o "$tmp" "$url"; then
+      mv "$dir/$tmp" "$out"
+      return 0
+    fi
+    rm -f "$dir/$tmp"
+    warn "aria2c failed; falling back to curl"
+  fi
+  curl -fL --retry 5 --retry-delay 5 --continue-at - -o "$out.tmp" "$url"
+  mv "$out.tmp" "$out"
+}
+
 ensure_dirs() {
   mkdir -p "$REPORT_DIR"/logs "$REPORT_DIR"/screenshots
   mkdir -p "$(os_work_dir)" "$(os_cache_dir)"

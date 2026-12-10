@@ -51,8 +51,11 @@ Linux/Windows host packages:
 sudo apt-get install -y \
   qemu-system-x86 qemu-utils cloud-image-utils genisoimage \
   parted dosfstools mtools ovmf mingw-w64 zip \
-  imagemagick curl jq
+  imagemagick curl jq aria2
 ```
+
+Downloads use `aria2c` with 8 connections by default. Set
+`ARIA2_CONNECTIONS` to change it; `curl` is the fallback.
 
 Install Go 1.24.4 or newer on the runner; the guest installs its own GUI
 libraries, but the host builds the product binary.
