@@ -1,0 +1,57 @@
+name: install-probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Official one-liner
+        run: |
+          set -x
+          export HOME="$RUNNER_TEMP/online-home"
+          mkdir -p "$HOME"
+          curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | HOME="$HOME" bash 2>&1 | tee "$RUNNER_TEMP/install.log"
+          test -x "$HOME/.local/share/InkBridge/inkbridge"
+          "$HOME/.local/share/InkBridge/inkbridge" -version | tee "$RUNNER_TEMP/version.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-probe-linux
+          path: ${{ runner.temp }}/install.log
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Official one-liner
+        shell: pwsh
+        run: |
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\localappdata"
+          New-Item -ItemType Directory -Force -Path $env:LOCALAPPDATA | Out-Null
+          Invoke-Expression "irm https://robinhoo1973.github.io/InkBridge/install.ps1 | iex"
+          $exe = "$env:LOCALAPPDATA\Programs\InkBridge\inkbridge.exe"
+          if (-not (Test-Path $exe)) { throw "installed exe missing: $exe" }
+          Get-Item $exe | Format-List FullName,Length,LastWriteTime
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-probe-windows
+          path: ${{ runner.temp }}/install.log
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - name: Official one-liner
+        run: |
+          set -x
+          export HOME="$RUNNER_TEMP/online-home"
+          mkdir -p "$HOME"
+          curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | HOME="$HOME" bash 2>&1 | tee "$RUNNER_TEMP/install.log"
+          test -x "$HOME/.local/share/InkBridge/inkbridge"
+          "$HOME/.local/share/InkBridge/inkbridge" -version | tee "$RUNNER_TEMP/version.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-probe-macos
+          path: ${{ runner.temp }}/install.log

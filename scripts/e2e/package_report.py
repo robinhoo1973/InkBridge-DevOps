@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Make an E2E artifact self-explanatory.
+
+- index.html: report.html with every screenshot embedded as a data URI, so
+  opening a single file works without the screenshots directory.
+- README.txt: verdict, case list, and how to open the report.
+"""
+import argparse
+import base64
+import os
+import re
+import sys
+
+
+def read(path, default=""):
+    try:
+        with open(path, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return default
+
+
+def cases(dirpath):
+    rows = []
+    path = os.path.join(dirpath, "cases.tsv")
+    for line in read(path).splitlines():
+        parts = line.split("\t", 3)
+        if len(parts) >= 3:
+            rows.append((parts[1], parts[2], parts[3] if len(parts) > 3 else ""))
+    return rows
+
+
+def embed_html(html, dirpath):
+    def repl(match):
+        rel = match.group(3)
+        if rel.startswith("data:"):
+            return match.group(0)
+        path = os.path.join(dirpath, rel)
+        try:
+            with open(path, "rb") as f:
+                encoded = base64.b64encode(f.read()).decode("ascii")
+        except OSError:
+            return match.group(0)
+        return "%s%sdata:image/png;base64,%s%s" % (
+            match.group(1), match.group(2), encoded, match.group(2))
+
+    return re.sub(r"""(src=)(['"])([^'"]+\.png)\2""", repl, html)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dir", required=True)
+    args = ap.parse_args()
+    d = args.dir
+    verdict = read(os.path.join(d, "verdict"), "UNKNOWN").strip() or "UNKNOWN"
+    rows = cases(d)
+    os_name = "unknown"
+    try:
+        import json
+        with open(os.path.join(d, "results.json"), encoding="utf-8") as f:
+            os_name = json.load(f).get("os") or os_name
+    except (OSError, ValueError):
+        pass
+
+    html = read(os.path.join(d, "report.html"))
+    if not html:
+        html = "<!doctype html><html><body><h1>InkBridge E2E</h1></body></html>"
+    html = embed_html(html, d)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    with open(os.path.join(d, "report-standalone.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+    lines = [
+        "InkBridge E2E report",
+        "====================",
+        "OS: %s" % os_name,
+        "Verdict: %s" % verdict,
+        "",
+        "Open index.html in a browser. All screenshots are embedded;",
+        "no sidecar files are required.",
+        "",
+        "Cases:",
+    ]
+    for name, status, detail in rows:
+        lines.append("  %-12s %-5s %s" % (name, status, detail))
+    if not rows:
+        lines.append("  (no cases recorded)")
+    with open(os.path.join(d, "README.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+    print("packaged %s: %s, %d case(s)" % (d, verdict, len(rows)))
+
+
+if __name__ == "__main__":
+    main()
