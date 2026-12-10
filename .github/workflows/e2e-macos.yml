@@ -124,10 +124,6 @@ jobs:
         run: |
           tar -xzf "$RUNNER_TEMP/dist/source.tgz" -C /tmp/ib-e2e/src
           test -f /tmp/ib-e2e/src/install.sh
-      - name: Compile screenshot overlay
-        run: |
-          mkdir -p /tmp/ib-e2e
-          swiftc -O "$GITHUB_WORKSPACE/scripts/macos/overlay.swift" -o /tmp/ib-e2e/overlay
       - name: Mount Kindle volume
         run: |
           set +e
@@ -161,7 +157,6 @@ jobs:
           ONLINE="${ONLINE:-false}" \
           WEREAD_CONFIG_DIR="${WEREAD_CONFIG_DIR:-}" \
           REPORT_DIR=/tmp/ib-e2e/report \
-          OVERLAY=/tmp/ib-e2e/overlay \
           bash /tmp/ib-e2e/suite.sh
       - name: Upload raw report
         if: always()
@@ -188,6 +183,17 @@ jobs:
         with:
           name: e2e-macos-raw
           path: report
+      - name: Annotate screenshots
+        run: |
+          if ls report/screenshots/*.png >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
+            for f in report/screenshots/*.png; do
+              name=$(basename "$f" .png)
+              convert "$f" -gravity northwest -pointsize 36 -fill white \
+                -undercolor '#000000C0' -annotate +20+20 "InkBridge E2E $name" "$f"
+            done
+          fi
       - name: Render report
         run: |
           mkdir -p report

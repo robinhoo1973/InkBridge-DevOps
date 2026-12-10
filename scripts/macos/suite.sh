@@ -11,7 +11,6 @@ KINDLE_ROOT=${KINDLE_ROOT:-/Volumes/Kindle}
 ONLINE=${ONLINE:-false}
 WEREAD_CONFIG_DIR=${WEREAD_CONFIG_DIR:-}
 REPORT_DIR=${REPORT_DIR:?}
-OVERLAY=${OVERLAY:-/tmp/ib-e2e/overlay}
 STATE=${STATE_DIR:-/tmp/ib-e2e-state}
 APP=/tmp/ib-e2e/InkBridgeTest.app
 LOG=/tmp/ib-e2e-app.log
@@ -43,11 +42,7 @@ screenshot() {
     printf '%s\n' "screencapture failed for $name" >>"$REPORT_DIR/logs/screenshot.log"
     return 0
   fi
-  if [ -x "$OVERLAY" ]; then
-    "$OVERLAY" "$raw" "$out" "InkBridge E2E ${name}-${status}" >/dev/null 2>&1 || cp -f "$raw" "$out"
-  else
-    cp -f "$raw" "$out"
-  fi
+  cp -f "$raw" "$out"
   rm -f "$raw"
 }
 
