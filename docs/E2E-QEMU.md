@@ -126,8 +126,9 @@ never mutated.
 
 ### Windows
 
-- Requires a direct Windows 11 evaluation ISO URL in the `WINDOWS_ISO_URL`
-  secret. The ISO is not redistributed.
+- Requires a direct Windows 11 Enterprise Evaluation (or Enterprise LTSC
+  Evaluation) ISO URL in the `WINDOWS_ISO_URL` secret. The ISO is not
+  redistributed.
 - Renders `scripts/qemu/windows-autounattend.xml` with a random local admin
   password and the runner SSH public key.
 - Installs with QEMU + OVMF, Q35, IDE disk and e1000e NIC, so no virtio driver
