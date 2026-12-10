@@ -110,7 +110,9 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommen
   xfce4-session xfwm4 xfce4-panel xfce4-settings xfce4-terminal xfdesktop4 thunar \
   lightdm lightdm-gtk-greeter dbus-x11 \
   fonts-noto-cjk imagemagick xdotool \
-  libgl1 libgl1-mesa-dri ca-certificates curl unzip python3
+  libgl1 libgl1-mesa-dri libxkbcommon-x11-0 libxi6 libxcursor1 \
+  libxrandr2 libxinerama1 libxxf86vm1 \
+  ca-certificates curl unzip python3
 sudo groupadd -f autologin || true
 sudo usermod -aG autologin runner || true
 sudo mkdir -p /etc/lightdm/lightdm.conf.d /etc/xdg/autostart
