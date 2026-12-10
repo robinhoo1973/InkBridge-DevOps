@@ -42,7 +42,7 @@ case "$OS_FAMILY" in
     )
 
     if [ "$OS_FAMILY" = linux ]; then
-      qemu-system-x86_64 "${common[@]}" \
+      env -u RUNNER_TRACKING_ID qemu-system-x86_64 "${common[@]}" \
         -drive file="$WORK/run.qcow2",if=virtio,format=qcow2 \
         -device virtio-net-pci,netdev=net0 \
         -device virtio-rng-pci
@@ -52,7 +52,7 @@ case "$OS_FAMILY" in
       OVMF_VARS_SRC=${OVMF_VARS_SRC:-/usr/share/OVMF/OVMF_VARS_4M.fd}
       [ -f "$CACHE/OVMF_VARS.fd" ] || die "Windows OVMF vars missing from cache; re-provision"
       cp "$CACHE/OVMF_VARS.fd" "$WORK/OVMF_VARS.fd"
-      qemu-system-x86_64 "${common[@]}" \
+      env -u RUNNER_TRACKING_ID qemu-system-x86_64 "${common[@]}" \
         -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
         -drive if=pflash,format=raw,file="$WORK/OVMF_VARS.fd" \
         -drive file="$WORK/run.qcow2",if=none,id=disk0,format=qcow2 \
@@ -80,7 +80,7 @@ data = json.load(sys.stdin)
 sys.exit(0 if any(item.get("Name") == name for item in data) else 1)
 ' "$RUN_VM" && tart delete "$RUN_VM" >/dev/null 2>&1 || true
     tart clone inkbridge-macos-base "$RUN_VM"
-    nohup tart run --vnc-experimental "$RUN_VM" >"$WORK/tart.log" 2>&1 &
+    nohup env -u RUNNER_TRACKING_ID tart run --vnc-experimental "$RUN_VM" >"$WORK/tart.log" 2>&1 &
     tart_pid=$!
     for _ in $(seq 1 120); do
       vm_ip=$(tart ip "$RUN_VM" 2>/dev/null || true)
