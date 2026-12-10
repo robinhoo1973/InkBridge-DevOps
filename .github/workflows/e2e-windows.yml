@@ -35,6 +35,8 @@ env:
   QEMU_OS_VERSION: windows11-eval
   MIN_FREE_GB: "80"
   WINDOWS_IMAGE_INDEX: ${{ vars.WINDOWS_IMAGE_INDEX || '1' }}
+  ARIA2_CONNECTIONS: ${{ vars.ARIA2_CONNECTIONS || '8' }}
+  QEMU_IMAGE_REVISION: ${{ vars.QEMU_IMAGE_REVISION || '1' }}
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
   ONLINE: ${{ github.event.inputs.online || github.event.client_payload.online || 'false' }}
   KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}
@@ -72,8 +74,8 @@ jobs:
       - uses: ./.github/actions/e2e-state
       - name: Provision clean Windows guest
         env:
-          WINDOWS_ISO_URL: ${{ secrets.WINDOWS_ISO_URL }}
-          WINDOWS_ISO_SHA256: ${{ secrets.WINDOWS_ISO_SHA256 }}
+          WINDOWS_ISO_URL: ${{ secrets.WINDOWS_ISO_URL || vars.WINDOWS_ISO_URL }}
+          WINDOWS_ISO_SHA256: ${{ secrets.WINDOWS_ISO_SHA256 || vars.WINDOWS_ISO_SHA256 }}
         run: scripts/qemu/provision-windows.sh
 
   boot:

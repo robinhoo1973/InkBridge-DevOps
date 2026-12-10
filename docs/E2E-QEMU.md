@@ -238,8 +238,19 @@ Repository variables:
 | `E2E_STATE_ROOT` | Persistent root for cache, work, and reports; default `$HOME/.cache/inkbridge-e2e` |
 | `QEMU_CACHE_ROOT` | Override the cache path only |
 | `QEMU_CACHE_COMPRESS` | `1` compresses golden qcow2; default `0` for faster boots |
-| `TART_BASE_IMAGE` | macOS base image, default `ghcr.io/cirruslabs/macos-sonoma-base:latest` |
+| `QEMU_IMAGE_REVISION` | Cache revision; bump to force a rebuild |
+| `DEBIAN_RELEASE` | Debian codename, default `trixie` |
+| `DEBIAN_VERSION` | Debian version, default `13` |
+| `DEBIAN_IMAGE_URL` | Debian genericcloud qcow2 URL override |
+| `DEBIAN_SUMS_URL` | Debian SHA512SUMS URL override |
+| `WINDOWS_ISO_URL` | Public/non-signed Windows ISO URL; a secret of the same name takes precedence |
+| `WINDOWS_ISO_SHA256` | Optional ISO checksum; secret takes precedence |
 | `WINDOWS_IMAGE_INDEX` | Windows WIM index, default `1` (Enterprise/LTSC Evaluation) |
+| `ARIA2_CONNECTIONS` | Download connections, default `8` |
+| `TART_BASE_IMAGE` | macOS base image, default `ghcr.io/cirruslabs/macos-sonoma-base:latest` |
+
+Put only public, non-signed URLs in variables. Variables are not masked in logs;
+use secrets for URLs with tokens, SAS signatures or cookies.
 
 The `e2e` environment should require reviewers for secret access.
 

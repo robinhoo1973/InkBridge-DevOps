@@ -33,6 +33,12 @@ env:
   E2E_STATE_ROOT: ${{ vars.E2E_STATE_ROOT }}
   QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
   QEMU_OS_VERSION: debian-13-xfce
+  DEBIAN_RELEASE: ${{ vars.DEBIAN_RELEASE || 'trixie' }}
+  DEBIAN_VERSION: ${{ vars.DEBIAN_VERSION || '13' }}
+  DEBIAN_IMAGE_URL: ${{ vars.DEBIAN_IMAGE_URL }}
+  DEBIAN_SUMS_URL: ${{ vars.DEBIAN_SUMS_URL }}
+  ARIA2_CONNECTIONS: ${{ vars.ARIA2_CONNECTIONS || '8' }}
+  QEMU_IMAGE_REVISION: ${{ vars.QEMU_IMAGE_REVISION || '1' }}
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
   ONLINE: ${{ github.event.inputs.online || github.event.client_payload.online || 'false' }}
   KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}
