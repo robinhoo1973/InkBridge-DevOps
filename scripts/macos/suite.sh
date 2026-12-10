@@ -23,7 +23,10 @@ mkdir -p "$REPORT_DIR/logs" "$REPORT_DIR/screenshots"
 printf '%s\n' "macos-full" >"$REPORT_DIR/suite.txt"
 : >"$REPORT_DIR/phases.tsv"
 
-emit() { printf 'E2E_STEP %s %s %s\n' "$1" "$2" "${3:-}"; }
+emit() {
+  printf 'E2E_STEP %s %s %s\n' "$1" "$2" "${3:-}"
+  printf '%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" "$2" "${3:-}" >>"$REPORT_DIR/cases.tsv"
+}
 phase() {
   printf '%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$1" "$2" "${3:-}" >>"$REPORT_DIR/phases.tsv"
 }
@@ -36,7 +39,10 @@ screenshot() {
       open -a "$APP" >/dev/null 2>&1 || true
     sleep 1
   fi
-  screencapture -x "$raw" >/dev/null 2>&1 || return 0
+  if ! screencapture -x "$raw" >/dev/null 2>"$REPORT_DIR/logs/screenshot.err"; then
+    printf '%s\n' "screencapture failed for $name" >>"$REPORT_DIR/logs/screenshot.log"
+    return 0
+  fi
   if [ -x "$OVERLAY" ]; then
     "$OVERLAY" "$raw" "$out" "InkBridge E2E ${name}-${status}" >/dev/null 2>&1 || cp -f "$raw" "$out"
   else

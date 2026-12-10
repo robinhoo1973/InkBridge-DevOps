@@ -18,6 +18,21 @@ export CGO_ENABLED=1
 command -v go >/dev/null || { echo "go is not on PATH" >&2; exit 1; }
 command -v cc >/dev/null || { echo "C toolchain is not on PATH" >&2; exit 1; }
 
+# GitHub's macOS VMs expose no accelerated OpenGL renderer. GLFW hard-codes
+# NSOpenGLPFAAccelerated, which makes CreateWindow fail before Fyne can fall
+# back to Apple's software renderer. Drop that single attribute in the module
+# cache before compiling; the product source stays untouched.
+(cd "$PRODUCT/go" && go mod download github.com/go-gl/glfw/v3.4/glfw)
+GLFW_DIR=$(cd "$PRODUCT/go" && go list -m -f '{{.Dir}}' github.com/go-gl/glfw/v3.4/glfw 2>/dev/null || true)
+if [ -n "$GLFW_DIR" ] && [ -f "$GLFW_DIR/glfw/src/nsgl_context.m" ]; then
+  chmod u+w "$GLFW_DIR/glfw/src/nsgl_context.m"
+  sed -i '' '/addAttrib(NSOpenGLPFAAccelerated);/d' "$GLFW_DIR/glfw/src/nsgl_context.m"
+  grep -q 'addAttrib(NSOpenGLPFAAccelerated)' "$GLFW_DIR/glfw/src/nsgl_context.m" && {
+    echo "failed to patch GLFW NSGL context" >&2
+    exit 1
+  }
+fi
+
 (
   cd "$PRODUCT/go"
   go build -trimpath -o "$OUT/inkbridge" ./cmd/inkbridge
