@@ -17,6 +17,15 @@ $script:CaseResult = $false
 $script:CaseDetail = ""
 $script:App = $null
 
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class IbWin32 {
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+    [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+}
+'@
+
 New-Item -ItemType Directory -Force -Path "$ReportDir\logs", "$ReportDir\screenshots" | Out-Null
 $CasesFile = Join-Path $ReportDir "cases.tsv"
 $PhasesFile = Join-Path $ReportDir "phases.tsv"
@@ -37,6 +46,14 @@ function Save-Shot($name) {
     try {
         Add-Type -AssemblyName System.Windows.Forms
         Add-Type -AssemblyName System.Drawing
+        $app = Get-Process inkbridge -ErrorAction SilentlyContinue |
+            Where-Object { $_.Path -and $_.Path -like "C:\ib-install\*" -and $_.MainWindowHandle -ne 0 } |
+            Select-Object -First 1
+        if ($app) {
+            [void][IbWin32]::ShowWindow($app.MainWindowHandle, 9)
+            [void][IbWin32]::SetForegroundWindow($app.MainWindowHandle)
+            Start-Sleep -Milliseconds 700
+        }
         $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
         $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
         $g = [System.Drawing.Graphics]::FromImage($bmp)
