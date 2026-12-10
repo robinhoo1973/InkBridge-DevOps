@@ -62,7 +62,8 @@ function Run-Case($name, [scriptblock]$block) {
     $script:CaseResult = $false
     $script:CaseDetail = ""
     try { & $block } catch { $script:CaseDetail = $_.Exception.Message }
-    if ($script:CaseResult -eq 2) {
+    $isSkip = ($script:CaseResult -is [int] -and $script:CaseResult -eq 2)
+    if ($isSkip) {
         Emit $name "SKIP" $script:CaseDetail
     } elseif ($script:CaseResult -eq $true) {
         Emit $name "PASS" $script:CaseDetail
@@ -71,7 +72,8 @@ function Run-Case($name, [scriptblock]$block) {
         Emit $name "FAIL" $script:CaseDetail
         $script:Fail = 1
     }
-    [void](Save-Shot ("{0}-{1}" -f $name, $(if ($script:CaseResult -eq 2) { "SKIP" } elseif ($script:CaseResult -eq $true) { "PASS" } else { "FAIL" })))
+    $status = if ($isSkip) { "SKIP" } elseif ($script:CaseResult -eq $true) { "PASS" } else { "FAIL" }
+    [void](Save-Shot ("{0}-{1}" -f $name, $status))
 }
 
 function Get-AppProcess {
@@ -91,6 +93,8 @@ function Start-App([bool]$withSession = $false, [bool]$keepState = $false) {
     Stop-App
     if (-not $keepState) { Remove-Item -Recurse -Force $State -ErrorAction SilentlyContinue }
     Remove-Item -Force $Log, $ErrLog -ErrorAction SilentlyContinue
+    $env:GALLIUM_DRIVER = "llvmpipe"
+    $env:LIBGL_ALWAYS_SOFTWARE = "true"
     $appArgs = @("-state-dir", $State)
     if (-not $withSession) { $appArgs = @("-local-only") + $appArgs }
     $script:App = Start-Process -FilePath $AppBin -ArgumentList $appArgs `
@@ -122,6 +126,9 @@ function Case-Install {
     & (Join-Path $SourceDir "install.ps1") *> "C:\ib-e2e-install.log"
     if (-not (Test-Path "C:\ib-install\inkbridge.exe")) { return }
     if (-not (Test-Path "C:\ib-install\build-info.json")) { return }
+    if ($env:MESA_DIR -and (Test-Path $env:MESA_DIR)) {
+        Copy-Item -Path (Join-Path $env:MESA_DIR "*.dll") -Destination C:\ib-install -Force
+    }
     $script:CaseResult = $true
 }
 
