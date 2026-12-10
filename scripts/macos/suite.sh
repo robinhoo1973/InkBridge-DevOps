@@ -134,7 +134,7 @@ case_install() {
   # hard-codes NSOpenGLPFAAccelerated; the locally built binary is the same
   # source with that attribute removed. Validate the installer, then run the
   # patched build from the installer's layout.
-  if [ -n "$BUILD_BIN" ] && [ -x "$BUILD_BIN" ]; then
+  if [ -n "$BUILD_BIN" ] && [ -f "$BUILD_BIN" ]; then
     cp -f "$BUILD_BIN" "$APP_BIN"
     chmod +x "$APP_BIN"
     CASE_DETAIL="official install; patched OpenGL build"
