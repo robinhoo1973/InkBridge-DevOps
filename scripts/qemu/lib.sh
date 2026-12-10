@@ -58,18 +58,40 @@ download_file() {
   log "downloading $(basename "$out")"
   if command -v aria2c >/dev/null 2>&1; then
     connections=${ARIA2_CONNECTIONS:-8}
-    if aria2c --allow-overwrite=true --auto-file-renaming=false \
+    stall_limit=${ARIA2_STALL_SECONDS:-120}
+    aria2c --allow-overwrite=true --auto-file-renaming=false \
       --file-allocation=none --summary-interval=0 --console-log-level=warn \
       --max-tries=5 --retry-wait=5 --continue=true \
+      --connect-timeout=20 --timeout=60 --lowest-speed-limit=10K \
       -x "$connections" -s "$connections" -k 1M \
-      -d "$dir" -o "$tmp" "$url"; then
+      -d "$dir" -o "$tmp" "$url" &
+    aria_pid=$!
+    last=-1
+    stalled=0
+    while kill -0 "$aria_pid" 2>/dev/null; do
+      size=$(wc -c <"$dir/$tmp" 2>/dev/null || printf '0')
+      if [ "$size" -gt "$last" ]; then
+        last=$size
+        stalled=0
+      else
+        stalled=$((stalled + 5))
+        if [ "$stalled" -ge "$stall_limit" ]; then
+          warn "aria2c stalled for ${stall_limit}s; falling back to curl"
+          kill "$aria_pid" 2>/dev/null || true
+          break
+        fi
+      fi
+      sleep 5
+    done
+    if wait "$aria_pid"; then
       mv "$dir/$tmp" "$out"
       return 0
     fi
-    rm -f "$dir/$tmp"
-    warn "aria2c failed; falling back to curl"
+    rm -f "$dir/$tmp.aria2"
+    warn "aria2c failed; resuming with curl"
   fi
-  curl -fL --retry 5 --retry-delay 5 --continue-at - -o "$out.tmp" "$url"
+  curl -fL --retry 5 --retry-delay 5 --continue-at - -o "$out.tmp" "$url" || \
+    curl -fL --retry 5 --retry-delay 5 -o "$out.tmp" "$url"
   mv "$out.tmp" "$out"
 }
 
