@@ -9,7 +9,7 @@ trap 'rc=$?; if [ "$rc" -ne 0 ]; then phase provision FAIL "exit $rc"; fi' EXIT
 
 CACHE=$(os_cache_dir)
 WORK=$(os_work_dir)
-BASE="$CACHE/base/ubuntu-noble-server-cloudimg-amd64.img"
+BASE="$CACHE/base/noble-server-cloudimg-amd64.img"
 IMAGE_URL=${UBUNTU_IMAGE_URL:-https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img}
 SUMS_URL=${UBUNTU_SUMS_URL:-https://cloud-images.ubuntu.com/noble/current/SHA256SUMS}
 mkdir -p "$CACHE/base" "$WORK"
@@ -45,7 +45,16 @@ if [ ! -f "$BASE" ]; then
   download "$IMAGE_URL" "$BASE"
 fi
 download "$SUMS_URL" "$CACHE/base/SHA256SUMS"
-expected=$(awk -v f="$(basename "$BASE")" '$2 == f || $2 == "*" f {print $1; exit}' "$CACHE/base/SHA256SUMS")
+expected=$(awk -v f="$(basename "$BASE")" '
+  {
+    name = $2
+    sub(/^\*/, "", name)
+    if (name == f || name == "ubuntu-" f || f == "ubuntu-" name) {
+      print $1
+      exit
+    }
+  }
+' "$CACHE/base/SHA256SUMS")
 [ -n "$expected" ] || die "cannot find checksum for $(basename "$BASE")"
 actual=$(sha256_file "$BASE")
 [ "$actual" = "$expected" ] || die "Ubuntu image checksum mismatch: $actual != $expected"
