@@ -10,14 +10,15 @@ InkBridge 的专用 CI 仓库。产品代码不在这里。
 | `e2e-windows.yml` | Windows 11 Evaluation GUI | Linux x64 + KVM |
 | `e2e-macos.yml` | macOS (Tart / Apple Virtualization) | Apple Silicon Mac |
 
-每个 workflow 都按同一程序逻辑推进：
+每个 workflow 拆成独立 job：
 
-1. 查本地干净的 OS 缓存。
-2. 无缓存则下载安装介质，从零安装 OS 和 GUI 测试环境，缓存干净镜像。
-3. 有缓存则用 overlay / clone 启动一次性 VM。
-4. 创建并挂载虚拟 Kindle 卷。
-5. 跑全流程用例；单条失败不中断后续用例。
-6. 无论成败都生成报告、上传 artifact、最后按 verdict 判定。
+`preflight` → `cache` → `provision` → `boot` → `kindle` → `test` →
+`cleanup` → `report` → `gate`
+
+- 每个 job 只做一件事。
+- `needs` 串流程；`cleanup`、`report`、`gate` 用 `always()`。
+- 同一 workflow 的所有 job 必须在同一 self-hosted host 上运行。
+- 持久状态放在 `E2E_STATE_ROOT`，默认 `$HOME/.cache/inkbridge-e2e`。
 
 详细设计、runner 依赖、secret、缓存布局见
 [docs/E2E-QEMU.md](docs/E2E-QEMU.md)。

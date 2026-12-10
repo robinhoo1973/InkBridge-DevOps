@@ -6,14 +6,24 @@ Three workflows, one per OS:
 - `.github/workflows/e2e-windows.yml`
 - `.github/workflows/e2e-macos.yml`
 
-Each workflow follows the same program flow:
+Each workflow splits the flow into separate jobs:
 
-1. Check for a cached clean OS image.
-2. If missing, download install media, install the OS and GUI test environment from scratch, then cache the clean image.
-3. Boot a disposable overlay from the cached image.
-4. Create and attach a virtual Kindle volume.
-5. Run the full-flow suite; every case runs even if an earlier case fails.
-6. Render and upload a report; enforce the verdict last.
+| Job | Function |
+|---|---|
+| `preflight` | Validate runner prerequisites |
+| `cache` | Check the clean OS cache |
+| `provision` | Install the OS and GUI environment on cache miss |
+| `boot` | Start a disposable overlay/clone |
+| `kindle` | Create and attach the virtual Kindle volume |
+| `test` | Build the product and run the full-flow suite |
+| `cleanup` | Stop the VM (always) |
+| `report` | Render and upload the report (always) |
+| `gate` | Enforce the verdict last (always) |
+
+The jobs share persistent state under `E2E_STATE_ROOT` (default
+`$HOME/.cache/inkbridge-e2e`). They must run on the same self-hosted host:
+one runner per label set. A QEMU VM started by `boot` stays alive while later
+jobs run; `cleanup` stops it.
 
 ## Runner requirements
 
@@ -198,14 +208,15 @@ Use string values for the optional flags.
 
 Every workflow always:
 
-1. Renders `report/report.md`, `report/report.html`, `report/results.json`.
-2. Writes `report/verdict` and `report/summary.txt`.
-3. Uploads the report and screenshots as `e2e-<os>-report` (30 days).
+1. Renders `report.md`, `report.html`, `results.json` in the persistent report
+   directory (`$REPORT_DIR`).
+2. Writes `verdict` and `summary.txt` there.
+3. Uploads the whole report directory as `e2e-<os>-report` (30 days).
 4. Writes the job summary.
 5. Fails last if the verdict is not `PASS`.
 
 Logs are redacted for token/cookie patterns before upload. Raw credentials are
-never written under `report/`.
+never written under `$REPORT_DIR`.
 
 ## Known limits
 

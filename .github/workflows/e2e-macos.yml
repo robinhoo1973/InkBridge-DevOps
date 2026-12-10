@@ -30,6 +30,7 @@ concurrency:
 
 env:
   OS_FAMILY: macos
+  E2E_STATE_ROOT: ${{ vars.E2E_STATE_ROOT }}
   QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
   TART_BASE_IMAGE: ${{ vars.TART_BASE_IMAGE || 'ghcr.io/cirruslabs/macos-sonoma-base:latest' }}
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
@@ -37,22 +38,81 @@ env:
   KINDLE: ${{ github.event.inputs.kindle || github.event.client_payload.kindle || 'true' }}
 
 jobs:
-  e2e:
+  preflight:
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
+      - name: Preflight
+        run: scripts/qemu/preflight.sh "$OS_FAMILY"
+
+  cache:
+    needs: preflight
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 15
+    outputs:
+      hit: ${{ steps.lookup.outputs.hit }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
+      - name: Look up clean OS cache
+        id: lookup
+        run: scripts/qemu/cache.sh lookup "$OS_FAMILY"
+
+  provision:
+    needs: [preflight, cache]
+    if: always() && needs.preflight.result == 'success' && needs.cache.result == 'success' && needs.cache.outputs.hit != 'true'
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
+      - name: Provision clean macOS guest
+        run: scripts/qemu/provision-macos.sh
+
+  boot:
+    needs: [preflight, cache, provision]
+    if: |
+      always() &&
+      needs.preflight.result == 'success' &&
+      needs.cache.result == 'success' &&
+      (needs.cache.outputs.hit == 'true' || needs.provision.result == 'success')
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
+      - name: Boot disposable macOS guest
+        run: scripts/qemu/boot.sh "$OS_FAMILY"
+
+  kindle:
+    needs: boot
+    if: always() && needs.boot.result == 'success'
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
+      - name: Create and attach Kindle volume
+        if: env.KINDLE == 'true'
+        run: scripts/qemu/kindle.sh attach "$OS_FAMILY"
+
+  test:
+    needs: [boot, kindle]
+    if: always() && needs.boot.result == 'success'
     environment: e2e
     runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
-    timeout-minutes: 300
+    timeout-minutes: 180
     steps:
-      - name: Check out DevOps scripts
-        uses: actions/checkout@v4
-
-      - name: Check out InkBridge
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           repository: robinhoo1973/InkBridge
           ref: ${{ env.PRODUCT_REF }}
           path: product
           token: ${{ secrets.PRODUCT_TOKEN || github.token }}
-
+      - uses: ./.github/actions/e2e-state
       - name: Prepare WeRead session
         if: env.ONLINE == 'true'
         env:
@@ -65,56 +125,47 @@ jobs:
           printf '%s' "$WEREAD_CREDENTIALS_B64" | base64 -D > "$RUNNER_TEMP/ib-weread/credentials.json"
           chmod 600 "$RUNNER_TEMP/ib-weread/credentials.json"
           echo "WEREAD_CONFIG_DIR=$RUNNER_TEMP/ib-weread" >> "$GITHUB_ENV"
-
-      - name: Preflight
-        run: scripts/qemu/preflight.sh "$OS_FAMILY"
-
-      - name: Look up clean OS cache
-        id: cache
-        run: scripts/qemu/cache.sh lookup "$OS_FAMILY"
-
-      - name: Provision clean macOS guest
-        if: steps.cache.outputs.hit != 'true'
-        run: scripts/qemu/provision-macos.sh
-
-      - name: Boot disposable macOS guest
-        id: boot
-        run: scripts/qemu/boot.sh "$OS_FAMILY"
-
-      - name: Create and attach Kindle volume
-        if: env.KINDLE == 'true' && steps.boot.outcome == 'success'
-        run: scripts/qemu/kindle.sh attach "$OS_FAMILY"
-
       - name: Run full-flow suite
-        id: tests
-        if: always()
-        continue-on-error: true
         run: scripts/e2e/run-full-flow.sh "$OS_FAMILY"
 
+  cleanup:
+    needs: [boot, kindle, test]
+    if: always()
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
       - name: Stop VM
-        if: always()
         run: scripts/qemu/stop.sh "$OS_FAMILY"
 
+  report:
+    needs: cleanup
+    if: always()
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
+        id: state
       - name: Render report
-        if: always()
         run: scripts/e2e/report.sh "$OS_FAMILY"
-
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: e2e-macos-report
-          path: |
-            report/report.md
-            report/report.html
-            report/results.json
-            report/summary.txt
-            report/verdict
-            report/logs/
-            report/screenshots/
+          path: ${{ steps.state.outputs.report_dir }}/
           if-no-files-found: error
           retention-days: 30
 
+  gate:
+    needs: report
+    if: always()
+    runs-on: [self-hosted, macOS, arm64, inkbridge-e2e, qemu, guest-macos]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/e2e-state
       - name: Enforce verdict
-        if: always()
         run: scripts/e2e/gate.sh "$OS_FAMILY"

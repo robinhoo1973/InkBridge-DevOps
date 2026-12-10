@@ -80,7 +80,7 @@ data = json.load(sys.stdin)
 sys.exit(0 if any(item.get("Name") == name for item in data) else 1)
 ' "$RUN_VM" && tart delete "$RUN_VM" >/dev/null 2>&1 || true
     tart clone inkbridge-macos-base "$RUN_VM"
-    tart run --vnc-experimental "$RUN_VM" >"$WORK/tart.log" 2>&1 &
+    nohup tart run --vnc-experimental "$RUN_VM" >"$WORK/tart.log" 2>&1 &
     tart_pid=$!
     for _ in $(seq 1 120); do
       vm_ip=$(tart ip "$RUN_VM" 2>/dev/null || true)

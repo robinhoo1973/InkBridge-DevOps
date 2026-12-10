@@ -1,0 +1,32 @@
+name: Resolve E2E state
+description: Resolve persistent cache, work, and report paths shared by E2E jobs.
+
+outputs:
+  report_dir:
+    description: Persistent report directory for this run
+    value: ${{ steps.resolve.outputs.report_dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve state paths
+      id: resolve
+      shell: bash
+      run: |
+        set -euo pipefail
+        state_root="${E2E_STATE_ROOT:-${HOME}/.cache/inkbridge-e2e}"
+        cache_root="${QEMU_CACHE_ROOT:-${state_root}/cache}"
+        work_root="${E2E_WORK_ROOT:-${state_root}/work}"
+        report_root="${E2E_REPORT_ROOT:-${state_root}/reports}"
+        report_dir="${report_root}/${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-0}"
+        mkdir -p "$cache_root" "$work_root" "$report_dir"
+        {
+          echo "QEMU_CACHE_ROOT=$cache_root"
+          echo "WORK_ROOT=$work_root"
+          echo "REPORT_DIR=$report_dir"
+        } >>"$GITHUB_ENV"
+        echo "report_dir=$report_dir" >>"$GITHUB_OUTPUT"
+        echo "state_root=$state_root"
+        echo "cache_root=$cache_root"
+        echo "work_root=$work_root"
+        echo "report_dir=$report_dir"
