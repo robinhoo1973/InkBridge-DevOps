@@ -2,8 +2,8 @@
 
 - Verdict: **PASS**
 - Product ref: `main`
-- Suite: `windows-full`
-- Finished: 2026-12-10T10:41:02Z
+- Suite: `windows-smoke`
+- Finished: 2026-12-10T11:53:49Z
 
 ## Phases
 
@@ -18,7 +18,7 @@
 | Case | Status | Detail |
 |---|---|---|
 | desktop | PASS |  |
-| install | PASS |  |
+| install | PASS | official install 0.1.0 |
 | launch | PASS |  |
 | kindle | PASS | root=E:\ label=KINDLE |
 | fixture | PASS | clippings=93 sdr=True krds=34 |

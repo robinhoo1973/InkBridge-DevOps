@@ -2,14 +2,15 @@
 
 - Verdict: **PASS**
 - Product ref: `main`
-- Finished: 2026-12-10T09:36:29Z
+- Suite: `linux-smoke.sh`
+- Finished: 2026-12-10T11:56:11Z
 
 ## Phases
 
 | Phase | Status | Detail |
 |---|---|---|
 | preflight | START |  |
-| preflight | PASS | KVM=yes free=871GB |
+| preflight | PASS | KVM=yes free=870GB |
 | cache | START |  |
 | cache | PASS | golden qcow2 cached |
 | boot | START |  |
@@ -36,25 +37,25 @@
 
 ## Screenshots
 
-### linux-install-PASS-20261210T093541Z.png
+### linux-install-PASS-20261210T115507Z.png
 
-![linux-install-PASS-20261210T093541Z.png](screenshots/linux-install-PASS-20261210T093541Z.png)
+![linux-install-PASS-20261210T115507Z.png](screenshots/linux-install-PASS-20261210T115507Z.png)
 
-### linux-kindle-PASS-20261210T093547Z.png
+### linux-kindle-PASS-20261210T115513Z.png
 
-![linux-kindle-PASS-20261210T093547Z.png](screenshots/linux-kindle-PASS-20261210T093547Z.png)
+![linux-kindle-PASS-20261210T115513Z.png](screenshots/linux-kindle-PASS-20261210T115513Z.png)
 
-### linux-launch-PASS-20261210T093542Z.png
+### linux-launch-PASS-20261210T115508Z.png
 
-![linux-launch-PASS-20261210T093542Z.png](screenshots/linux-launch-PASS-20261210T093542Z.png)
+![linux-launch-PASS-20261210T115508Z.png](screenshots/linux-launch-PASS-20261210T115508Z.png)
 
-### linux-restart-PASS-20261210T093548Z.png
+### linux-restart-PASS-20261210T115514Z.png
 
-![linux-restart-PASS-20261210T093548Z.png](screenshots/linux-restart-PASS-20261210T093548Z.png)
+![linux-restart-PASS-20261210T115514Z.png](screenshots/linux-restart-PASS-20261210T115514Z.png)
 
-### linux-session-SKIP-20261210T093548Z.png
+### linux-session-SKIP-20261210T115514Z.png
 
-![linux-session-SKIP-20261210T093548Z.png](screenshots/linux-session-SKIP-20261210T093548Z.png)
+![linux-session-SKIP-20261210T115514Z.png](screenshots/linux-session-SKIP-20261210T115514Z.png)
 
 
 ## Failure details

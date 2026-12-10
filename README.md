@@ -7,17 +7,22 @@ InkBridge 的专用 CI 仓库。产品代码不在这里。
 | Workflow | Guest | Runner |
 |---|---|---|
 | `e2e-linux.yml` | Debian 13 minimal + XFCE | Linux x64 + KVM |
-| `e2e-windows.yml` | Windows 11 Evaluation GUI | Linux x64 + KVM |
-| `e2e-macos.yml` | macOS (Tart / Apple Virtualization) | Apple Silicon Mac |
+| `e2e-windows.yml` | Windows 11 GUI | GitHub `windows-latest` |
+| `e2e-macos.yml` | macOS Aqua | GitHub `macos-latest` |
 
-每个 workflow 拆成独立 job：
+每个 workflow 拆成独立 job。
+
+Linux（QEMU）：
 
 `preflight` → `cache` → `provision` → `boot` → `kindle` → `test` →
 `cleanup` → `report` → `gate`
 
-- 每个 job 只做一件事。
-- `needs` 串流程；`cleanup`、`report`、`gate` 用 `always()`。
-- 同一 workflow 的所有 job 必须在同一 self-hosted host 上运行。
+Windows / macOS（GitHub 托管 runner）：
+
+`preflight` → `build` / `kindle`（并行）→ `test` → `report` → `gate`
+
+- 每个 job 只做一件事；`cleanup`、`report`、`gate` 用 `always()`。
+- Windows/macOS 的 build 与 Kindle 镜像 job 并行。
 - 持久状态放在 `E2E_STATE_ROOT`，默认 `$HOME/.cache/inkbridge-e2e`。
 
 详细设计、runner 依赖、secret、缓存布局见
@@ -30,9 +35,11 @@ InkBridge 的专用 CI 仓库。产品代码不在这里。
 
 三平台合并报告：[reports/latest/index.md](reports/latest/index.md)
 
-- [Linux](reports/latest/linux/report.md)
-- [Windows](reports/latest/windows/report.md)
-- [macOS](reports/latest/macos/report.md)
+每份报告目录都含自包含 `index.html`（截图已内嵌）和 `README.txt`：
+
+- [Linux](reports/latest/linux/index.html)
+- [Windows](reports/latest/windows/index.html)
+- [macOS](reports/latest/macos/index.html)
 
 ## 触发
 
@@ -51,19 +58,18 @@ gh workflow run e2e-macos.yml --repo robinhoo1973/InkBridge-DevOps -f product_re
 | Name | Required | Purpose |
 |---|---|---|
 | `WEREAD_CREDENTIALS_B64` | `online=true` | Base64 的微信读书 `credentials.json` |
-| `WINDOWS_ISO_URL` | Windows | Windows 11 Evaluation ISO 直链 |
-| `WINDOWS_ISO_SHA256` | 可选 | ISO 校验 |
 | `PRODUCT_TOKEN` | 可选 | 产品仓库为 private 时的读权限 |
 
 ## 报告
 
 每次运行都上传 `e2e-<os>-report`，包含：
 
-- `report.md`
-- `report.html`
+- `index.html` / `report-standalone.html`（自包含，截图内嵌）
+- `report.md` / `report.html`
+- `README.txt`（结论与用例清单）
 - `results.json`
 - `verdict` / `summary.txt`
 - `logs/`
 - `screenshots/`
 
-日志上传前脱敏；凭据不写入 `report/`。
+三个 OS 都先用 README 官方一行命令安装，再启动安装后的 app；macOS hosted VM 无加速 OpenGL，测试会在安装后替换为同一源码的软件渲染构建，并在报告中记录。日志上传前脱敏；凭据不写入 `report/`。

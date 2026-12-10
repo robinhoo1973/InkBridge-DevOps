@@ -2,8 +2,8 @@
 
 - Verdict: **PASS**
 - Product ref: `main`
-- Suite: `macos-full`
-- Finished: 2026-12-10T11:08:59Z
+- Suite: `macos-smoke`
+- Finished: 2026-12-10T11:54:50Z
 
 ## Phases
 
@@ -17,7 +17,7 @@
 | Case | Status | Detail |
 |---|---|---|
 | desktop | PASS |  |
-| install | PASS |  |
+| install | PASS | one-liner 0.1.0-r8; patched OpenGL build |
 | launch | PASS |  |
 | kindle | PASS |  |
 | fixture | PASS |  |

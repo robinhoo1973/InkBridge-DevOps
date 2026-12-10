@@ -21,14 +21,17 @@ cleanup() {
 }
 trap cleanup EXIT
 
+CASE_DETAIL=""
+
 run_case() {
   local name=$1
   shift
+  CASE_DETAIL=""
   "$@"
   case $? in
-    0) emit "$name" PASS ;;
-    2) emit "$name" SKIP "not applicable" ;;
-    *) emit "$name" FAIL "see $LOG"; fail=1 ;;
+    0) emit "$name" PASS "$CASE_DETAIL" ;;
+    2) emit "$name" SKIP "${CASE_DETAIL:-not applicable}" ;;
+    *) emit "$name" FAIL "${CASE_DETAIL:-see $LOG}"; fail=1 ;;
   esac
 }
 
@@ -93,7 +96,8 @@ case_install() {
   done
   [ "$ok" -eq 1 ] || return 1
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
-  test -x "$APP_BIN"
+  test -x "$APP_BIN" || return 1
+  CASE_DETAIL="one-liner $(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)"
 }
 
 case_launch() {

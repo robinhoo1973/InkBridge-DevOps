@@ -1,19 +1,19 @@
 {
   "os": "macos",
   "product_ref": "main",
-  "suite": "macos-full",
-  "finished": "2026-12-10T11:08:59Z",
+  "suite": "macos-smoke",
+  "finished": "2026-12-10T11:54:50Z",
   "verdict": "PASS",
   "reason": "",
   "phases": [
     {
-      "time": "2026-12-10T11:08:01Z",
+      "time": "2026-12-10T11:53:42Z",
       "name": "suite",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:08:25Z",
+      "time": "2026-12-10T11:54:07Z",
       "name": "suite",
       "status": "PASS",
       "detail": "all cases completed"
@@ -21,49 +21,49 @@
   ],
   "cases": [
     {
-      "time": "2026-12-10T11:08:02Z",
+      "time": "2026-12-10T11:53:43Z",
       "name": "desktop",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:08:02Z",
+      "time": "2026-12-10T11:53:45Z",
       "name": "install",
       "status": "PASS",
-      "detail": ""
+      "detail": "one-liner 0.1.0-r8; patched OpenGL build"
     },
     {
-      "time": "2026-12-10T11:08:07Z",
+      "time": "2026-12-10T11:53:49Z",
       "name": "launch",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:08:11Z",
+      "time": "2026-12-10T11:53:53Z",
       "name": "kindle",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:08:13Z",
+      "time": "2026-12-10T11:53:55Z",
       "name": "fixture",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:08:14Z",
+      "time": "2026-12-10T11:53:57Z",
       "name": "write",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:08:21Z",
+      "time": "2026-12-10T11:54:04Z",
       "name": "restart",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:08:24Z",
+      "time": "2026-12-10T11:54:06Z",
       "name": "session",
       "status": "SKIP",
       "detail": "not applicable"
@@ -80,5 +80,5 @@
     "screenshots/write-PASS.png"
   ],
   "run_url": "",
-  "run_id": "48532075405"
+  "run_id": "48539685170"
 }

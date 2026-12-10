@@ -1,8 +1,8 @@
-2026-12-10T10:40:37Z	desktop	PASS	
-2026-12-10T10:40:37Z	install	PASS	
-2026-12-10T10:40:43Z	launch	PASS	
-2026-12-10T10:40:45Z	kindle	PASS	root=E:\ label=KINDLE
-2026-12-10T10:40:46Z	fixture	PASS	clippings=93 sdr=True krds=34
-2026-12-10T10:40:47Z	write	PASS	
-2026-12-10T10:40:49Z	restart	PASS	
-2026-12-10T10:40:50Z	session	SKIP	online=false
+2026-12-10T11:53:15Z	desktop	PASS	
+2026-12-10T11:53:17Z	install	PASS	official install 0.1.0
+2026-12-10T11:53:22Z	launch	PASS	
+2026-12-10T11:53:24Z	kindle	PASS	root=E:\ label=KINDLE
+2026-12-10T11:53:25Z	fixture	PASS	clippings=93 sdr=True krds=34
+2026-12-10T11:53:26Z	write	PASS	
+2026-12-10T11:53:28Z	restart	PASS	
+2026-12-10T11:53:29Z	session	SKIP	online=false

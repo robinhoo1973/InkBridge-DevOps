@@ -1,25 +1,25 @@
 {
   "os": "windows",
   "product_ref": "main",
-  "suite": "windows-full",
-  "finished": "2026-12-10T10:41:02Z",
+  "suite": "windows-smoke",
+  "finished": "2026-12-10T11:53:49Z",
   "verdict": "PASS",
   "reason": "",
   "phases": [
     {
-      "time": "2026-12-10T10:40:22Z",
+      "time": "2026-12-10T11:52:58Z",
       "name": "test",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T10:40:36Z",
+      "time": "2026-12-10T11:53:14Z",
       "name": "desktop",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T10:40:51Z",
+      "time": "2026-12-10T11:53:30Z",
       "name": "suite",
       "status": "PASS",
       "detail": "all cases completed"
@@ -27,49 +27,49 @@
   ],
   "cases": [
     {
-      "time": "2026-12-10T10:40:37Z",
+      "time": "2026-12-10T11:53:15Z",
       "name": "desktop",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T10:40:37Z",
+      "time": "2026-12-10T11:53:17Z",
       "name": "install",
       "status": "PASS",
-      "detail": ""
+      "detail": "official install 0.1.0"
     },
     {
-      "time": "2026-12-10T10:40:43Z",
+      "time": "2026-12-10T11:53:22Z",
       "name": "launch",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T10:40:45Z",
+      "time": "2026-12-10T11:53:24Z",
       "name": "kindle",
       "status": "PASS",
       "detail": "root=E:\\ label=KINDLE"
     },
     {
-      "time": "2026-12-10T10:40:46Z",
+      "time": "2026-12-10T11:53:25Z",
       "name": "fixture",
       "status": "PASS",
       "detail": "clippings=93 sdr=True krds=34"
     },
     {
-      "time": "2026-12-10T10:40:47Z",
+      "time": "2026-12-10T11:53:26Z",
       "name": "write",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T10:40:49Z",
+      "time": "2026-12-10T11:53:28Z",
       "name": "restart",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T10:40:50Z",
+      "time": "2026-12-10T11:53:29Z",
       "name": "session",
       "status": "SKIP",
       "detail": "online=false"
@@ -87,5 +87,5 @@
     "screenshots/write-PASS.png"
   ],
   "run_url": "",
-  "run_id": "48527218388"
+  "run_id": "48539677944"
 }
