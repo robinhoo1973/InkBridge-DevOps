@@ -1,0 +1,37 @@
+name: windows-probe
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Probe desktop
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          "=== whoami ==="; whoami
+          "=== sessions ==="; query session 2>&1
+          "=== interactive ==="; [Environment]::UserInteractive
+          "=== session id ==="; (Get-Process -Id $PID).SessionId
+          "=== video ==="; Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion,VideoModeDescription | Format-List
+          "=== explorer ==="; Get-Process explorer -ErrorAction SilentlyContinue | Select-Object Id,SessionId
+          "=== screenshot ==="
+          Add-Type -AssemblyName System.Windows.Forms
+          Add-Type -AssemblyName System.Drawing
+          $bmp = New-Object System.Drawing.Bitmap 1280,720
+          $g = [System.Drawing.Graphics]::FromImage($bmp)
+          try {
+            $g.CopyFromScreen(0,0,0,0,$bmp.Size)
+            $bmp.Save("$env:RUNNER_TEMP\desktop.png",[System.Drawing.Imaging.ImageFormat]::Png)
+            "saved=$((Get-Item "$env:RUNNER_TEMP\desktop.png").Length)"
+          } catch {
+            "screenshot-error=$($_.Exception.Message)"
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-probe
+          path: ${{ runner.temp }}/desktop.png
+          if-no-files-found: warn
