@@ -46,13 +46,13 @@ mnt="$OUT/verify-mnt"
 rm -rf "$mnt"
 mkdir -p "$mnt"
 hdiutil attach -nobrowse -mountpoint "$mnt" "$IMG" >/dev/null
-trap 'hdiutil detach "$mnt" >/dev/null 2>&1 || true' EXIT
+trap 'hdiutil detach -force "$mnt" >/dev/null 2>&1 || true' EXIT
 test -f "$mnt/documents/My Clippings.txt"
 test -f "$mnt/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f"
 printf 'write-probe' >"$mnt/documents/probe.txt"
 [ "$(cat "$mnt/documents/probe.txt")" = "write-probe" ]
 rm -f "$mnt/documents/probe.txt"
-hdiutil detach "$mnt" >/dev/null
+hdiutil detach -force "$mnt" >/dev/null 2>&1 || true
 trap - EXIT
 rm -rf "$mnt" "$STAGE"
 
