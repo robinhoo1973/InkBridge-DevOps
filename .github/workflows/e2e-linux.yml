@@ -152,6 +152,10 @@ jobs:
         id: state
       - name: Render report
         run: scripts/e2e/report.sh "$OS_FAMILY"
+      - name: Annotate and package report
+        run: |
+          scripts/e2e/annotate.sh "$REPORT_DIR"
+          python3 scripts/e2e/package_report.py --dir "$REPORT_DIR"
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

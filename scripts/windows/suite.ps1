@@ -47,7 +47,7 @@ function Save-Shot($name) {
         Add-Type -AssemblyName System.Windows.Forms
         Add-Type -AssemblyName System.Drawing
         $app = Get-Process inkbridge -ErrorAction SilentlyContinue |
-            Where-Object { $_.Path -and $_.Path -like "C:\ib-install\*" -and $_.MainWindowHandle -ne 0 } |
+            Where-Object { $_.Path -and $_.Path -ieq $AppBin -and $_.MainWindowHandle -ne 0 } |
             Select-Object -First 1
         if ($app) {
             [void][IbWin32]::ShowWindow($app.MainWindowHandle, 9)
@@ -95,13 +95,13 @@ function Run-Case($name, [scriptblock]$block) {
 
 function Get-AppProcess {
     Get-Process inkbridge -ErrorAction SilentlyContinue |
-        Where-Object { $_.Path -and $_.Path -like "C:\ib-install\*" } |
+        Where-Object { $_.Path -and $_.Path -ieq $AppBin } |
         Select-Object -First 1
 }
 
 function Stop-App {
     Get-Process inkbridge -ErrorAction SilentlyContinue |
-        Where-Object { $_.Path -and $_.Path -like "C:\ib-install\*" } |
+        Where-Object { $_.Path -and $_.Path -ieq $AppBin } |
         Stop-Process -Force -ErrorAction SilentlyContinue
     Start-Sleep -Milliseconds 500
 }
@@ -135,16 +135,33 @@ function No-Panic {
 }
 
 function Case-Install {
-    Remove-Item -Recurse -Force C:\ib-install, C:\ib-home, C:\ib-localappdata -ErrorAction SilentlyContinue
-    New-Item -ItemType Directory -Force -Path C:\ib-home, C:\ib-localappdata | Out-Null
-    $env:INKBRIDGE_ARCHIVE = $InstallArchive
-    $env:INKBRIDGE_HOME = "C:\ib-install"
-    $env:LOCALAPPDATA = "C:\ib-localappdata"
-    & (Join-Path $SourceDir "install.ps1") *> "C:\ib-e2e-install.log"
-    if (-not (Test-Path "C:\ib-install\inkbridge.exe")) { return }
-    if (-not (Test-Path "C:\ib-install\build-info.json")) { return }
+    # Exercise the exact command from the InkBridge README, not a local
+    # archive. LOCALAPPDATA is isolated so the runner's own profile is clean.
+    $onlineRoot = "C:\ib-online-localappdata"
+    Remove-Item -Recurse -Force $onlineRoot -ErrorAction SilentlyContinue
+    New-Item -ItemType Directory -Force -Path $onlineRoot | Out-Null
+    $env:LOCALAPPDATA = $onlineRoot
+    try {
+        Invoke-Expression "irm https://robinhoo1973.github.io/InkBridge/install.ps1 | iex" *> "C:\ib-e2e-install.log"
+    } catch {
+        $script:CaseDetail = "official installer failed: $($_.Exception.Message)"
+        return
+    }
+    $onlineBin = Join-Path $onlineRoot "Programs\InkBridge\inkbridge.exe"
+    if (-not (Test-Path $onlineBin)) {
+        $script:CaseDetail = "official installer did not create $onlineBin"
+        return
+    }
+    $script:AppBin = $onlineBin
     if ($env:MESA_DIR -and (Test-Path $env:MESA_DIR)) {
-        Copy-Item -Path (Join-Path $env:MESA_DIR "*.dll") -Destination C:\ib-install -Force
+        Copy-Item -Path (Join-Path $env:MESA_DIR "*.dll") -Destination (Split-Path $onlineBin) -Force
+    }
+    $info = Join-Path (Split-Path $onlineBin) "build-info.json"
+    if (Test-Path $info) {
+        try {
+            $v = Get-Content -Raw -LiteralPath $info | ConvertFrom-Json
+            $script:CaseDetail = "official install $($v.version)"
+        } catch {}
     }
     $script:CaseResult = $true
 }

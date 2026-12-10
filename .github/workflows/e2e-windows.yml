@@ -220,6 +220,8 @@ jobs:
             --dir report \
             --os windows \
             --product-ref "$PRODUCT_REF"
+      - name: Package report
+        run: python3 scripts/e2e/package_report.py --dir report
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4

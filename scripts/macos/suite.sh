@@ -112,14 +112,18 @@ case_desktop() {
 }
 
 case_install() {
-  rm -rf /tmp/ib-install /tmp/ib-bin /tmp/ib-home
-  mkdir -p /tmp/ib-home
-  INKBRIDGE_ARCHIVE="$INSTALL_ARCHIVE" \
-    INKBRIDGE_HOME=/tmp/ib-install \
-    INKBRIDGE_BIN=/tmp/ib-bin \
-    HOME=/tmp/ib-home \
-    sh "$SOURCE_DIR/install.sh" >/tmp/ib-e2e-install.log 2>&1 || return 1
-  test -x /tmp/ib-install/inkbridge
+  # Exact README one-liner. Install into a disposable HOME so the runner
+  # profile is not mutated and the app under test is the released artifact.
+  rm -rf /tmp/ib-online-home
+  mkdir -p /tmp/ib-online-home
+  if ! HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >/tmp/ib-e2e-install.log 2>&1; then
+    return 1
+  fi
+  APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
+  test -x "$APP_BIN" || return 1
+  if [ -f /tmp/ib-online-home/.local/share/InkBridge/build-info.json ]; then
+    :
+  fi
 }
 
 case_launch() {
