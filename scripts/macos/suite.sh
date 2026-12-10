@@ -9,6 +9,7 @@ BUILD_BIN=${BUILD_BIN:-}
 INSTALL_ARCHIVE=${INSTALL_ARCHIVE:-}
 SOURCE_DIR=${SOURCE_DIR:?}
 KINDLE_ROOT=${KINDLE_ROOT:-/Volumes/Kindle}
+KINDLE=${KINDLE:-true}
 ONLINE=${ONLINE:-false}
 WEREAD_CONFIG_DIR=${WEREAD_CONFIG_DIR:-}
 REPORT_DIR=${REPORT_DIR:?}
@@ -20,7 +21,7 @@ app_pattern="$APP/Contents/MacOS/inkbridge"
 fail=0
 
 mkdir -p "$REPORT_DIR/logs" "$REPORT_DIR/screenshots"
-printf '%s\n' "macos-full" >"$REPORT_DIR/suite.txt"
+printf '%s\n' "macos-smoke" >"$REPORT_DIR/suite.txt"
 : >"$REPORT_DIR/phases.tsv"
 
 emit() {
@@ -116,11 +117,20 @@ case_desktop() {
 case_install() {
   # Exact README one-liner. Install into a disposable HOME so the runner
   # profile is not mutated and the app under test is the released artifact.
-  rm -rf /tmp/ib-online-home
-  mkdir -p /tmp/ib-online-home
-  if ! HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >/tmp/ib-e2e-install.log 2>&1; then
+  local ok=0
+  : >/tmp/ib-e2e-install.log
+  for attempt in 1 2 3; do
+    rm -rf /tmp/ib-online-home
+    mkdir -p /tmp/ib-online-home
+    if HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >>/tmp/ib-e2e-install.log 2>&1; then
+      ok=1
+      break
+    fi
+    sleep $((attempt * 5))
+  done
+  if [ "$ok" -ne 1 ]; then
     cp -f /tmp/ib-e2e-install.log "$REPORT_DIR/logs/macos-install.log" 2>/dev/null || true
-    CASE_DETAIL="official installer failed; see logs/macos-install.log"
+    CASE_DETAIL="official installer failed after 3 attempts; see logs/macos-install.log"
     return 1
   fi
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
@@ -137,7 +147,9 @@ case_install() {
   if [ -n "$BUILD_BIN" ] && [ -f "$BUILD_BIN" ]; then
     cp -f "$BUILD_BIN" "$APP_BIN"
     chmod +x "$APP_BIN"
-    CASE_DETAIL="official install; patched OpenGL build"
+    local rel_tag
+    rel_tag=$(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)
+    CASE_DETAIL="one-liner ${rel_tag:-release}; patched OpenGL build"
   fi
 }
 
@@ -147,6 +159,7 @@ case_launch() {
 }
 
 case_kindle() {
+  [ "$KINDLE" = "true" ] || return 2
   [ "$KINDLE_ROOT" != "" ] || return 2
   [ -d "$KINDLE_ROOT/documents" ] || return 1
   [ -f "$KINDLE_ROOT/documents/My Clippings.txt" ] || return 1
@@ -157,6 +170,7 @@ case_kindle() {
 }
 
 case_fixture() {
+  [ "$KINDLE" = "true" ] || return 2
   [ "$KINDLE_ROOT" != "" ] || return 2
   local clip="$KINDLE_ROOT/documents/My Clippings.txt"
   local krds="$KINDLE_ROOT/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f"
@@ -166,6 +180,7 @@ case_fixture() {
 }
 
 case_write() {
+  [ "$KINDLE" = "true" ] || return 2
   [ "$KINDLE_ROOT" != "" ] || return 2
   local probe="$KINDLE_ROOT/documents/inkbridge-write-probe.txt"
   printf 'write-probe' >"$probe" || return 1

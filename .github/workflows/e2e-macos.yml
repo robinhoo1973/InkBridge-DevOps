@@ -159,6 +159,9 @@ jobs:
           WEREAD_CONFIG_DIR="${WEREAD_CONFIG_DIR:-}" \
           REPORT_DIR=/tmp/ib-e2e/report \
           bash /tmp/ib-e2e/suite.sh
+      - name: Redact logs
+        if: always()
+        run: bash scripts/e2e/redact.sh /tmp/ib-e2e/report
       - name: Upload raw report
         if: always()
         uses: actions/upload-artifact@v4
@@ -185,6 +188,8 @@ jobs:
           name: e2e-macos-raw
           path: report
       - name: Annotate screenshots
+        if: always()
+        continue-on-error: true
         run: |
           if ls report/screenshots/*.png >/dev/null 2>&1; then
             sudo apt-get update -qq
@@ -196,6 +201,7 @@ jobs:
             done
           fi
       - name: Render report
+        if: always()
         run: |
           mkdir -p report
           python3 scripts/e2e/report.py \
@@ -203,6 +209,7 @@ jobs:
             --os macos \
             --product-ref "$PRODUCT_REF"
       - name: Package report
+        if: always()
         run: python3 scripts/e2e/package_report.py --dir report
       - name: Upload report
         if: always()
@@ -219,13 +226,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Download report
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: e2e-macos-report
           path: report
+      - name: Validate report package
+        run: scripts/e2e/check_report.sh report
       - name: Enforce verdict
         run: |
-          test -f report/verdict
           test "$(tr -d '[:space:]' < report/verdict)" = PASS

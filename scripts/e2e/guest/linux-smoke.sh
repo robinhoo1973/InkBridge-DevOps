@@ -80,9 +80,18 @@ stop_app() {
 case_install() {
   # Exact README one-liner; install into a disposable HOME and use the
   # released artifact as the app under test.
-  rm -rf /tmp/ib-online-home
-  mkdir -p /tmp/ib-online-home
-  HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >/tmp/ib-e2e-install.log 2>&1 || return 1
+  local ok=0
+  : >/tmp/ib-e2e-install.log
+  for attempt in 1 2 3; do
+    rm -rf /tmp/ib-online-home
+    mkdir -p /tmp/ib-online-home
+    if HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >>/tmp/ib-e2e-install.log 2>&1; then
+      ok=1
+      break
+    fi
+    sleep $((attempt * 5))
+  done
+  [ "$ok" -eq 1 ] || return 1
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
   test -x "$APP_BIN"
 }

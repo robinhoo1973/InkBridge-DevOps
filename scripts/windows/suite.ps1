@@ -29,7 +29,7 @@ public static class IbWin32 {
 New-Item -ItemType Directory -Force -Path "$ReportDir\logs", "$ReportDir\screenshots" | Out-Null
 $CasesFile = Join-Path $ReportDir "cases.tsv"
 $PhasesFile = Join-Path $ReportDir "phases.tsv"
-"windows-full" | Set-Content -LiteralPath (Join-Path $ReportDir "suite.txt") -Encoding ascii
+"windows-smoke" | Set-Content -LiteralPath (Join-Path $ReportDir "suite.txt") -Encoding ascii
 
 function Emit($name, $status, $detail = "") {
     $ts = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
@@ -141,15 +141,21 @@ function Case-Install {
     Remove-Item -Recurse -Force $onlineRoot -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Force -Path $onlineRoot | Out-Null
     $env:LOCALAPPDATA = $onlineRoot
-    try {
-        Invoke-Expression "irm https://robinhoo1973.github.io/InkBridge/install.ps1 | iex" *> "C:\ib-e2e-install.log"
-    } catch {
-        $script:CaseDetail = "official installer failed: $($_.Exception.Message)"
-        return
-    }
     $onlineBin = Join-Path $onlineRoot "Programs\InkBridge\inkbridge.exe"
-    if (-not (Test-Path $onlineBin)) {
-        $script:CaseDetail = "official installer did not create $onlineBin"
+    $ok = $false
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        Remove-Item -Recurse -Force $onlineRoot -ErrorAction SilentlyContinue
+        New-Item -ItemType Directory -Force -Path $onlineRoot | Out-Null
+        try {
+            Invoke-Expression "irm https://robinhoo1973.github.io/InkBridge/install.ps1 | iex" *> "C:\ib-e2e-install.log"
+        } catch {
+            $script:CaseDetail = "official installer failed: $($_.Exception.Message)"
+        }
+        if (Test-Path $onlineBin) { $ok = $true; break }
+        Start-Sleep -Seconds ($attempt * 5)
+    }
+    if (-not $ok) {
+        if (-not $script:CaseDetail) { $script:CaseDetail = "official installer did not create $onlineBin" }
         return
     }
     $script:AppBin = $onlineBin

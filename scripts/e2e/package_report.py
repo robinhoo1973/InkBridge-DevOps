@@ -31,6 +31,7 @@ def cases(dirpath):
 
 
 def embed_html(html, dirpath):
+    broken = []
     def repl(match):
         rel = match.group(3)
         if rel.startswith("data:"):
@@ -40,11 +41,12 @@ def embed_html(html, dirpath):
             with open(path, "rb") as f:
                 encoded = base64.b64encode(f.read()).decode("ascii")
         except OSError:
-            return match.group(0)
+            broken.append(rel)
+            return "alt='missing screenshot'"
         return "%s%sdata:image/png;base64,%s%s" % (
             match.group(1), match.group(2), encoded, match.group(2))
 
-    return re.sub(r"""(src=)(['"])([^'"]+\.png)\2""", repl, html)
+    return re.sub(r"""(src=)(['"])([^'"]+\.png)\2""", repl, html), broken
 
 
 def main():
@@ -64,8 +66,24 @@ def main():
 
     html = read(os.path.join(d, "report.html"))
     if not html:
-        html = "<!doctype html><html><body><h1>InkBridge E2E</h1></body></html>"
-    html = embed_html(html, d)
+        parts = ["<!doctype html><html><head><meta charset='utf-8'><title>InkBridge E2E</title></head><body>"]
+        parts.append("<h1>InkBridge E2E: %s</h1>" % os_name)
+        parts.append("<p><strong>Verdict: %s</strong></p>" % verdict)
+        parts.append("<table border='1'><tr><th>Case</th><th>Status</th><th>Detail</th></tr>")
+        for name, status, detail in rows:
+            parts.append("<tr><td>%s</td><td>%s</td><td>%s</td></tr>" % (name, status, detail))
+        parts.append("</table>")
+        shot_dir = os.path.join(d, "screenshots")
+        if os.path.isdir(shot_dir):
+            for name in sorted(os.listdir(shot_dir)):
+                if name.endswith(".png"):
+                    parts.append("<figure><img src='screenshots/%s'><figcaption>%s</figcaption></figure>" % (name, name))
+        parts.append("</body></html>")
+        html = "\n".join(parts)
+    html, broken = embed_html(html, d)
+    if not os.path.exists(os.path.join(d, "report.html")):
+        with open(os.path.join(d, "report.html"), "w", encoding="utf-8") as f:
+            f.write(html)
     with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     with open(os.path.join(d, "report-standalone.html"), "w", encoding="utf-8") as f:
@@ -86,6 +104,9 @@ def main():
         lines.append("  %-12s %-5s %s" % (name, status, detail))
     if not rows:
         lines.append("  (no cases recorded)")
+    if broken:
+        lines.append("")
+        lines.append("WARNING: screenshots missing while packaging: %s" % ", ".join(broken))
     with open(os.path.join(d, "README.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 

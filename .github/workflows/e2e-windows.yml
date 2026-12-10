@@ -186,6 +186,10 @@ jobs:
         run: |
           & "$env:GITHUB_WORKSPACE\scripts\windows\suite.ps1"
           exit $LASTEXITCODE
+      - name: Redact logs
+        if: always()
+        shell: bash
+        run: bash scripts/e2e/redact.sh "C:/ib-e2e/report"
       - name: Upload raw report
         if: always()
         uses: actions/upload-artifact@v4
@@ -214,6 +218,7 @@ jobs:
           name: e2e-windows-raw
           path: report
       - name: Render report
+        if: always()
         run: |
           mkdir -p report
           python3 scripts/e2e/report.py \
@@ -221,6 +226,7 @@ jobs:
             --os windows \
             --product-ref "$PRODUCT_REF"
       - name: Package report
+        if: always()
         run: python3 scripts/e2e/package_report.py --dir report
       - name: Upload report
         if: always()
@@ -237,13 +243,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v4
       - name: Download report
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: e2e-windows-report
           path: report
+      - name: Validate report package
+        run: scripts/e2e/check_report.sh report
       - name: Enforce verdict
         run: |
-          test -f report/verdict
           test "$(tr -d '[:space:]' < report/verdict)" = PASS
