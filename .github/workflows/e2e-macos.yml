@@ -151,6 +151,7 @@ jobs:
           cp scripts/macos/suite.sh /tmp/ib-e2e/suite.sh
           chmod +x /tmp/ib-e2e/suite.sh
           APP_BIN=/tmp/ib-install/inkbridge \
+          BUILD_BIN="$RUNNER_TEMP/dist/inkbridge" \
           INSTALL_ARCHIVE="$RUNNER_TEMP/dist/inkbridge_local_macos.tar.gz" \
           SOURCE_DIR=/tmp/ib-e2e/src \
           KINDLE_ROOT=/Volumes/Kindle \

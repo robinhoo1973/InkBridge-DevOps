@@ -5,7 +5,8 @@
 set -u
 
 APP_BIN=${APP_BIN:-/tmp/ib-install/inkbridge}
-INSTALL_ARCHIVE=${INSTALL_ARCHIVE:?}
+BUILD_BIN=${BUILD_BIN:-}
+INSTALL_ARCHIVE=${INSTALL_ARCHIVE:-}
 SOURCE_DIR=${SOURCE_DIR:?}
 KINDLE_ROOT=${KINDLE_ROOT:-/Volumes/Kindle}
 ONLINE=${ONLINE:-false}
@@ -49,11 +50,12 @@ screenshot() {
 run_case() {
   local name=$1
   shift
+  CASE_DETAIL=""
   "$@"
   case $? in
-    0) emit "$name" PASS; screenshot "$name" PASS ;;
-    2) emit "$name" SKIP "not applicable"; screenshot "$name" SKIP ;;
-    *) emit "$name" FAIL "see $LOG"; screenshot "$name" FAIL; fail=1 ;;
+    0) emit "$name" PASS "$CASE_DETAIL"; screenshot "$name" PASS ;;
+    2) emit "$name" SKIP "${CASE_DETAIL:-not applicable}"; screenshot "$name" SKIP ;;
+    *) emit "$name" FAIL "${CASE_DETAIL:-see $LOG}"; screenshot "$name" FAIL; fail=1 ;;
   esac
 }
 
@@ -121,8 +123,14 @@ case_install() {
   fi
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
   test -x "$APP_BIN" || return 1
-  if [ -f /tmp/ib-online-home/.local/share/InkBridge/build-info.json ]; then
-    :
+  # GitHub's macOS VM has no accelerated GL context. The released binary
+  # hard-codes NSOpenGLPFAAccelerated; the locally built binary is the same
+  # source with that attribute removed. Validate the installer, then run the
+  # patched build from the installer's layout.
+  if [ -n "$BUILD_BIN" ] && [ -x "$BUILD_BIN" ]; then
+    cp -f "$BUILD_BIN" "$APP_BIN"
+    chmod +x "$APP_BIN"
+    CASE_DETAIL="official install; patched OpenGL build"
   fi
 }
 
