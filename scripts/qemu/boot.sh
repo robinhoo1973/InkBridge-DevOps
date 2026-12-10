@@ -32,34 +32,35 @@ case "$OS_FAMILY" in
     qemu-img create -q -f qcow2 -F qcow2 -b "$CACHE/golden.qcow2" "$WORK/run.qcow2"
 
     common=(
-      -machine q35,accel=kvm -cpu host -smp 4 -m 8192
+      -machine q35,accel=kvm -cpu host -smp 4
       -netdev user,id=net0,hostfwd=tcp:127.0.0.1:${VM_SSH_PORT}-:22
       -device qemu-xhci,id=xhci
-      -vnc 127.0.0.1:15
       -qmp unix:"$WORK/qmp.sock",server=on,wait=off
       -display none -serial file:"$WORK/console.log"
       -daemonize -pidfile "$WORK/qemu.pid"
     )
 
     if [ "$OS_FAMILY" = linux ]; then
-      env -u RUNNER_TRACKING_ID qemu-system-x86_64 "${common[@]}" \
+      env -u RUNNER_TRACKING_ID qemu-system-x86_64 "${common[@]}" -m 4096 \
         -drive file="$WORK/run.qcow2",if=virtio,format=qcow2 \
         -device virtio-net-pci,netdev=net0 \
-        -device virtio-rng-pci
+        -device virtio-rng-pci \
+        -vnc 127.0.0.1:15
       vnc="127.0.0.1:15"
     else
       OVMF_CODE=${OVMF_CODE:-/usr/share/OVMF/OVMF_CODE_4M.fd}
       OVMF_VARS_SRC=${OVMF_VARS_SRC:-/usr/share/OVMF/OVMF_VARS_4M.fd}
       [ -f "$CACHE/OVMF_VARS.fd" ] || die "Windows OVMF vars missing from cache; re-provision"
       cp "$CACHE/OVMF_VARS.fd" "$WORK/OVMF_VARS.fd"
-      env -u RUNNER_TRACKING_ID qemu-system-x86_64 "${common[@]}" \
+      env -u RUNNER_TRACKING_ID qemu-system-x86_64 "${common[@]}" -m 6144 \
         -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
         -drive if=pflash,format=raw,file="$WORK/OVMF_VARS.fd" \
         -drive file="$WORK/run.qcow2",if=none,id=disk0,format=qcow2 \
         -device ide-hd,drive=disk0,bus=ide.0 \
         -device e1000e,netdev=net0 \
+        -vnc 127.0.0.1:16 \
         -boot order=c,menu=off
-      vnc="127.0.0.1:15"
+      vnc="127.0.0.1:16"
     fi
     qemu_pid=$(cat "$WORK/qemu.pid")
     wait_ssh 900 || { tail -n 80 "$WORK/console.log" >&2 || true; die "guest SSH did not become ready"; }

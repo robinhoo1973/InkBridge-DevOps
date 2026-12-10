@@ -25,7 +25,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: e2e-qemu-x64
+  group: e2e-linux
   cancel-in-progress: false
 
 env:

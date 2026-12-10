@@ -71,7 +71,7 @@ qemu-img create -q -f qcow2 "$WORK/disk.qcow2" 64G
 
 log "booting Windows 11 evaluation ISO (unattended install; this can take 20-60 minutes)"
 qemu-system-x86_64 \
-  -machine q35,accel=kvm -cpu host -smp 4 -m 8192 \
+  -machine q35,accel=kvm -cpu host -smp 4 -m 6144 \
   -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
   -drive if=pflash,format=raw,file="$WORK/OVMF_VARS.fd" \
   -drive file="$WORK/disk.qcow2",if=none,id=disk0,format=qcow2 \

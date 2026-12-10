@@ -84,7 +84,7 @@ qemu-img create -q -f qcow2 -F qcow2 -b "$BASE" "$WORK/disk.qcow2" 20G
 
 log "booting Debian cloud image for provisioning"
 qemu-system-x86_64 \
-  -machine q35,accel=kvm -cpu host -smp 4 -m 8192 \
+  -machine q35,accel=kvm -cpu host -smp 4 -m 4096 \
   -drive file="$WORK/disk.qcow2",if=virtio,format=qcow2 \
   -drive file="$WORK/seed.iso",media=cdrom,readonly=on \
   -netdev user,id=net0,hostfwd=tcp:127.0.0.1:${VM_SSH_PORT}-:22 \
