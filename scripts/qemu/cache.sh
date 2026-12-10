@@ -34,13 +34,16 @@ macos_metadata_ok() {
   local meta
   meta=$(cache_metadata)
   [ -f "$meta" ] || return 1
-  python3 - "$meta" "$QEMU_IMAGE_REVISION" <<'PY'
+  python3 - "$meta" "$QEMU_IMAGE_REVISION" "${QEMU_OS_VERSION:-}" <<'PY'
 import json, sys
 try:
     doc = json.load(open(sys.argv[1]))
 except Exception:
     sys.exit(1)
-sys.exit(0 if doc.get("revision") == sys.argv[2] else 1)
+if doc.get("revision") != sys.argv[2]:
+    sys.exit(1)
+if sys.argv[3] and doc.get("version") != sys.argv[3]:
+    sys.exit(1)
 PY
 }
 
@@ -72,7 +75,7 @@ case "$CMD" in
   save)
     SRC=${3:?usage: cache.sh save <os> <disk-or-vm-name>}
     if [ "$OS_FAMILY" = macos ]; then
-      write_metadata macos "tart:${SRC}" ""
+      write_metadata macos "${QEMU_OS_VERSION:-tart:${SRC}}" ""
       phase cache PASS "macOS base VM recorded"
       trap - EXIT
       exit 0
@@ -83,7 +86,7 @@ case "$CMD" in
     log "compressing $SRC -> $tmp"
     qemu-img convert -p -O qcow2 -c "$SRC" "$tmp"
     mv "$tmp" "$golden"
-    write_metadata "$OS_FAMILY" "qemu:${SRC}" "$golden"
+    write_metadata "$OS_FAMILY" "${QEMU_OS_VERSION:-qemu:${SRC}}" "$golden"
     phase cache PASS "golden qcow2 saved"
     ;;
   invalidate)

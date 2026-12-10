@@ -7,6 +7,7 @@
 set -euo pipefail
 export OS_FAMILY=windows
 source "$(dirname "$0")/lib.sh"
+export QEMU_OS_VERSION=${QEMU_OS_VERSION:-windows11-eval}
 ensure_dirs
 phase provision START
 trap 'rc=$?; if [ "$rc" -ne 0 ]; then phase provision FAIL "exit $rc"; fi' EXIT

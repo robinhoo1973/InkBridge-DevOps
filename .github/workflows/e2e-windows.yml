@@ -32,6 +32,7 @@ env:
   OS_FAMILY: windows
   E2E_STATE_ROOT: ${{ vars.E2E_STATE_ROOT }}
   QEMU_CACHE_ROOT: ${{ vars.QEMU_CACHE_ROOT }}
+  QEMU_OS_VERSION: windows11-eval
   MIN_FREE_GB: "80"
   WINDOWS_IMAGE_INDEX: ${{ vars.WINDOWS_IMAGE_INDEX || '1' }}
   PRODUCT_REF: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}

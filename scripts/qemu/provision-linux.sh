@@ -3,6 +3,7 @@
 set -euo pipefail
 export OS_FAMILY=linux
 source "$(dirname "$0")/lib.sh"
+export QEMU_OS_VERSION=${QEMU_OS_VERSION:-debian-13-xfce}
 ensure_dirs
 phase provision START
 trap 'rc=$?; if [ "$rc" -ne 0 ]; then phase provision FAIL "exit $rc"; fi' EXIT

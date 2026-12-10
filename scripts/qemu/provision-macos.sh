@@ -6,6 +6,7 @@
 set -euo pipefail
 export OS_FAMILY=macos
 source "$(dirname "$0")/lib.sh"
+export QEMU_OS_VERSION=${QEMU_OS_VERSION:-macos-tart-base}
 ensure_dirs
 phase provision START
 trap 'rc=$?; if [ "$rc" -ne 0 ]; then phase provision FAIL "exit $rc"; fi' EXIT

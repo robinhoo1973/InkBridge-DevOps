@@ -197,16 +197,17 @@ cache_hit() {
   if [ "$OS_FAMILY" = windows ] && [ ! -f "$(os_cache_dir)/OVMF_VARS.fd" ]; then
     return 1
   fi
-  revision=$(python3 - "$meta" <<'PY'
+  python3 - "$meta" "$QEMU_IMAGE_REVISION" "${QEMU_OS_VERSION:-}" <<'PY'
 import json, sys
 try:
-    print(json.load(open(sys.argv[1])).get("revision", ""))
+    doc = json.load(open(sys.argv[1]))
 except Exception:
-    print("")
+    sys.exit(1)
+if doc.get("revision", "") != sys.argv[2]:
+    sys.exit(1)
+if sys.argv[3] and doc.get("version", "") != sys.argv[3]:
+    sys.exit(1)
 PY
-)
-  [ "$revision" = "$QEMU_IMAGE_REVISION" ] || return 1
-  return 0
 }
 
 sha256_file() {
