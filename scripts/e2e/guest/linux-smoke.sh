@@ -96,6 +96,10 @@ case_launch() {
 case_kindle() {
   [ "${KINDLE:-true}" = "true" ] || return 2
   lsblk -J -o NAME,LABEL,MOUNTPOINT | grep -q '"Kindle"' || return 1
+  for _ in $(seq 1 60); do
+    [ -d "$KINDLE_ROOT/documents" ] && break
+    sleep 1
+  done
   test -d "$KINDLE_ROOT/documents" || return 1
   test -f "$KINDLE_ROOT/documents/My Clippings.txt" || return 1
   test -f "$KINDLE_ROOT/documents/测试书_B012345678.azw3" || return 1
