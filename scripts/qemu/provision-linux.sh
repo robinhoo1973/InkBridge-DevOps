@@ -60,10 +60,14 @@ users:
   - name: runner
     sudo: ALL=(ALL) NOPASSWD:ALL
     shell: /bin/bash
-    lock_passwd: true
+    lock_passwd: false
     ssh_authorized_keys:
       - $pubkey
 ssh_pwauth: false
+chpasswd:
+  list: |
+    runner:inkbridge-e2e
+  expire: false
 package_update: true
 packages:
   - sudo
