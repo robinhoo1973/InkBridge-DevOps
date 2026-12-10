@@ -267,19 +267,6 @@ From InkBridge, send a `repository_dispatch` event of type `inkbridge-e2e`
 with `product_ref` (and optionally `online` / `kindle`) in `client_payload`.
 Use string values for the optional flags.
 
-## Failure triage
-
-`.github/workflows/e2e-triage.yml` listens for completed `e2e-linux`,
-`e2e-windows` and `e2e-macos` runs. On failure it:
-
-1. Downloads the run's `e2e-<os>-report` artifact.
-2. Extracts verdict, phase and case status from `results.json`.
-3. Opens one issue per failed run, deduplicated by run ID.
-
-The issue is the agent handoff point. Classify `infra`, `session`, `fixture` or
-`product` before changing code; only `fixture` and `product` are safe for an
-automated fix.
-
 ## Report
 
 Every workflow always:
