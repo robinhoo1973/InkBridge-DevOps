@@ -144,8 +144,8 @@ macOS. Hosted `ubuntu-latest` is not sufficient.
 ### Windows
 
 - Requires a direct Windows 11 Enterprise Evaluation (or Enterprise LTSC
-  Evaluation) ISO URL in the `WINDOWS_ISO_URL` secret. The ISO is not
-  redistributed.
+  Evaluation) ISO URL in the `WINDOWS_ISO_URL` repository variable. The ISO
+  is not redistributed.
 - Renders `scripts/qemu/windows-autounattend.xml` with a random local admin
   password and the runner SSH public key.
 - Installs with QEMU + OVMF, Q35, IDE disk and e1000e NIC, so no virtio driver
@@ -227,8 +227,6 @@ Repository secrets:
 | Name | Required | Purpose |
 |---|---|---|
 | `WEREAD_CREDENTIALS_B64` | for `online=true` | Base64 of `credentials.json`; decoded to a 0600 temp file |
-| `WINDOWS_ISO_URL` | for Windows | Direct Windows 11 evaluation ISO URL |
-| `WINDOWS_ISO_SHA256` | optional | Expected Windows ISO checksum |
 | `PRODUCT_TOKEN` | optional | Read token if InkBridge is private |
 
 Repository variables:
@@ -243,14 +241,14 @@ Repository variables:
 | `DEBIAN_VERSION` | Debian version, default `13` |
 | `DEBIAN_IMAGE_URL` | Debian genericcloud qcow2 URL override |
 | `DEBIAN_SUMS_URL` | Debian SHA512SUMS URL override |
-| `WINDOWS_ISO_URL` | Public/non-signed Windows ISO URL; a secret of the same name takes precedence |
-| `WINDOWS_ISO_SHA256` | Optional ISO checksum; secret takes precedence |
+| `WINDOWS_ISO_URL` | Windows ISO URL |
+| `WINDOWS_ISO_SHA256` | Optional ISO checksum |
 | `WINDOWS_IMAGE_INDEX` | Windows WIM index, default `1` (Enterprise/LTSC Evaluation) |
 | `ARIA2_CONNECTIONS` | Download connections, default `8` |
 | `TART_BASE_IMAGE` | macOS base image, default `ghcr.io/cirruslabs/macos-sonoma-base:latest` |
 
-Put only public, non-signed URLs in variables. Variables are not masked in logs;
-use secrets for URLs with tokens, SAS signatures or cookies.
+Variables are not masked in logs. Do not put signed URLs containing tokens,
+SAS signatures or cookies in variables.
 
 The `e2e` environment should require reviewers for secret access.
 

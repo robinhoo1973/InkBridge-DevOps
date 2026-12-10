@@ -74,8 +74,8 @@ jobs:
       - uses: ./.github/actions/e2e-state
       - name: Provision clean Windows guest
         env:
-          WINDOWS_ISO_URL: ${{ secrets.WINDOWS_ISO_URL || vars.WINDOWS_ISO_URL }}
-          WINDOWS_ISO_SHA256: ${{ secrets.WINDOWS_ISO_SHA256 || vars.WINDOWS_ISO_SHA256 }}
+          WINDOWS_ISO_URL: ${{ vars.WINDOWS_ISO_URL }}
+          WINDOWS_ISO_SHA256: ${{ vars.WINDOWS_ISO_SHA256 }}
         run: scripts/qemu/provision-windows.sh
 
   boot:
