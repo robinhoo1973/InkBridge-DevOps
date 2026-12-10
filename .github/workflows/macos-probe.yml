@@ -1,0 +1,83 @@
+name: macos-probe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [macos-native-e2e]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Runner facts
+        shell: bash
+        run: |
+          set -x
+          sw_vers
+          uname -m
+          sysctl -n machdep.cpu.brand_string || true
+          whoami
+          id
+          stat -f '%Su' /dev/console || true
+          launchctl managername || true
+          launchctl print "gui/$(id -u)" >/dev/null 2>&1 && echo GUI_DOMAIN_OK || echo GUI_DOMAIN_MISSING
+          pgrep -x WindowServer >/dev/null && echo WINDOWSERVER_RUNNING || echo WINDOWSERVER_MISSING
+          pgrep -x Dock >/dev/null && echo DOCK_RUNNING || echo DOCK_MISSING
+          csrutil status || true
+          xcode-select -p
+          go version || true
+          df -h /
+      - name: Screenshot probe
+        shell: bash
+        run: |
+          set -x
+          mkdir -p "$RUNNER_TEMP/probe"
+          screencapture -x "$RUNNER_TEMP/probe/desktop.png" >"$RUNNER_TEMP/probe/desktop.err" 2>&1 || true
+          cat "$RUNNER_TEMP/probe/desktop.err"
+          file "$RUNNER_TEMP/probe/desktop.png" || true
+          sips -g pixelWidth -g pixelHeight "$RUNNER_TEMP/probe/desktop.png" || true
+          md5 "$RUNNER_TEMP/probe/desktop.png" || true
+      - name: GUI launch probe
+        shell: bash
+        run: |
+          set -x
+          open -a TextEdit || true
+          sleep 5
+          pgrep -x TextEdit >/dev/null && echo TEXTEDIT_RUNNING || echo TEXTEDIT_MISSING
+          osascript -e 'tell application "TextEdit" to activate' || true
+          sleep 2
+          screencapture -x "$RUNNER_TEMP/probe/textedit.png" >"$RUNNER_TEMP/probe/textedit.err" 2>&1 || true
+          cat "$RUNNER_TEMP/probe/textedit.err"
+          file "$RUNNER_TEMP/probe/textedit.png" || true
+          md5 "$RUNNER_TEMP/probe/textedit.png" || true
+          osascript -e 'tell application "TextEdit" to quit' || true
+      - name: Kindle image probe
+        shell: bash
+        run: |
+          set -x
+          stage="$RUNNER_TEMP/kindle-stage"
+          mkdir -p "$stage/documents" "$stage/documents/测试书_B012345678.sdr"
+          printf '测试\n' >"$stage/documents/My Clippings.txt"
+          printf 'fixture\n' >"$stage/documents/测试书_B012345678.azw3"
+          printf 'krds\n' >"$stage/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f"
+          hdiutil create -quiet -size 512m -fs MS-DOS -volname Kindle -format UDRW -srcfolder "$stage" "$RUNNER_TEMP/probe/kindle.dmg"
+          hdiutil attach -nobrowse -mountpoint /Volumes/Kindle "$RUNNER_TEMP/probe/kindle.dmg"
+          ls -la /Volumes/Kindle/documents
+          test -f "/Volumes/Kindle/documents/My Clippings.txt"
+          test -f "/Volumes/Kindle/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f"
+          printf 'write-probe' >"/Volumes/Kindle/documents/probe.txt"
+          cat "/Volumes/Kindle/documents/probe.txt"
+          hdiutil detach /Volumes/Kindle
+      - name: Upload probe evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-probe
+          path: ${{ runner.temp }}/probe/
+          if-no-files-found: warn
+          retention-days: 7
