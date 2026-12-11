@@ -149,6 +149,9 @@ jobs:
         run: python -m unittest discover -s scripts/e2e -p "test_*.py"
       - name: Run test plan
         shell: bash
+        env:
+          WEREAD_CREDENTIALS_B64: ${{ secrets.WEREAD_CREDENTIALS_B64 }}
+          WEREAD_TEST_BOOK_ID: ${{ vars.WEREAD_TEST_BOOK_ID }}
         run: |
           args=(--all --render --report-dir plan)
           if [ -n "${{ inputs.cases }}" ]; then
