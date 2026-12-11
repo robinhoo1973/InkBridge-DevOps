@@ -168,7 +168,76 @@ Hover 用固定尺寸窗口、固定主题、固定书籍集；比较封面区�
 - 报告 artifact 必须含自包含 `index.html`、`README.txt`、`report.html`、`results.json`。
 - 任何安装失败、GUI 无窗口、Kindle 未挂载、登录态无效都不得判 PASS。
 
-## 8. 自动化入口
+## 8. 判定标准：多角色正反方论证
+
+### 8.1 参与角色
+
+| 角色 | 关注点 | 典型反对意见 |
+|---|---|---|
+| QA | 断言是否真的覆盖预期 | 截图有窗口不等于功能正确 |
+| SRE | 环境是否稳定、可复现 | 固定延时和 hosted VM 差异会制造假绿 |
+| 安全 | 凭据与证据是否泄露 | 日志/截图可能带入 token |
+| 产品 | 用户实际安装的包是否被测 | 只测本地源码构建会漏掉发布包缺陷 |
+| 怀疑者 | 是否存在“看起来通过” | 没有证据、依赖失败、BLOCKED 被写成 PASS |
+| 自动化 | 单 case 可执行、可清理 | 用例互相污染、无法定位失败 |
+
+### 8.2 争议与裁决
+
+1. **截图能否单独判 PASS？**
+   - 正：用户要求截图证据，截图最直观。
+   - 反：截图只能证明“有画面”，不能证明书 ID、状态机、云端写入。
+   - 裁决：截图是 GUI 用例的**必要证据**，不是充分条件；PASS 必须同时有状态/文件/API 断言。`decision.py` 对 GUI 用例强制截图，其他断言由 handler 校验。
+
+2. **BLOCKED、SKIP、FAIL 怎么分？**
+   - BLOCKED：前置条件缺失（账号、云端 fixture、GUI hook、挂载），用例没有真正执行断言。
+   - SKIPPED：明确 N/A（如 portable 安装没有 GUI 注册项，或云端投送本轮不做）。
+   - FAIL：断言执行了且结果为假。
+   - 三者都不得计为 PASS；BLOCKED/SKIPPED 必须带原因。
+
+3. **测发布包还是测源码构建？**
+   - 正：用户安装的是 release，一行安装必须测 release。
+   - 反：`product_ref` 是源码，release 可能落后。
+   - 裁决：TC-001 严格测官方一行安装；源码构建只作为编译门禁。macOS hosted VM 无加速 OpenGL 时，安装后替换为同源码软件渲染构建，报告必须写 `patched OpenGL build`，不能暗示 release 二进制已启动。
+
+4. **固定等待还是状态轮询？**
+   - 反：固定 `sleep` 在慢 VM 上必炸，在快 VM 上浪费时间。
+   - 裁决：所有等待使用“状态检测 + deadline + 退避”；固定延时只允许出现在重试退避，不能作为唯一判据。
+
+5. **Mock 能否证明笔记同步？**
+   - 正：mock 可测解析、去重、tombstone、状态机。
+   - 反：不能证明真实微信读书 API、分页、权限、网络异常。
+   - 裁决：mock 只能出 `MOCK PASS`；TC-015..TC-020 的 live 结论必须用专用账号和可回滚云端 fixture，否则 BLOCKED。
+
+6. **依赖失败怎么记？**
+   - 下游不能记 FAIL（未执行），也不能记 PASS；统一记 BLOCKED，原因写 `dependency TC-xxx did not PASS`。
+
+7. **偶发失败怎么算？**
+   - 允许最多 2 次重试，每次保留证据；只有连续稳定通过才 PASS；发生过重试要在 actual/evidence 记录 `flake`。禁止用重试掩盖确定性功能缺陷。
+
+8. **证据有效性**
+   - 文件必须存在；截图必须 >1 KiB 且可读；日志必须非空；报告必须能定位到 case。
+   - PASS 且无有效证据 → 自动降级 ERROR。
+   - 证据中的 token/cookie 先脱敏再上传。
+
+9. **独立性与清理**
+   - 每个 case 独立写 `result.json`；依赖闭包由 runner 展开。
+   - 测试数据使用隔离 HOME/临时 Kindle fixture；结束后清理；外部账号数据必须可回滚。
+
+### 8.3 代码判定表
+
+| 条件 | 结果 |
+|---|---|
+| 所有必选断言真 + 有效证据 + 无异常 | PASS |
+| 任一断言假 | FAIL |
+| handler 抛异常 / 证据缺失 / PASS 无实际结果 | ERROR |
+| 前置缺失（账号、fixture、hook） | BLOCKED |
+| 明确不在本轮范围 | SKIPPED |
+| 依赖未 PASS | 下游 BLOCKED |
+| 未知状态 / 非法状态 | ERROR，绝不 PASS |
+
+实现：`tests/e2e/decision.py` 的 `adjudicate()` 是唯一最终判定入口；handler 只能提出建议状态。
+
+## 9. 自动化入口
 
 - 用例注册表：`tests/e2e/plan.json`
 - 执行器：`tests/e2e/runner.py`
@@ -184,7 +253,7 @@ python3 tests/e2e/runner.py --all --kindle-root /Volumes/Kindle --render
 
 没有账号、GUI hook 或 Kindle fixture 的用例输出 `BLOCKED`，不会转成 PASS。
 
-## 9. 实施顺序
+## 10. 实施顺序
 
 1. 补齐 TC-001/002 的平台分支与证据。
 2. 给产品加稳定 GUI 测试钩子；再实现 TC-003、TC-007、TC-009–TC-013。
@@ -193,7 +262,7 @@ python3 tests/e2e/runner.py --all --kindle-root /Volumes/Kindle --render
 5. TC-008 只做入口；Amazon 真实投送保持 `N/A`。
 6. Linux 从 QEMU 迁 `ubuntu-latest + Xvfb` 后，三平台统一 CI。
 
-## 10. 退出标准
+## 11. 退出标准
 
 - 所有 `AUTO` 用例 PASS。
 - `ACCOUNT` 用例在凭据存在时 PASS，不存在时明确 BLOCKED。

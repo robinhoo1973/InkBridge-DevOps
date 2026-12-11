@@ -25,6 +25,8 @@ import time
 import traceback
 from pathlib import Path
 
+from decision import adjudicate
+
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = Path(__file__).with_name("plan.json")
 IS_WIN = platform.system() == "Windows"
@@ -331,6 +333,8 @@ def main():
         cid = case["id"]
         failed_dep = next((d for d in case.get("depends", []) if result_by_id.get(d) and result_by_id[d].status != STATUS_PASS), None)
         started = time.time()
+        case_dir = run_dir / cid
+        case_dir.mkdir(exist_ok=True)
         if failed_dep:
             res = blocked(case, "dependency %s did not PASS" % failed_dep, "Fix the dependency first, then rerun this case.")
         else:
@@ -338,19 +342,23 @@ def main():
             if not handler:
                 res = blocked(case, "no handler for %s" % cid)
             else:
-                case_dir = run_dir / cid
-                case_dir.mkdir(exist_ok=True)
                 try:
                     res = handler(env, case)
                 except Exception as exc:
                     res = Result(case, STATUS_ERROR, actual="exception", reason=str(exc), evidence=[traceback.format_exc()])
-                res.evidence.append(str(case_dir))
-                res.evidence.append(str(env.diagnostics))
+        shot = env.screenshot(cid)
+        if shot:
+            res.evidence.append(str(shot))
+        if env.app_bin and Path(env.app_bin).exists():
+            res.evidence.append(str(env.app_bin))
+        res.evidence.append(str(case_dir))
+        res.evidence.append(str(env.diagnostics))
+        res.status, res.actual, res.reason, res.fix = adjudicate(
+            case, res.status, res.actual, res.reason, res.evidence, res.fix
+        )
         res.duration_ms = int((time.time() - started) * 1000)
         result_by_id[cid] = res
         results.append(res.as_dict())
-        case_dir = run_dir / cid
-        case_dir.mkdir(exist_ok=True)
         (case_dir / "result.json").write_text(json.dumps(res.as_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         with open(run_dir / "results.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(res.as_dict(), ensure_ascii=False) + "\n")
