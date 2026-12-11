@@ -4,6 +4,7 @@
 - 输入：`docs/TEST-PLAN.md`、`docs/TEST-MATRIX.md`、`tests/e2e/plan.json`、`tests/e2e/decision.py`、`tests/e2e/runner.py`、`tests/e2e/gui_cases.py`
 - 结合：最近两轮 `/simplify` 与 `/code-review max --fix` 的改动和发现
 - 目标：补齐测试点、重写判定逻辑、明确产品侧测试钩子与跨平台脚本拆分，作为生成 `plan.v2.json` 与各平台脚本的直接依据
+- 判定约束：从采集到裁决全程由无 agent、无 LLM 的脚本代码完成；handler 只记录观测值，`decision.py` 是唯一状态裁决器
 
 ## 1. 审查结论
 
@@ -127,9 +128,22 @@
 
 ## 5. 判定机制 v2
 
+### 5.0 纯脚本判定约束
+
+判定链路中不得出现 agent、LLM、人工目检或自然语言裁量：
+
+- handler/adapter 只采集 `actual`、证据路径和环境观测；不得返回或建议 `PASS/FAIL`。
+- 预期值、必需断言、比较算子、截图阈值全部来自 `plan.v2.json` 和 fixture manifest。
+- 截图只做确定性检查：文件可解码、尺寸/非空、mtime 新鲜、指定区域像素差/pHash 阈值、QR 用 `zbarimg`/`pyzbar` 解码；不得让模型“看图判断”。
+- 文本/JSON/API/文件断言用代码比较 `eq/contains/set_eq/count/regex/sha256/within`；不得用自然语言解释结果。
+- `BLOCKED` 的前置条件由代码检查（文件、环境变量、挂载点、API 健康、测试状态字段）。
+- 最终状态只由 `decision.py` 计算；handler 返回的 `status` 字段视为非法并直接 `ERROR`。
+- 重试只由 runner 的确定性策略控制，不能让 agent 决定“是否再试一次”。
+- 报告由脚本聚合，不调用外部模型补写结论。
+
 ### 5.1 结果结构
 
-handler 不再直接返回 `PASS`，而是返回断言列表：
+handler 返回观测记录；`expected/required` 由 plan 提供，`actual/evidence` 由 handler 填写：
 
 ```json
 {
@@ -169,7 +183,7 @@ handler 不再直接返回 `PASS`，而是返回断言列表：
 
 `decision.py` 是唯一判定入口，顺序固定：
 
-1. **结构校验**：缺 `assertions`、缺 required 断言、非法 status → `ERROR`。
+1. **结构校验**：plan 缺 assertion、观测缺 required 断言、handler 返回 status → `ERROR`。
 2. **依赖校验**：依赖 `FAIL/ERROR` → 当前 `BLOCKED`；依赖 `SKIPPED` 且当前仅因依赖而无法执行 → `SKIPPED`；依赖 `BLOCKED` → `BLOCKED`。
 3. **前置校验**：账号、fixture、挂载、GUI hook 缺失 → `BLOCKED`，不得先返回 PASS。
 4. **断言校验**：任一 required 断言 `executed=false` → `ERROR`；`actual` 与 expected 不符 → `FAIL`。
@@ -283,7 +297,7 @@ class Adapter:
 | Windows | `WinAdapter` | UI Automation / pywinauto，坐标回退需标记 | 测试状态文件 + Win32 | PowerShell CopyFromScreen |
 | macOS | `MacAdapter` | Accessibility API，坐标回退需标记 | 测试状态文件 + AX | `screencapture` |
 
-所有适配器必须实现同一 `state()` 字段；缺失字段的用例直接 `BLOCKED`，不得用截图猜测。
+所有适配器必须实现同一 `state()` 字段，只返回原始观测；缺失字段的用例直接 `BLOCKED`，不得用截图猜测，也不得由 agent 读图补判。
 
 ## 7. 跨平台脚本生成映射
 
@@ -335,7 +349,7 @@ tests/e2e/
 3. `go run ./cmd/inkbridge-e2e --scenario notes-sync --fake-weread ...` → L1，三平台。
 4. `runner.py --all --level gui` → L2，Linux Xvfb/QEMU、Windows、macOS。
 5. `runner.py --all --level live` → 仅受控环境，专用账号，串行。
-6. 报告合并；`decision.py` 统一算出 PASS/BLOCKED/MOCK_PASS。
+6. 报告合并；`decision.py` 按断言和证据确定 PASS/BLOCKED/MOCK_PASS，全程不调用 agent/LLM。
 
 ## 8. Fixtures 与清理
 
