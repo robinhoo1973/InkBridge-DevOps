@@ -44,6 +44,8 @@ Windows / macOS（GitHub 托管 runner）：
 
 TC-001..TC-020 用例执行报告：[reports/test-plan/latest/index.md](reports/test-plan/latest/index.md)
 
+Product e2e API 报告：[reports/product-api/latest/index.md](reports/product-api/latest/index.md)
+
 运行器：`tests/e2e/runner.py`；计划：`tests/e2e/plan.json`。
 
 ## 触发

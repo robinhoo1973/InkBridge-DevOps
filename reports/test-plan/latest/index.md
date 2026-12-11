@@ -5,11 +5,11 @@
 
 | 平台 | Plan PASS | Plan BLOCKED | API 结果 | 报告 |
 |---|---:|---:|---|---|
-| linux | 4 | 16 | PASS | [plan](linux/index.html) · [API](linux/report.md) |
-| windows | 1 | 19 | PASS | [plan](windows/index.html) · [API](windows/report.md) |
-| macos | 1 | 19 | PASS | [plan](macos/index.html) · [API](macos/report.md) |
+| linux | 4 | 16 | PASS | [plan](linux/index.html) · [API](../../product-api/latest/linux/index.html) |
+| windows | 1 | 19 | PASS | [plan](windows/index.html) · [API](../../product-api/latest/windows/index.html) |
+| macos | 1 | 19 | PASS | [plan](macos/index.html) · [API](../../product-api/latest/macos/index.html) |
 
 Product API 报告：
-- [linux](linux/index.html)
-- [windows](windows/index.html)
-- [macos](macos/index.html)
+- [linux](../../product-api/latest/linux/index.html)
+- [windows](../../product-api/latest/windows/index.html)
+- [macos](../../product-api/latest/macos/index.html)
