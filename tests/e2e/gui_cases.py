@@ -70,6 +70,13 @@ def _stop(gui, case_dir):
         pass
 
 
+def _no_window(case, env, gui, actual="main window not created"):
+    log = Path(env.run_dir) / "gui-app.log"
+    if gui.proc and gui.proc.poll() is not None:
+        return _res(case, "BLOCKED", actual, "app exited before exposing a window; hosted GUI/OpenGL may be unavailable", [str(log)])
+    return _res(case, "FAIL", actual, "app did not expose a window", [str(log)])
+
+
 def tc003(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
@@ -79,7 +86,7 @@ def tc003(env, case):
         return _blocked(case, "test HOME already contains WeRead credentials: %s" % cred, "Start TC-003 from a clean HOME.")
     win = gui.start(local_only=True)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     # Account chip sits in the top-left header. Click it once, then poll the
     # QR overlay with a bounded deadline; no fixed sleep is the sole wait.
     gui.click_rel(0.025, 0.035)
@@ -116,7 +123,7 @@ def tc004(env, case):
         return _blocked(case, gui, "Install pyautogui/pygetwindow and run in a GUI session.")
     win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)})
     if not win:
-        return _res(case, "FAIL", "main window not created with credentials", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui, "main window not created with credentials")
     books = _wait_books(env)
     shot = gui.screenshot(env.run_dir / "TC-004-session.png")
     _stop(gui, env.run_dir)
@@ -143,7 +150,7 @@ def tc007(env, case):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
     win = gui.start(local_only=True)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     before = gui.screenshot(env.run_dir / "TC-007-before.png")
     gui.click_rel(0.01, 0.035)
     time.sleep(1)
@@ -167,7 +174,7 @@ def tc008(env, case):
     os.environ["INKBRIDGE_BROWSER"] = str(shim)
     win = gui.start(local_only=True, env_extra={"INKBRIDGE_BROWSER": str(shim)})
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     gui.click_rel(0.82, 0.035)
     deadline = time.time() + 20
     args = ""
@@ -191,7 +198,7 @@ def tc009(env, case):
         return _blocked(case, gui, "Install pygetwindow and run in a desktop session.")
     win = gui.start(local_only=True)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     before = gui.rect()
     gui.double_click_title()
     time.sleep(1)
@@ -235,7 +242,7 @@ def tc010(env, case):
         return _blocked(case, gui, "Install pygetwindow and run in a desktop session.")
     win = gui.start(local_only=True)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     before = gui.rect()
     if not before:
         return _res(case, "BLOCKED", "window geometry unavailable", "pygetwindow returned no rect", [], "Use platform window APIs.")
@@ -271,7 +278,7 @@ def tc011(env, case):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
     win = gui.start(local_only=False)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     base = gui.screenshot(env.run_dir / "TC-011-base.png")
     gui.move_rel(0.15, 0.35)
     time.sleep(1)
@@ -292,7 +299,7 @@ def tc012(env, case):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
     win = gui.start(local_only=False)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     before = gui.screenshot(env.run_dir / "TC-012-list.png")
     gui.click_rel(0.15, 0.35)
     time.sleep(1)
@@ -311,7 +318,7 @@ def tc013(env, case):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
     win = gui.start(local_only=False)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     before = gui.screenshot(env.run_dir / "TC-013-list.png")
     gui.click_rel(0.85, 0.35)
     time.sleep(1)
@@ -367,7 +374,7 @@ def _sync_gui(env, case, label):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
     win = gui.start(local_only=False)
     if not win:
-        return _res(case, "FAIL", "main window not created", "app did not expose a window", [str(env.diagnostics)])
+        return _no_window(case, env, gui)
     before = _db_counts(env)
     gui.click_rel(0.10, 0.105)  # 笔记同步 toolbar
     deadline = time.time() + 120

@@ -40,7 +40,9 @@ class GUI:
         argv += ["-state-dir", str(self.env.run_dir / "state")]
         e = os.environ.copy()
         e.update(env_extra or {})
-        self.proc = subprocess.Popen(argv, env=e, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.log = Path(self.env.run_dir) / "gui-app.log"
+        self._logfh = open(self.log, "ab")
+        self.proc = subprocess.Popen(argv, env=e, stdout=self._logfh, stderr=subprocess.STDOUT)
         return self.wait_window(title)
 
     def wait_window(self, title="Kindle", timeout=60):
@@ -93,6 +95,12 @@ class GUI:
         return path
 
     def close(self):
+        if getattr(self, "_logfh", None):
+            try:
+                self._logfh.close()
+            except Exception:
+                pass
+            self._logfh = None
         if self.proc and self.proc.poll() is None:
             self.proc.terminate()
             try:
