@@ -7,17 +7,17 @@
   "depends": [
     "TC-003"
   ],
-  "execution_time": "2026-12-11T01:32:03Z",
-  "duration_ms": 59,
+  "execution_time": "2026-12-11T02:33:48Z",
+  "duration_ms": 47,
   "result": "BLOCKED",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
   "actual": "case not executed",
-  "failure_reason": "dependency TC-003 did not PASS",
+  "failure_reason": "WEREAD_CREDENTIALS_B64 is not configured",
   "evidence": [
-    "plan/20261211T013202/TC-004.png",
-    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013202/TC-004",
-    "plan/20261211T013202/environment.txt"
+    "plan/20261211T023342/TC-004.png",
+    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023342/TC-004",
+    "plan/20261211T023342/environment.txt"
   ],
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "suggested_fix": "Configure a dedicated WeRead test account secret."
 }

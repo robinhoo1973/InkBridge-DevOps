@@ -5,20 +5,20 @@
   "priority": "P1",
   "automation": "GUI-AUTO",
   "depends": [
-    "TC-001",
-    "TC-002"
+    "TC-001"
   ],
-  "execution_time": "2026-12-11T01:31:53Z",
-  "duration_ms": 113,
+  "execution_time": "2026-12-11T02:34:08Z",
+  "duration_ms": 693,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-002 did not PASS",
+  "actual": "main window not created",
+  "failure_reason": "app exited before exposing a window; hosted GUI/OpenGL may be unavailable",
   "evidence": [
-    "plan/20261211T013150/TC-010.png",
-    "plan/20261211T013150/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013150/TC-010",
-    "plan/20261211T013150/environment.txt"
+    "plan/20261211T023401/gui-app.log",
+    "plan/20261211T023401/TC-010.png",
+    "plan/20261211T023401/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023401/TC-010",
+    "plan/20261211T023401/environment.txt"
   ],
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "suggested_fix": ""
 }

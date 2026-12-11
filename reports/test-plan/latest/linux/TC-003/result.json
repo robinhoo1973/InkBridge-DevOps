@@ -5,20 +5,21 @@
   "priority": "P0",
   "automation": "GUI-AUTO",
   "depends": [
-    "TC-001",
-    "TC-002"
+    "TC-001"
   ],
-  "execution_time": "2026-12-11T01:32:03Z",
-  "duration_ms": 59,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-11T02:33:48Z",
+  "duration_ms": 5422,
+  "result": "PASS",
   "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
-  "actual": "case not executed",
-  "failure_reason": "GUI login QR automation has no stable product test hook",
+  "actual": "QR decoded after login click",
+  "failure_reason": "",
   "evidence": [
-    "plan/20261211T013202/TC-003.png",
-    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013202/TC-003",
-    "plan/20261211T013202/environment.txt"
+    "plan/20261211T023342/TC-003-qr.png",
+    "plan/20261211T023342/home/.config/weread/credentials.json",
+    "plan/20261211T023342/TC-003.png",
+    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023342/TC-003",
+    "plan/20261211T023342/environment.txt"
   ],
-  "suggested_fix": "Expose a login/QR test hook or add platform Accessibility selectors."
+  "suggested_fix": ""
 }

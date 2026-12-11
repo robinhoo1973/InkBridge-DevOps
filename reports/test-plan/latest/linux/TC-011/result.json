@@ -8,17 +8,17 @@
     "TC-001",
     "TC-009"
   ],
-  "execution_time": "2026-12-11T01:32:03Z",
-  "duration_ms": 59,
+  "execution_time": "2026-12-11T02:33:58Z",
+  "duration_ms": 48,
   "result": "BLOCKED",
   "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
   "actual": "case not executed",
   "failure_reason": "dependency TC-009 did not PASS",
   "evidence": [
-    "plan/20261211T013202/TC-011.png",
-    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013202/TC-011",
-    "plan/20261211T013202/environment.txt"
+    "plan/20261211T023342/TC-011.png",
+    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023342/TC-011",
+    "plan/20261211T023342/environment.txt"
   ],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

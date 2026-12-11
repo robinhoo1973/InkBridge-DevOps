@@ -7,17 +7,19 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T01:32:03Z",
-  "duration_ms": 59,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-11T02:33:50Z",
+  "duration_ms": 1762,
+  "result": "PASS",
   "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
-  "actual": "case not executed",
-  "failure_reason": "Cloud login entry requires browser/window automation and a real Amazon page",
+  "actual": "cloud entry opened a URL via the shim",
+  "failure_reason": "",
   "evidence": [
-    "plan/20261211T013202/TC-008.png",
-    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013202/TC-008",
-    "plan/20261211T013202/environment.txt"
+    "plan/20261211T023342/browser-args.log",
+    "plan/20261211T023342/TC-008-cloud-entry.png",
+    "plan/20261211T023342/TC-008.png",
+    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023342/TC-008",
+    "plan/20261211T023342/environment.txt"
   ],
-  "suggested_fix": "Expose the auth URL via a test hook or monitor the spawned browser URL."
+  "suggested_fix": ""
 }

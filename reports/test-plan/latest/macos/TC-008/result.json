@@ -7,17 +7,18 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T01:31:52Z",
-  "duration_ms": 106,
+  "execution_time": "2026-12-11T02:34:07Z",
+  "duration_ms": 723,
   "result": "BLOCKED",
   "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
-  "actual": "case not executed",
-  "failure_reason": "Cloud login entry requires browser/window automation and a real Amazon page",
+  "actual": "main window not created",
+  "failure_reason": "app exited before exposing a window; hosted GUI/OpenGL may be unavailable",
   "evidence": [
-    "plan/20261211T013150/TC-008.png",
-    "plan/20261211T013150/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013150/TC-008",
-    "plan/20261211T013150/environment.txt"
+    "plan/20261211T023401/gui-app.log",
+    "plan/20261211T023401/TC-008.png",
+    "plan/20261211T023401/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023401/TC-008",
+    "plan/20261211T023401/environment.txt"
   ],
-  "suggested_fix": "Expose the auth URL via a test hook or monitor the spawned browser URL."
+  "suggested_fix": ""
 }

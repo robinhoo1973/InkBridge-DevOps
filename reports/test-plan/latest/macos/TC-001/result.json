@@ -5,19 +5,19 @@
   "priority": "P0",
   "automation": "AUTO",
   "depends": [],
-  "execution_time": "2026-12-11T01:31:52Z",
-  "duration_ms": 1941,
+  "execution_time": "2026-12-11T02:34:02Z",
+  "duration_ms": 1707,
   "result": "PASS",
   "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-  "actual": "installed plan/20261211T013150/home/.local/share/InkBridge/inkbridge",
+  "actual": "installed plan/20261211T023401/home/.local/share/InkBridge/inkbridge",
   "failure_reason": "",
   "evidence": [
-    "plan/20261211T013150/install.log",
-    "plan/20261211T013150/TC-001.png",
-    "plan/20261211T013150/TC-001.png",
-    "plan/20261211T013150/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013150/TC-001",
-    "plan/20261211T013150/environment.txt"
+    "plan/20261211T023401/install.log",
+    "plan/20261211T023401/TC-001.png",
+    "plan/20261211T023401/TC-001.png",
+    "plan/20261211T023401/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023401/TC-001",
+    "plan/20261211T023401/environment.txt"
   ],
   "suggested_fix": ""
 }

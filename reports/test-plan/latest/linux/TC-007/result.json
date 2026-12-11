@@ -7,17 +7,17 @@
   "depends": [
     "TC-006"
   ],
-  "execution_time": "2026-12-11T01:32:03Z",
-  "duration_ms": 59,
+  "execution_time": "2026-12-11T02:33:48Z",
+  "duration_ms": 47,
   "result": "BLOCKED",
   "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
   "actual": "case not executed",
   "failure_reason": "dependency TC-006 did not PASS",
   "evidence": [
-    "plan/20261211T013202/TC-007.png",
-    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013202/TC-007",
-    "plan/20261211T013202/environment.txt"
+    "plan/20261211T023342/TC-007.png",
+    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023342/TC-007",
+    "plan/20261211T023342/environment.txt"
   ],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

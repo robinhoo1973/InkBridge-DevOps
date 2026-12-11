@@ -5,20 +5,20 @@
   "priority": "P1",
   "automation": "GUI-AUTO",
   "depends": [
-    "TC-001",
-    "TC-002"
+    "TC-001"
   ],
-  "execution_time": "2026-12-11T01:32:16Z",
-  "duration_ms": 258,
+  "execution_time": "2026-12-11T02:37:34Z",
+  "duration_ms": 60584,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-002 did not PASS",
+  "actual": "main window not created",
+  "failure_reason": "hosted runner has no usable OpenGL context",
   "evidence": [
-    "plan\\20261211T013155\\TC-010.png",
-    "plan\\20261211T013155\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
-    "plan\\20261211T013155\\TC-010",
-    "plan\\20261211T013155\\environment.txt"
+    "plan\\20261211T023400\\gui-app.log",
+    "plan\\20261211T023400\\TC-010.png",
+    "plan\\20261211T023400\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+    "plan\\20261211T023400\\TC-010",
+    "plan\\20261211T023400\\environment.txt"
   ],
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
 }

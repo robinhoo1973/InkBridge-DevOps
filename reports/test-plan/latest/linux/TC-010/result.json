@@ -5,20 +5,20 @@
   "priority": "P1",
   "automation": "GUI-AUTO",
   "depends": [
-    "TC-001",
-    "TC-002"
+    "TC-001"
   ],
-  "execution_time": "2026-12-11T01:32:03Z",
-  "duration_ms": 59,
+  "execution_time": "2026-12-11T02:33:58Z",
+  "duration_ms": 4735,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-  "actual": "case not executed",
-  "failure_reason": "Window control automation is not implemented",
+  "actual": "window controls did not reach expected states in this environment",
+  "failure_reason": "minimized=False before={'left': 50, 'top': 20, 'width': 1180, 'height': 760} maxed={'left': 50, 'top': 20, 'width': 1180, 'height': 760} restored={'left': 50, 'top': 20, 'width': 1180, 'height': 760} closed=True",
   "evidence": [
-    "plan/20261211T013202/TC-010.png",
-    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013202/TC-010",
-    "plan/20261211T013202/environment.txt"
+    "plan/20261211T023342/TC-010-buttons.png",
+    "plan/20261211T023342/TC-010.png",
+    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023342/TC-010",
+    "plan/20261211T023342/environment.txt"
   ],
-  "suggested_fix": "Use UI Automation/Accessibility hooks; verify process/window state after each button."
+  "suggested_fix": "Use a supported window manager or add stable window-control test hooks."
 }

@@ -5,19 +5,19 @@
   "priority": "P0",
   "automation": "AUTO",
   "depends": [],
-  "execution_time": "2026-12-11T01:32:14Z",
-  "duration_ms": 18710,
+  "execution_time": "2026-12-11T02:34:29Z",
+  "duration_ms": 29142,
   "result": "PASS",
   "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-  "actual": "installed plan\\20261211T013155\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+  "actual": "installed plan\\20261211T023400\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
   "failure_reason": "",
   "evidence": [
-    "plan\\20261211T013155\\install.log",
-    "plan\\20261211T013155\\TC-001.png",
-    "plan\\20261211T013155\\TC-001.png",
-    "plan\\20261211T013155\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
-    "plan\\20261211T013155\\TC-001",
-    "plan\\20261211T013155\\environment.txt"
+    "plan\\20261211T023400\\install.log",
+    "plan\\20261211T023400\\TC-001.png",
+    "plan\\20261211T023400\\TC-001.png",
+    "plan\\20261211T023400\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+    "plan\\20261211T023400\\TC-001",
+    "plan\\20261211T023400\\environment.txt"
   ],
   "suggested_fix": ""
 }

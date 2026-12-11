@@ -4,6 +4,6 @@
 
 | 平台 | Verdict | PASS | BLOCKED | FAIL/ERROR | 报告 |
 |---|---|---|---|---|---|
-| linux | PASS (with BLOCKED cases) | 2 | 18 | 0 | [index.html](linux/index.html) · [report.md](linux/report.md) |
+| linux | PASS (with BLOCKED cases) | 4 | 16 | 0 | [index.html](linux/index.html) · [report.md](linux/report.md) |
 | windows | PASS (with BLOCKED cases) | 1 | 19 | 0 | [index.html](windows/index.html) · [report.md](windows/report.md) |
 | macos | PASS (with BLOCKED cases) | 1 | 19 | 0 | [index.html](macos/index.html) · [report.md](macos/report.md) |

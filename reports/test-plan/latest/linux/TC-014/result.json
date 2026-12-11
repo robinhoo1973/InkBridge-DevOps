@@ -8,17 +8,17 @@
     "TC-004",
     "TC-006"
   ],
-  "execution_time": "2026-12-11T01:32:04Z",
-  "duration_ms": 59,
+  "execution_time": "2026-12-11T02:33:58Z",
+  "duration_ms": 47,
   "result": "BLOCKED",
   "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
   "actual": "case not executed",
   "failure_reason": "dependency TC-004 did not PASS",
   "evidence": [
-    "plan/20261211T013202/TC-014.png",
-    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T013202/TC-014",
-    "plan/20261211T013202/environment.txt"
+    "plan/20261211T023342/TC-014.png",
+    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T023342/TC-014",
+    "plan/20261211T023342/environment.txt"
   ],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }
