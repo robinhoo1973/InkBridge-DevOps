@@ -162,7 +162,7 @@ def tc008(env, case):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
     log = Path(env.run_dir) / "browser-args.log"
     shim = Path(env.run_dir) / "fake-browser.sh"
-    shim.write_text("#!/bin/sh\nprintf '%s\\n' \"$@\" >>'%s'\nexit 0\n" % log, encoding="utf-8")
+    shim.write_text("#!/bin/sh\nprintf '%%s\\n' \"$@\" >>'%s'\nexit 0\n" % log, encoding="utf-8")
     shim.chmod(0o755)
     os.environ["INKBRIDGE_BROWSER"] = str(shim)
     win = gui.start(local_only=True, env_extra={"INKBRIDGE_BROWSER": str(shim)})
