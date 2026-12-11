@@ -49,11 +49,13 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb x11-apps imagemagick
+          export DISPLAY=:99
+          export XAUTHORITY="$HOME/.Xauthority"
+          touch "$XAUTHORITY"
           Xvfb :99 -screen 0 1280x800x24 +extension GLX +render >/tmp/xvfb.log 2>&1 &
-          touch "$HOME/.Xauthority"
           openbox >/tmp/openbox.log 2>&1 &
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
-          echo "XAUTHORITY=$HOME/.Xauthority" >> "$GITHUB_ENV"
+          echo "XAUTHORITY=$XAUTHORITY" >> "$GITHUB_ENV"
       - name: Resolve InkBridge release tag
         shell: bash
         env:

@@ -92,7 +92,7 @@ def tc003(env, case):
         return _no_window(case, env, gui)
     # Account chip sits in the top-left header. Click it once, then poll the
     # QR overlay with a bounded deadline; no fixed sleep is the sole wait.
-    gui.click_rel(0.82, 0.06)
+    gui.click_rel(0.776, 0.033)
     shot = gui.screenshot(env.run_dir / "TC-003-qr.png")
     deadline = time.time() + 45
     text = None
@@ -155,7 +155,7 @@ def tc007(env, case):
     if not win:
         return _no_window(case, env, gui)
     before = gui.screenshot(env.run_dir / "TC-007-before.png")
-    gui.click_rel(0.895, 0.06)
+    gui.click_rel(0.851, 0.033)
     time.sleep(1)
     after = gui.screenshot(env.run_dir / "TC-007-detail.png")
     _stop(gui, env.run_dir)
@@ -178,7 +178,7 @@ def tc008(env, case):
     win = gui.start(local_only=True, env_extra={"INKBRIDGE_BROWSER": str(shim)})
     if not win:
         return _no_window(case, env, gui)
-    gui.click_rel(0.855, 0.06)
+    gui.click_rel(0.812, 0.033)
     deadline = time.time() + 20
     args = ""
     while time.time() < deadline:
@@ -249,21 +249,21 @@ def tc010(env, case):
     before = gui.rect()
     if not before:
         return _res(case, "BLOCKED", "window geometry unavailable", "pygetwindow returned no rect", [], "Use platform window APIs.")
-    gui.click_rel(0.90, 0.06)  # minimize
+    gui.click_rel(0.894, 0.033)  # minimize
     time.sleep(0.8)
     minimized = bool(getattr(gui.window, "isMinimized", False))
     try:
         gui.window.activate()
     except Exception:
         pass
-    gui.click_rel(0.94, 0.06)  # maximize
+    gui.click_rel(0.936, 0.033)  # maximize
     time.sleep(0.8)
     maxed = gui.rect()
-    gui.click_rel(0.94, 0.06)  # restore
+    gui.click_rel(0.936, 0.033)  # restore
     time.sleep(0.8)
     restored = gui.rect()
     shot = gui.screenshot(env.run_dir / "TC-010-buttons.png")
-    gui.click_rel(0.975, 0.06)  # close
+    gui.click_rel(0.979, 0.033)  # close
     time.sleep(1)
     closed = gui.proc is None or gui.proc.poll() is not None
     _stop(gui, env.run_dir)
