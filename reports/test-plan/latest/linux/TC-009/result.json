@@ -4,21 +4,24 @@
   "phase": 5,
   "priority": "P1",
   "automation": "GUI-AUTO",
+  "level": "gui",
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T02:33:53Z",
-  "duration_ms": 3145,
+  "execution_time": "2026-12-11T06:19:27Z",
+  "duration_ms": 3142,
   "result": "BLOCKED",
   "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
-  "actual": "window manager did not apply maximize/restore",
+  "actual": "[test-build] window manager did not apply maximize/restore",
   "failure_reason": "before={'left': 50, 'top': 20, 'width': 1180, 'height': 760} maxed={'left': 50, 'top': 20, 'width': 1180, 'height': 760} restored={'left': 50, 'top': 20, 'width': 1180, 'height': 760}",
   "evidence": [
-    "plan/20261211T023342/TC-009-window.png",
-    "plan/20261211T023342/TC-009.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-009",
-    "plan/20261211T023342/environment.txt"
+    "plan/20261211T061916/TC-009-window.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+    "plan/20261211T061916/TC-009.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-009",
+    "plan/20261211T061916/environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Use a window manager with EWMH support or add a geometry test hook."
 }

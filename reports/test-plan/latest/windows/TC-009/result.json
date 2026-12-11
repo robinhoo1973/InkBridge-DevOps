@@ -4,21 +4,23 @@
   "phase": 5,
   "priority": "P1",
   "automation": "GUI-AUTO",
+  "level": "gui",
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T02:36:33Z",
-  "duration_ms": 60579,
+  "execution_time": "2026-12-11T06:20:03Z",
+  "duration_ms": 60440,
   "result": "BLOCKED",
   "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
   "actual": "main window not created",
   "failure_reason": "hosted runner has no usable OpenGL context",
   "evidence": [
-    "plan\\20261211T023400\\gui-app.log",
-    "plan\\20261211T023400\\TC-009.png",
-    "plan\\20261211T023400\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
-    "plan\\20261211T023400\\TC-009",
-    "plan\\20261211T023400\\environment.txt"
+    "plan\\20261211T061743\\gui-app.log",
+    "plan\\20261211T061743\\TC-009.png",
+    "plan\\20261211T061743\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+    "plan\\20261211T061743\\TC-009",
+    "plan\\20261211T061743\\environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
 }

@@ -4,21 +4,24 @@
   "phase": 5,
   "priority": "P1",
   "automation": "GUI-AUTO",
+  "level": "gui",
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T02:33:58Z",
-  "duration_ms": 4735,
+  "execution_time": "2026-12-11T06:19:31Z",
+  "duration_ms": 4713,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-  "actual": "window controls did not reach expected states in this environment",
+  "actual": "[test-build] window controls did not reach expected states in this environment",
   "failure_reason": "minimized=False before={'left': 50, 'top': 20, 'width': 1180, 'height': 760} maxed={'left': 50, 'top': 20, 'width': 1180, 'height': 760} restored={'left': 50, 'top': 20, 'width': 1180, 'height': 760} closed=True",
   "evidence": [
-    "plan/20261211T023342/TC-010-buttons.png",
-    "plan/20261211T023342/TC-010.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-010",
-    "plan/20261211T023342/environment.txt"
+    "plan/20261211T061916/TC-010-buttons.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+    "plan/20261211T061916/TC-010.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-010",
+    "plan/20261211T061916/environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Use a supported window manager or add stable window-control test hooks."
 }

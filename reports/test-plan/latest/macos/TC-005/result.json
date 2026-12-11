@@ -4,20 +4,22 @@
   "phase": 2,
   "priority": "P0",
   "automation": "ACCOUNT",
+  "level": "live",
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-11T02:34:06Z",
-  "duration_ms": 142,
+  "execution_time": "2026-12-11T06:17:55Z",
+  "duration_ms": 97,
   "result": "BLOCKED",
   "expected": "重置清除登录态；二维码重现；再次注入可登录",
   "actual": "case not executed",
   "failure_reason": "dependency TC-004 did not PASS",
   "evidence": [
-    "plan/20261211T023401/TC-005.png",
-    "plan/20261211T023401/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023401/TC-005",
-    "plan/20261211T023401/environment.txt"
+    "plan/20261211T061750/TC-005.png",
+    "plan/20261211T061750/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061750/TC-005",
+    "plan/20261211T061750/environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

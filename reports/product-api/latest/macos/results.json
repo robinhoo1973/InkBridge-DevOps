@@ -1,0 +1,62 @@
+{
+  "suite": "product-e2e-api",
+  "verdict": "PASS",
+  "cases": [
+    {
+      "name": "convert-write",
+      "status": "PASS",
+      "actual": "convert-write:PASS azw3 written to Kindle shelf",
+      "json": "convert-write.json",
+      "log": "convert-write.log"
+    },
+    {
+      "name": "download",
+      "status": "PASS",
+      "actual": "download:PASS annotated EPUB built",
+      "json": "download.json",
+      "log": "download.log"
+    },
+    {
+      "name": "notes-idempotent",
+      "status": "PASS",
+      "actual": "notes-idempotent:PASS keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6",
+      "json": "notes-idempotent.json",
+      "log": "notes-idempotent.log"
+    },
+    {
+      "name": "notes-mutation",
+      "status": "PASS",
+      "actual": "notes-mutation:PASS mutation observed",
+      "json": "notes-mutation.json",
+      "log": "notes-mutation.log"
+    },
+    {
+      "name": "notes-pull",
+      "status": "PASS",
+      "actual": "notes-pull:PASS annotations=2 cached=2",
+      "json": "notes-pull.json",
+      "log": "notes-pull.log"
+    },
+    {
+      "name": "notes-tombstone",
+      "status": "PASS",
+      "actual": "notes-tombstone:PASS tombstone held",
+      "json": "notes-tombstone.json",
+      "log": "notes-tombstone.log"
+    },
+    {
+      "name": "smoke",
+      "status": "PASS",
+      "actual": "smoke:PASS service harness ready at /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/inkbridge-e2e-2856343457",
+      "json": "smoke.json",
+      "log": "smoke.log"
+    },
+    {
+      "name": "upload",
+      "status": "BLOCKED",
+      "actual": "upload:BLOCKED ",
+      "json": "upload.json",
+      "log": "upload.log"
+    }
+  ]
+}

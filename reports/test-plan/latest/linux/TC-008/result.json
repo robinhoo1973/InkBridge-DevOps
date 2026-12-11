@@ -4,22 +4,44 @@
   "phase": 4,
   "priority": "P1",
   "automation": "CLOUD-ENTRY",
+  "level": "gui",
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T02:33:50Z",
-  "duration_ms": 1762,
+  "execution_time": "2026-12-11T06:19:24Z",
+  "duration_ms": 1739,
   "result": "PASS",
   "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
-  "actual": "cloud entry opened a URL via the shim",
+  "actual": "[test-build] cloud entry opened a URL via the shim",
   "failure_reason": "",
   "evidence": [
-    "plan/20261211T023342/browser-args.log",
-    "plan/20261211T023342/TC-008-cloud-entry.png",
-    "plan/20261211T023342/TC-008.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-008",
-    "plan/20261211T023342/environment.txt"
+    "plan/20261211T061916/browser-args.log",
+    "plan/20261211T061916/TC-008-cloud-entry.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+    "plan/20261211T061916/TC-008.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-008",
+    "plan/20261211T061916/environment.txt"
+  ],
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "detail": "screenshot present"
+    }
   ],
   "suggested_fix": ""
 }

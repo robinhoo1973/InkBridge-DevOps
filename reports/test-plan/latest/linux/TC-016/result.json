@@ -4,20 +4,22 @@
   "phase": 9,
   "priority": "P0",
   "automation": "ACCOUNT",
+  "level": "live",
   "depends": [
     "TC-015"
   ],
-  "execution_time": "2026-12-11T02:33:58Z",
-  "duration_ms": 47,
+  "execution_time": "2026-12-11T06:19:32Z",
+  "duration_ms": 35,
   "result": "BLOCKED",
   "expected": "新增同步成功；重复同步幂等；不产生重复记录",
   "actual": "case not executed",
   "failure_reason": "dependency TC-015 did not PASS",
   "evidence": [
-    "plan/20261211T023342/TC-016.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-016",
-    "plan/20261211T023342/environment.txt"
+    "plan/20261211T061916/TC-016.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-016",
+    "plan/20261211T061916/environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

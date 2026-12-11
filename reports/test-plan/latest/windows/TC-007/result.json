@@ -4,20 +4,22 @@
   "phase": 3,
   "priority": "P0",
   "automation": "GUI-AUTO",
+  "level": "gui",
   "depends": [
     "TC-006"
   ],
-  "execution_time": "2026-12-11T02:35:32Z",
-  "duration_ms": 388,
+  "execution_time": "2026-12-11T06:19:03Z",
+  "duration_ms": 297,
   "result": "BLOCKED",
   "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
   "actual": "case not executed",
   "failure_reason": "dependency TC-006 did not PASS",
   "evidence": [
-    "plan\\20261211T023400\\TC-007.png",
-    "plan\\20261211T023400\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
-    "plan\\20261211T023400\\TC-007",
-    "plan\\20261211T023400\\environment.txt"
+    "plan\\20261211T061743\\TC-007.png",
+    "plan\\20261211T061743\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+    "plan\\20261211T061743\\TC-007",
+    "plan\\20261211T061743\\environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

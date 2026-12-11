@@ -4,20 +4,23 @@
   "phase": 2,
   "priority": "P0",
   "automation": "ACCOUNT",
+  "level": "live",
   "depends": [
     "TC-003"
   ],
-  "execution_time": "2026-12-11T02:33:48Z",
-  "duration_ms": 47,
+  "execution_time": "2026-12-11T06:19:22Z",
+  "duration_ms": 35,
   "result": "BLOCKED",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
-  "actual": "case not executed",
+  "actual": "[test-build] case not executed",
   "failure_reason": "WEREAD_CREDENTIALS_B64 is not configured",
   "evidence": [
-    "plan/20261211T023342/TC-004.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-004",
-    "plan/20261211T023342/environment.txt"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+    "plan/20261211T061916/TC-004.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-004",
+    "plan/20261211T061916/environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Configure a dedicated WeRead test account secret."
 }

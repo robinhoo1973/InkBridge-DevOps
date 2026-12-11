@@ -4,21 +4,23 @@
   "phase": 7,
   "priority": "P1",
   "automation": "GUI-AUTO",
+  "level": "gui",
   "depends": [
     "TC-001",
     "TC-009"
   ],
-  "execution_time": "2026-12-11T02:33:58Z",
-  "duration_ms": 48,
+  "execution_time": "2026-12-11T06:19:32Z",
+  "duration_ms": 35,
   "result": "BLOCKED",
   "expected": "详情打开；书籍 ID 一致；Tab 正常；异常不崩溃",
   "actual": "case not executed",
   "failure_reason": "dependency TC-009 did not PASS",
   "evidence": [
-    "plan/20261211T023342/TC-012.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-012",
-    "plan/20261211T023342/environment.txt"
+    "plan/20261211T061916/TC-012.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-012",
+    "plan/20261211T061916/environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

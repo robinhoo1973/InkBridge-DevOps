@@ -4,20 +4,35 @@
   "phase": 1,
   "priority": "P0",
   "automation": "AUTO",
+  "level": "service",
   "depends": [],
-  "execution_time": "2026-12-11T02:33:43Z",
-  "duration_ms": 1124,
+  "execution_time": "2026-12-11T06:19:17Z",
+  "duration_ms": 1061,
   "result": "PASS",
   "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-  "actual": "installed plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
+  "actual": "installed plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
   "failure_reason": "",
   "evidence": [
-    "plan/20261211T023342/install.log",
-    "plan/20261211T023342/TC-001.png",
-    "plan/20261211T023342/TC-001.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-001",
-    "plan/20261211T023342/environment.txt"
+    "plan/20261211T061916/install.log",
+    "plan/20261211T061916/TC-001.png",
+    "plan/20261211T061916/TC-001.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-001",
+    "plan/20261211T061916/environment.txt"
+  ],
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "detail": "evidence file present"
+    }
   ],
   "suggested_fix": ""
 }

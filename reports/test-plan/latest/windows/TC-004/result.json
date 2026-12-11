@@ -4,20 +4,22 @@
   "phase": 2,
   "priority": "P0",
   "automation": "ACCOUNT",
+  "level": "live",
   "depends": [
     "TC-003"
   ],
-  "execution_time": "2026-12-11T02:35:31Z",
-  "duration_ms": 433,
+  "execution_time": "2026-12-11T06:19:02Z",
+  "duration_ms": 279,
   "result": "BLOCKED",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
   "actual": "case not executed",
   "failure_reason": "dependency TC-003 did not PASS",
   "evidence": [
-    "plan\\20261211T023400\\TC-004.png",
-    "plan\\20261211T023400\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
-    "plan\\20261211T023400\\TC-004",
-    "plan\\20261211T023400\\environment.txt"
+    "plan\\20261211T061743\\TC-004.png",
+    "plan\\20261211T061743\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+    "plan\\20261211T061743\\TC-004",
+    "plan\\20261211T061743\\environment.txt"
   ],
+  "assertions": [],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

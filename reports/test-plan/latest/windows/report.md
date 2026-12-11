@@ -1,8 +1,8 @@
 # InkBridge Test Plan Report
 
 - Platform: `Windows`
-- Run: `20261211T023400`
-- Started: 2026-12-11T02:37:38Z
+- Run: `20261211T061743`
+- Started: 2026-12-11T06:21:07Z
 - Verdict: **PASS (with BLOCKED cases)**
 - Counts: PASS=1 FAIL=0 ERROR=0 BLOCKED=19 SKIPPED=0
 
@@ -10,28 +10,28 @@
 
 The runner executes the dependency closure of the selected cases. BLOCKED means the environment or product hook required by that case was absent; it is never counted as PASS.
 
-| Test ID | Test Name | Phase | Priority | Result | Duration ms |
-|---|---|---:|---|---|---:|
-| TC-001 | 安装脚本执行验证 | 1 | P0 | PASS | 29142 |
-| TC-002 | GUI 应用注册验证 | 1 | P0 | BLOCKED | 396 |
-| TC-003 | 未登录状态与二维码显示 | 2 | P0 | BLOCKED | 61592 |
-| TC-004 | Cookie/Token 注入与登录成功 | 2 | P0 | BLOCKED | 433 |
-| TC-005 | 微信登录重置 | 2 | P0 | BLOCKED | 395 |
-| TC-006 | 模拟 Kindle USB 挂载与检测 | 3 | P0 | BLOCKED | 397 |
-| TC-007 | Kindle USB 分区详情 | 3 | P0 | BLOCKED | 388 |
-| TC-008 | Kindle 云端登录页面跳转 | 4 | P1 | BLOCKED | 398 |
-| TC-009 | 标题栏双击最大化与恢复 | 5 | P1 | BLOCKED | 60579 |
-| TC-010 | 窗口控制按钮 | 5 | P1 | BLOCKED | 60584 |
-| TC-011 | 书籍封面 Hover 阴影 | 6 | P2 | BLOCKED | 403 |
-| TC-012 | 书籍详情页面打开与交互 | 7 | P1 | BLOCKED | 395 |
-| TC-013 | 详情页面边界位置 | 7 | P1 | BLOCKED | 406 |
-| TC-014 | 书籍下载完整生命周期 | 8 | P0 | BLOCKED | 393 |
-| TC-015 | 已有笔记与划线的初始同步 | 9 | P0 | BLOCKED | 420 |
-| TC-016 | 新增笔记同步 | 9 | P0 | BLOCKED | 396 |
-| TC-017 | 笔记修改同步 | 9 | P0 | BLOCKED | 408 |
-| TC-018 | 笔记删除同步 | 9 | P0 | BLOCKED | 407 |
-| TC-019 | 划线新增、修改与删除同步 | 9 | P0 | BLOCKED | 394 |
-| TC-020 | 同步稳定性与异常恢复 | 9 | P0 | BLOCKED | 388 |
+| Test ID | Test Name | Phase | Level | Priority | Result | Assertions | Duration ms |
+|---|---|---:|---|---|---|---:|---:|
+| TC-001 | 安装脚本执行验证 | 1 | service | P0 | PASS | 2/2 | 17775 |
+| TC-002 | GUI 应用注册验证 | 1 | service | P0 | BLOCKED | 0/0 | 265 |
+| TC-003 | 未登录状态与二维码显示 | 2 | gui | P0 | BLOCKED | 0/0 | 60966 |
+| TC-004 | Cookie/Token 注入与登录成功 | 2 | live | P0 | BLOCKED | 0/0 | 279 |
+| TC-005 | 微信登录重置 | 2 | live | P0 | BLOCKED | 0/0 | 282 |
+| TC-006 | 模拟 Kindle USB 挂载与检测 | 3 | service | P0 | BLOCKED | 0/0 | 299 |
+| TC-007 | Kindle USB 分区详情 | 3 | gui | P0 | BLOCKED | 0/0 | 297 |
+| TC-008 | Kindle 云端登录页面跳转 | 4 | gui | P1 | BLOCKED | 0/0 | 297 |
+| TC-009 | 标题栏双击最大化与恢复 | 5 | gui | P1 | BLOCKED | 0/0 | 60440 |
+| TC-010 | 窗口控制按钮 | 5 | gui | P1 | BLOCKED | 0/0 | 60462 |
+| TC-011 | 书籍封面 Hover 阴影 | 6 | gui | P2 | BLOCKED | 0/0 | 299 |
+| TC-012 | 书籍详情页面打开与交互 | 7 | gui | P1 | BLOCKED | 0/0 | 282 |
+| TC-013 | 详情页面边界位置 | 7 | gui | P1 | BLOCKED | 0/0 | 283 |
+| TC-014 | 书籍下载完整生命周期 | 8 | live | P0 | BLOCKED | 0/0 | 279 |
+| TC-015 | 已有笔记与划线的初始同步 | 9 | live | P0 | BLOCKED | 0/0 | 279 |
+| TC-016 | 新增笔记同步 | 9 | live | P0 | BLOCKED | 0/0 | 284 |
+| TC-017 | 笔记修改同步 | 9 | live | P0 | BLOCKED | 0/0 | 280 |
+| TC-018 | 笔记删除同步 | 9 | live | P0 | BLOCKED | 0/0 | 280 |
+| TC-019 | 划线新增、修改与删除同步 | 9 | live | P0 | BLOCKED | 0/0 | 281 |
+| TC-020 | 同步稳定性与异常恢复 | 9 | live | P0 | BLOCKED | 0/0 | 282 |
 
 ## Detailed Test Results
 
@@ -41,13 +41,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-001 |
 | Test Name | 安装脚本执行验证 |
-| Execution Time | 2026-12-11T02:34:29Z |
+| Execution Time | 2026-12-11T06:18:00Z |
 | Result | PASS |
 | Expected Result | 安装器退出 0；必需文件存在且可执行；无未处理异常 |
-| Actual Result | installed plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe |
+| Actual Result | installed plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe |
 | Failure Reason |  |
-| Evidence | plan\20261211T023400\install.log<br>plan\20261211T023400\TC-001.png<br>plan\20261211T023400\TC-001.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-001<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\install.log<br>plan\20261211T061743\TC-001.png<br>plan\20261211T061743\TC-001.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-001<br>plan\20261211T061743\environment.txt |
 | Suggested Fix |  |
+| Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present |
 
 ### TC-002 — GUI 应用注册验证
 
@@ -55,13 +56,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-002 |
 | Test Name | GUI 应用注册验证 |
-| Execution Time | 2026-12-11T02:34:29Z |
+| Execution Time | 2026-12-11T06:18:01Z |
 | Result | BLOCKED |
 | Expected Result | 平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A |
 | Actual Result | portable one-liner has no GUI registration |
 | Failure Reason | Windows/macOS one-liner installs a binary, not a Start Menu/.app registration |
-| Evidence | plan\20261211T023400\TC-002.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-002<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-002.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-002<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Test the .pkg/.dmg/installer package separately; keep this case N/A for the one-liner. |
+| Assertions | none |
 
 ### TC-003 — 未登录状态与二维码显示
 
@@ -69,13 +71,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-003 |
 | Test Name | 未登录状态与二维码显示 |
-| Execution Time | 2026-12-11T02:35:31Z |
+| Execution Time | 2026-12-11T06:19:01Z |
 | Result | BLOCKED |
 | Expected Result | 登录界面可见；二维码有效可解码；不得显示已登录 |
 | Actual Result | main window not created |
 | Failure Reason | hosted runner has no usable OpenGL context |
-| Evidence | plan\20261211T023400\gui-app.log<br>plan\20261211T023400\TC-003.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-003<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\gui-app.log<br>plan\20261211T061743\TC-003.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-003<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build. |
+| Assertions | none |
 
 ### TC-004 — Cookie/Token 注入与登录成功
 
@@ -83,13 +86,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-004 |
 | Test Name | Cookie/Token 注入与登录成功 |
-| Execution Time | 2026-12-11T02:35:31Z |
+| Execution Time | 2026-12-11T06:19:02Z |
 | Result | BLOCKED |
 | Expected Result | 凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-003 did not PASS |
-| Evidence | plan\20261211T023400\TC-004.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-004<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-004.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-004<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-005 — 微信登录重置
 
@@ -97,13 +101,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-005 |
 | Test Name | 微信登录重置 |
-| Execution Time | 2026-12-11T02:35:32Z |
+| Execution Time | 2026-12-11T06:19:02Z |
 | Result | BLOCKED |
 | Expected Result | 重置清除登录态；二维码重现；再次注入可登录 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-004 did not PASS |
-| Evidence | plan\20261211T023400\TC-005.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-005<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-005.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-005<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-006 — 模拟 Kindle USB 挂载与检测
 
@@ -111,13 +116,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-006 |
 | Test Name | 模拟 Kindle USB 挂载与检测 |
-| Execution Time | 2026-12-11T02:35:32Z |
+| Execution Time | 2026-12-11T06:19:02Z |
 | Result | BLOCKED |
 | Expected Result | Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态 |
 | Actual Result | KINDLE_ROOT unset |
 | Failure Reason | Kindle fixture is not mounted in this run |
-| Evidence | plan\20261211T023400\TC-006.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-006<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-006.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-006<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Create/mount the FAT32 Kindle fixture or pass --kindle-root. |
+| Assertions | none |
 
 ### TC-007 — Kindle USB 分区详情
 
@@ -125,13 +131,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-007 |
 | Test Name | Kindle USB 分区详情 |
-| Execution Time | 2026-12-11T02:35:32Z |
+| Execution Time | 2026-12-11T06:19:03Z |
 | Result | BLOCKED |
 | Expected Result | 详情打开；路径/容量/可用空间与系统一致；无异常 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-006 did not PASS |
-| Evidence | plan\20261211T023400\TC-007.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-007<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-007.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-007<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-008 — Kindle 云端登录页面跳转
 
@@ -139,13 +146,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-008 |
 | Test Name | Kindle 云端登录页面跳转 |
-| Execution Time | 2026-12-11T02:35:33Z |
+| Execution Time | 2026-12-11T06:19:03Z |
 | Result | BLOCKED |
 | Expected Result | 入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误 |
 | Actual Result | case not executed |
 | Failure Reason | fake-browser capture is implemented only on POSIX hosts |
-| Evidence | plan\20261211T023400\TC-008.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-008<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-008.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-008<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Use a test browser shim on Windows. |
+| Assertions | none |
 
 ### TC-009 — 标题栏双击最大化与恢复
 
@@ -153,13 +161,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-009 |
 | Test Name | 标题栏双击最大化与恢复 |
-| Execution Time | 2026-12-11T02:36:33Z |
+| Execution Time | 2026-12-11T06:20:03Z |
 | Result | BLOCKED |
 | Expected Result | 第一次双击最大化；第二次恢复；尺寸误差在允许范围 |
 | Actual Result | main window not created |
 | Failure Reason | hosted runner has no usable OpenGL context |
-| Evidence | plan\20261211T023400\gui-app.log<br>plan\20261211T023400\TC-009.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-009<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\gui-app.log<br>plan\20261211T061743\TC-009.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-009<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build. |
+| Assertions | none |
 
 ### TC-010 — 窗口控制按钮
 
@@ -167,13 +176,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-010 |
 | Test Name | 窗口控制按钮 |
-| Execution Time | 2026-12-11T02:37:34Z |
+| Execution Time | 2026-12-11T06:21:04Z |
 | Result | BLOCKED |
 | Expected Result | 最小化/最大化/恢复/关闭均正确；关闭后可重启 |
 | Actual Result | main window not created |
 | Failure Reason | hosted runner has no usable OpenGL context |
-| Evidence | plan\20261211T023400\gui-app.log<br>plan\20261211T023400\TC-010.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-010<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\gui-app.log<br>plan\20261211T061743\TC-010.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-010<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build. |
+| Assertions | none |
 
 ### TC-011 — 书籍封面 Hover 阴影
 
@@ -181,13 +191,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-011 |
 | Test Name | 书籍封面 Hover 阴影 |
-| Execution Time | 2026-12-11T02:37:34Z |
+| Execution Time | 2026-12-11T06:21:04Z |
 | Result | BLOCKED |
 | Expected Result | Hover 阴影出现/消失；任意时刻最多一个 Hover |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-009 did not PASS |
-| Evidence | plan\20261211T023400\TC-011.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-011<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-011.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-011<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-012 — 书籍详情页面打开与交互
 
@@ -195,13 +206,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-012 |
 | Test Name | 书籍详情页面打开与交互 |
-| Execution Time | 2026-12-11T02:37:35Z |
+| Execution Time | 2026-12-11T06:21:04Z |
 | Result | BLOCKED |
 | Expected Result | 详情打开；书籍 ID 一致；Tab 正常；异常不崩溃 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-009 did not PASS |
-| Evidence | plan\20261211T023400\TC-012.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-012<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-012.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-012<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-013 — 详情页面边界位置
 
@@ -209,13 +221,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-013 |
 | Test Name | 详情页面边界位置 |
-| Execution Time | 2026-12-11T02:37:35Z |
+| Execution Time | 2026-12-11T06:21:05Z |
 | Result | BLOCKED |
 | Expected Result | 详情在窗口可见范围；右侧不足时向左展开；按钮可访问 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-012 did not PASS |
-| Evidence | plan\20261211T023400\TC-013.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-013<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-013.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-013<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-014 — 书籍下载完整生命周期
 
@@ -223,13 +236,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-014 |
 | Test Name | 书籍下载完整生命周期 |
-| Execution Time | 2026-12-11T02:37:36Z |
+| Execution Time | 2026-12-11T06:21:05Z |
 | Result | BLOCKED |
 | Expected Result | 下载/取消/重下/完成/删除状态正确；无残留；不误删云端 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-004 did not PASS |
-| Evidence | plan\20261211T023400\TC-014.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-014<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-014.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-014<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-015 — 已有笔记与划线的初始同步
 
@@ -237,13 +251,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-015 |
 | Test Name | 已有笔记与划线的初始同步 |
-| Execution Time | 2026-12-11T02:37:36Z |
+| Execution Time | 2026-12-11T06:21:05Z |
 | Result | BLOCKED |
 | Expected Result | 笔记/划线数量、内容、章节、位置一致；无重复 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-004 did not PASS |
-| Evidence | plan\20261211T023400\TC-015.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-015<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-015.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-015<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-016 — 新增笔记同步
 
@@ -251,13 +266,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-016 |
 | Test Name | 新增笔记同步 |
-| Execution Time | 2026-12-11T02:37:36Z |
+| Execution Time | 2026-12-11T06:21:06Z |
 | Result | BLOCKED |
 | Expected Result | 新增同步成功；重复同步幂等；不产生重复记录 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-015 did not PASS |
-| Evidence | plan\20261211T023400\TC-016.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-016<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-016.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-016<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-017 — 笔记修改同步
 
@@ -265,13 +281,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-017 |
 | Test Name | 笔记修改同步 |
-| Execution Time | 2026-12-11T02:37:37Z |
+| Execution Time | 2026-12-11T06:21:06Z |
 | Result | BLOCKED |
 | Expected Result | 同一 note 标识更新；不新增重复；关联关系保持 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-015 did not PASS |
-| Evidence | plan\20261211T023400\TC-017.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-017<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-017.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-017<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-018 — 笔记删除同步
 
@@ -279,13 +296,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-018 |
 | Test Name | 笔记删除同步 |
-| Execution Time | 2026-12-11T02:37:37Z |
+| Execution Time | 2026-12-11T06:21:06Z |
 | Result | BLOCKED |
 | Expected Result | 删除状态传播；tombstone 生效；后续同步不复活 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-015 did not PASS |
-| Evidence | plan\20261211T023400\TC-018.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-018<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-018.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-018<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-019 — 划线新增、修改与删除同步
 
@@ -293,13 +311,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-019 |
 | Test Name | 划线新增、修改与删除同步 |
-| Execution Time | 2026-12-11T02:37:38Z |
+| Execution Time | 2026-12-11T06:21:06Z |
 | Result | BLOCKED |
 | Expected Result | 内容/章节/位置正确；修改同步；删除传播；无重复 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-015 did not PASS |
-| Evidence | plan\20261211T023400\TC-019.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-019<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-019.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-019<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ### TC-020 — 同步稳定性与异常恢复
 
@@ -307,13 +326,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-020 |
 | Test Name | 同步稳定性与异常恢复 |
-| Execution Time | 2026-12-11T02:37:38Z |
+| Execution Time | 2026-12-11T06:21:07Z |
 | Result | BLOCKED |
 | Expected Result | 连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-015 did not PASS |
-| Evidence | plan\20261211T023400\TC-020.png<br>plan\20261211T023400\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T023400\TC-020<br>plan\20261211T023400\environment.txt |
+| Evidence | plan\20261211T061743\TC-020.png<br>plan\20261211T061743\home\localappdata\Programs\InkBridge\inkbridge.exe<br>plan\20261211T061743\TC-020<br>plan\20261211T061743\environment.txt |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
+| Assertions | none |
 
 ## Failure Analysis
 

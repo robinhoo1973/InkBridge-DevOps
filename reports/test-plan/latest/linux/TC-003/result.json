@@ -4,22 +4,44 @@
   "phase": 2,
   "priority": "P0",
   "automation": "GUI-AUTO",
+  "level": "gui",
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T02:33:48Z",
-  "duration_ms": 5422,
+  "execution_time": "2026-12-11T06:19:22Z",
+  "duration_ms": 4823,
   "result": "PASS",
   "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
-  "actual": "QR decoded after login click",
+  "actual": "[test-build] QR decoded after login click",
   "failure_reason": "",
   "evidence": [
-    "plan/20261211T023342/TC-003-qr.png",
-    "plan/20261211T023342/home/.config/weread/credentials.json",
-    "plan/20261211T023342/TC-003.png",
-    "plan/20261211T023342/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T023342/TC-003",
-    "plan/20261211T023342/environment.txt"
+    "plan/20261211T061916/TC-003-qr.png",
+    "plan/20261211T061916/home/.config/weread/credentials.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+    "plan/20261211T061916/TC-003.png",
+    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T061916/TC-003",
+    "plan/20261211T061916/environment.txt"
+  ],
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "detail": "screenshot present"
+    }
   ],
   "suggested_fix": ""
 }
