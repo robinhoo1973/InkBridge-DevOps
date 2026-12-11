@@ -97,6 +97,7 @@ case_install() {
   [ "$ok" -eq 1 ] || return 1
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
   test -x "$APP_BIN" || return 1
+  cp -f /tmp/ib-e2e-install.log "$REPORT_DIR/logs/linux-install.log" 2>/dev/null || true
   CASE_DETAIL="one-liner $(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)"
 }
 
