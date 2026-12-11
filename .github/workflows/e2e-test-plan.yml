@@ -190,7 +190,7 @@ jobs:
             pkill -f '/InkBridge/inkbridge' >/dev/null 2>&1 || true
             pkill -f '/e2e-bin/inkbridge-e2e-gui' >/dev/null 2>&1 || true
           fi
-          find plan -maxdepth 3 -type d \( -name home -o -name state \) -prune -exec rm -rf {} + || true
+          find plan -maxdepth 3 -type d \( -name home -o -name state -o -name 'state-*' -o -name live-kindle \) -prune -exec rm -rf {} + || true
           du -sh plan || true
       - name: Dismount Kindle fixture (Linux/macOS)
         if: always() && matrix.name != 'windows'
