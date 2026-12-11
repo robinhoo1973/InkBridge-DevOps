@@ -152,6 +152,12 @@ jobs:
         run: |
           chmod +x scripts/e2e/run-product-api.sh
           PRODUCT_REPO="$GITHUB_WORKSPACE/product" scripts/e2e/run-product-api.sh "$GITHUB_WORKSPACE/product-api"
+      - name: Render product API report
+        if: always()
+        shell: bash
+        run: |
+          python scripts/e2e/product_api_report.py --dir product-api || true
+          rm -f product-api/inkbridge-e2e product-api/inkbridge-e2e-gui
       - name: Upload product test-build observations
         if: always()
         uses: actions/upload-artifact@v4
