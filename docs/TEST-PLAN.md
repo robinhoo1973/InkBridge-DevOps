@@ -168,7 +168,23 @@ Hover 用固定尺寸窗口、固定主题、固定书籍集；比较封面区�
 - 报告 artifact 必须含自包含 `index.html`、`README.txt`、`report.html`、`results.json`。
 - 任何安装失败、GUI 无窗口、Kindle 未挂载、登录态无效都不得判 PASS。
 
-## 8. 实施顺序
+## 8. 自动化入口
+
+- 用例注册表：`tests/e2e/plan.json`
+- 执行器：`tests/e2e/runner.py`
+- 自包含报告：`tests/e2e/report.py`
+- GitHub workflow：`.github/workflows/e2e-test-plan.yml`
+
+```bash
+python3 tests/e2e/runner.py --list
+python3 tests/e2e/runner.py --case TC-001
+python3 tests/e2e/runner.py --phase 1 --render
+python3 tests/e2e/runner.py --all --kindle-root /Volumes/Kindle --render
+```
+
+没有账号、GUI hook 或 Kindle fixture 的用例输出 `BLOCKED`，不会转成 PASS。
+
+## 9. 实施顺序
 
 1. 补齐 TC-001/002 的平台分支与证据。
 2. 给产品加稳定 GUI 测试钩子；再实现 TC-003、TC-007、TC-009–TC-013。
@@ -177,7 +193,7 @@ Hover 用固定尺寸窗口、固定主题、固定书籍集；比较封面区�
 5. TC-008 只做入口；Amazon 真实投送保持 `N/A`。
 6. Linux 从 QEMU 迁 `ubuntu-latest + Xvfb` 后，三平台统一 CI。
 
-## 9. 退出标准
+## 10. 退出标准
 
 - 所有 `AUTO` 用例 PASS。
 - `ACCOUNT` 用例在凭据存在时 PASS，不存在时明确 BLOCKED。

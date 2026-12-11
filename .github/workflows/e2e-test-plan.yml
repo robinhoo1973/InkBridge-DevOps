@@ -1,0 +1,53 @@
+name: e2e-test-plan
+
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: Optional comma-separated case IDs (empty = all)
+        required: false
+        default: ""
+        type: string
+  repository_dispatch:
+    types: [inkbridge-test-plan]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run test plan
+        shell: bash
+        run: |
+          args=(--all --render --report-dir plan)
+          if [ -n "${{ inputs.cases }}" ]; then
+            args=(--render --report-dir plan)
+            IFS=',' read -ra ids <<< "${{ inputs.cases }}"
+            for id in "${ids[@]}"; do args+=(--case "$id"); done
+          fi
+          python tests/e2e/runner.py "${args[@]}"
+      - name: Upload plan report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-plan-${{ matrix.name }}
+          path: plan/
+          if-no-files-found: warn
+          retention-days: 30
