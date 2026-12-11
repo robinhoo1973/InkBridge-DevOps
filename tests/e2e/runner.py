@@ -253,6 +253,8 @@ def case_blocked(reason, fix):
     return handler
 
 
+from gui_cases import EXTRA_HANDLERS
+
 HANDLERS = {
     "TC-001": case_tc001,
     "TC-002": case_tc002,
@@ -275,6 +277,7 @@ HANDLERS = {
     "TC-019": case_blocked("TC-015 is blocked; live highlight CRUD cannot be proven", "Prepare reversible highlight fixtures."),
     "TC-020": case_blocked("Live stability/network fault tests need account and product fault hooks", "Add proxy/fault injection and a test account; verify idempotency."),
 }
+HANDLERS.update(EXTRA_HANDLERS)
 
 
 def select_cases(all_cases, args):
