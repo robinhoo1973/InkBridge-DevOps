@@ -13,6 +13,7 @@ from pathlib import Path
 
 IS_WIN = platform.system() == "Windows"
 IS_MAC = platform.system() == "Darwin"
+IS_LINUX = platform.system() == "Linux"
 
 
 class GUIUnavailable(RuntimeError):
