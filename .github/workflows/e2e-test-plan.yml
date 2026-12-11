@@ -61,6 +61,62 @@ jobs:
           openbox >/tmp/openbox.log 2>&1 &
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
           echo "XAUTHORITY=$XAUTHORITY" >> "$GITHUB_ENV"
+      - name: Stage Kindle fixture
+        shell: bash
+        run: |
+          chmod +x scripts/e2e/kindle-fixture.sh
+          scripts/e2e/kindle-fixture.sh "$RUNNER_TEMP/kindle-stage"
+      - name: Create FAT32 Kindle (Linux/macOS)
+        if: matrix.name != 'windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/kindle-stage"
+          mnt="$RUNNER_TEMP/kindle-mnt"
+          rm -rf "$mnt"
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get install -y -qq dosfstools
+            truncate -s 128M "$RUNNER_TEMP/kindle.img"
+            mkfs.vfat -F 32 -n Kindle "$RUNNER_TEMP/kindle.img" >/dev/null
+            mkdir -p "$mnt"
+            uid=$(id -u)
+            gid=$(id -g)
+            sudo mount -o "loop,uid=$uid,gid=$gid,utf8=1,iocharset=utf8" "$RUNNER_TEMP/kindle.img" "$mnt"
+            cp -R "$stage"/. "$mnt"/
+            echo "KINDLE_IMAGE=$RUNNER_TEMP/kindle.img" >> "$GITHUB_ENV"
+          else
+            img="$RUNNER_TEMP/kindle.dmg"
+            mkdir -p "$mnt"
+            hdiutil create -quiet -size 128m -fs MS-DOS -volname Kindle -format UDRW -srcfolder "$stage" "$img"
+            hdiutil attach -nobrowse -mountpoint "$mnt" "$img" >/dev/null
+            echo "KINDLE_IMAGE=$img" >> "$GITHUB_ENV"
+          fi
+          test -f "$mnt/documents/My Clippings.txt"
+          echo "KINDLE_ROOT=$mnt" >> "$GITHUB_ENV"
+      - name: Create FAT32 Kindle (Windows)
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          $vhdx = Join-Path $env:RUNNER_TEMP 'kindle.vhdx'
+          Remove-Item -LiteralPath $vhdx -Force -ErrorAction SilentlyContinue
+          $script = Join-Path $env:RUNNER_TEMP 'kindle-diskpart.txt'
+          @"
+          create vdisk file="$vhdx" maximum=128 type=expandable
+          select vdisk file="$vhdx"
+          attach vdisk
+          create partition primary
+          format fs=fat32 quick label=Kindle
+          assign
+          "@ | Set-Content -LiteralPath $script -Encoding ascii
+          diskpart /s $script
+          Start-Sleep -Seconds 2
+          $vol = Get-Volume -FileSystemLabel Kindle | Select-Object -First 1
+          if (-not $vol -or -not $vol.DriveLetter) { throw "Kindle volume was not created" }
+          $root = "$($vol.DriveLetter):\"
+          Copy-Item -Path "$env:RUNNER_TEMP\kindle-stage\*" -Destination $root -Recurse -Force
+          if (-not (Test-Path (Join-Path $root 'documents\My Clippings.txt'))) { throw "Kindle fixture copy failed" }
+          "KINDLE_ROOT=$root" >> $env:GITHUB_ENV
+          "KINDLE_VHDX=$vhdx" >> $env:GITHUB_ENV
       - name: Checkout product for e2e GUI
         uses: actions/checkout@v4
         with:
@@ -133,6 +189,24 @@ jobs:
           fi
           find plan -maxdepth 3 -type d \( -name home -o -name state \) -prune -exec rm -rf {} + || true
           du -sh plan || true
+      - name: Dismount Kindle fixture (Linux/macOS)
+        if: always() && matrix.name != 'windows'
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo umount "$RUNNER_TEMP/kindle-mnt" >/dev/null 2>&1 || true
+          else
+            hdiutil detach "$RUNNER_TEMP/kindle-mnt" -force >/dev/null 2>&1 || true
+          fi
+      - name: Dismount Kindle fixture (Windows)
+        if: always() && matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          if ($env:KINDLE_VHDX -and (Test-Path $env:KINDLE_VHDX)) {
+            $script = Join-Path $env:RUNNER_TEMP 'kindle-detach.txt'
+            @("select vdisk file=`"$env:KINDLE_VHDX`"", "detach vdisk") | Set-Content -LiteralPath $script -Encoding ascii
+            diskpart /s $script
+          }
       - name: Upload plan report
         if: always()
         uses: actions/upload-artifact@v4
