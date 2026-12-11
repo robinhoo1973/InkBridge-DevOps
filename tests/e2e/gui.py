@@ -195,9 +195,18 @@ class GUI:
         x = b["left"] + b["width"] // 2
         y = b["top"] + b["height"] // 2
         if IS_LINUX and self.e2e:
-            # Use XTEST directly on the X11 lane; pyautogui's X11 backend has
-            # intermittently dropped the first click on hosted runners.
-            cmd = ["xdotool", "mousemove", "--sync", str(x), str(y)]
+            # Use window-relative XTEST coordinates: screen geometry can be
+            # offset by the WM frame on hosted runners.
+            cmd = None
+            wid = getattr(self.window, "id", None)
+            snap = self.snapshot()
+            wb = ((snap or {}).get("widgets") or {}).get(name) or {}
+            if wid and wb.get("found"):
+                wx = int(int(wb.get("x") or 0) + int(wb.get("width") or 0) // 2)
+                wy = int(int(wb.get("y") or 0) + int(wb.get("height") or 0) // 2)
+                cmd = ["xdotool", "mousemove", "--window", str(wid), str(wx), str(wy)]
+            else:
+                cmd = ["xdotool", "mousemove", "--sync", str(x), str(y)]
             if clicks > 1:
                 cmd += ["click", "--repeat", str(clicks), "--delay", "150", "1"]
             else:
