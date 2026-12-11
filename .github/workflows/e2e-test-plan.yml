@@ -75,6 +75,10 @@ jobs:
             for id in "${ids[@]}"; do args+=(--case "$id"); done
           fi
           python tests/e2e/runner.py "${args[@]}"
+      - name: Validate element adjudication
+        if: always()
+        shell: bash
+        run: python tests/e2e/check_results.py --dir plan
       - name: Upload plan report
         if: always()
         uses: actions/upload-artifact@v4

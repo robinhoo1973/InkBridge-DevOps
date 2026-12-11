@@ -54,9 +54,11 @@ def main():
              "- Counts: PASS=%d FAIL=%d ERROR=%d BLOCKED=%d SKIPPED=%d" % (counts["PASS"], counts["FAIL"], counts["ERROR"], counts["BLOCKED"], counts["SKIPPED"]),
              "", "## Test Summary", "",
              "The runner executes the dependency closure of the selected cases. BLOCKED means the environment or product hook required by that case was absent; it is never counted as PASS.", ""]
-    lines += ["| Test ID | Test Name | Phase | Priority | Result | Duration ms |", "|---|---|---:|---|---|---:|"]
+    lines += ["| Test ID | Test Name | Phase | Level | Priority | Result | Assertions | Duration ms |", "|---|---|---:|---|---|---|---:|---:|"]
     for r in results:
-        lines.append("| %s | %s | %s | %s | %s | %s |" % (r["test_id"], r["test_name"], r["phase"], r["priority"], r["result"], r["duration_ms"]))
+        checks = r.get("assertions", [])
+        passed = sum(1 for c in checks if c.get("ok"))
+        lines.append("| %s | %s | %s | %s | %s | %s | %d/%d | %s |" % (r["test_id"], r["test_name"], r["phase"], r.get("level", "service"), r["priority"], r["result"], passed, len(checks), r["duration_ms"]))
     lines += ["", "## Detailed Test Results", ""]
     for r in results:
         lines += ["### %s — %s" % (r["test_id"], r["test_name"]), ""]
@@ -68,6 +70,8 @@ def main():
                 lines.append("| %s | %s |" % (field, value))
             else:
                 lines.append("| %s | %s |" % (field, esc(value).replace("\n", "<br>")))
+        checks = r.get("assertions", [])
+        lines.append("| Assertions | %s |" % ("<br>".join("%s %s: %s" % ("PASS" if c.get("ok") else "FAIL", c.get("id", ""), esc(c.get("detail", ""))) for c in checks) or "none"))
         lines.append("")
     failures = [r for r in results if r["result"] in ("FAIL", "ERROR")]
     blocked = [r for r in results if r["result"] == "BLOCKED"]
@@ -104,15 +108,19 @@ def main():
     h.append("<h1>InkBridge Test Plan Report</h1>")
     h.append("<p>Platform: <code>%s</code><br>Run: <code>%s</code><br>Started: %s<br><strong>Verdict: %s</strong></p>" % (esc(data.get("platform")), esc(data.get("run_id")), esc(data.get("started")), esc(verdict)))
     h.append("<h2>Test Summary</h2><p>PASS=%d FAIL=%d ERROR=%d BLOCKED=%d SKIPPED=%d</p>" % (counts["PASS"], counts["FAIL"], counts["ERROR"], counts["BLOCKED"], counts["SKIPPED"]))
-    h.append("<table><tr><th>Test ID</th><th>Test Name</th><th>Phase</th><th>Priority</th><th>Result</th><th>Duration ms</th></tr>")
+    h.append("<table><tr><th>Test ID</th><th>Test Name</th><th>Phase</th><th>Level</th><th>Priority</th><th>Result</th><th>Assertions</th><th>Duration ms</th></tr>")
     for r in results:
-        h.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class='%s'>%s</td><td>%s</td></tr>" % (esc(r["test_id"]), esc(r["test_name"]), esc(r["phase"]), esc(r["priority"]), esc(r["result"]), esc(r["result"]), esc(r["duration_ms"])))
+        checks = r.get("assertions", [])
+        passed = sum(1 for c in checks if c.get("ok"))
+        h.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class='%s'>%s</td><td>%d/%d</td><td>%s</td></tr>" % (esc(r["test_id"]), esc(r["test_name"]), esc(r["phase"]), esc(r.get("level","service")), esc(r["priority"]), esc(r["result"]), esc(r["result"]), passed, len(checks), esc(r["duration_ms"])))
     h.append("</table><h2>Detailed Test Results</h2>")
     for r in results:
         h.append("<h3>%s — %s</h3><table>" % (esc(r["test_id"]), esc(r["test_name"])))
         for field, key in zip(FIELDS, ["test_id", "test_name", "execution_time", "result", "expected", "actual", "failure_reason", "suggested_fix"]):
             h.append("<tr><th>%s</th><td>%s</td></tr>" % (field, esc(r.get(key, "")).replace("\n", "<br>")))
-        h.append("<tr><th>Evidence</th><td>%s</td></tr></table>" % evidence_html(r.get("evidence")))
+        h.append("<tr><th>Evidence</th><td>%s</td></tr>" % evidence_html(r.get("evidence")))
+        checks = r.get("assertions", [])
+        h.append("<tr><th>Assertions</th><td>%s</td></tr></table>" % ("<br>".join("<span class='%s'>%s</span> %s: %s" % (esc("PASS" if c.get("ok") else "FAIL"), esc("PASS" if c.get("ok") else "FAIL"), esc(c.get("id","")), esc(c.get("detail",""))) for c in checks) or "none"))
     h.append("<h2>Failure Analysis</h2>")
     h.append("<ul>" + ("" if failures else "<li>No FAIL/ERROR cases.</li>") + "".join("<li><strong>%s</strong>: %s<br>Fix: %s</li>" % (esc(r["test_id"]), esc(r["failure_reason"] or r["actual"]), esc(r["suggested_fix"])) for r in failures) + "</ul>")
     h.append("<h2>Environment Issues</h2><ul>" + ("" if env_issues else "<li>No environment-specific blockers recorded.</li>") + "".join("<li><strong>%s</strong>: %s</li>" % (esc(r["test_id"]), esc(r["failure_reason"] or r["actual"])) for r in env_issues) + "</ul>")
