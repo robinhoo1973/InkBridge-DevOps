@@ -102,20 +102,31 @@ class Env:
             return 127, str(exc)
 
     def install(self):
-        if IS_WIN:
-            local = self.home / "localappdata"
-            local.mkdir(parents=True, exist_ok=True)
-            script = (
-                "$env:LOCALAPPDATA='%s'; "
-                "Invoke-Expression \"irm https://robinhoo1973.github.io/InkBridge/install.ps1 | iex\""
-                % str(local).replace("'", "''")
-            )
-            rc, out = self.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script], timeout=300)
-            self.app_bin = local / "Programs" / "InkBridge" / "inkbridge.exe"
-        else:
-            cmd = "curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash"
-            rc, out = self.run(["bash", "-o", "pipefail", "-c", cmd], timeout=300, env={"HOME": str(self.home)})
-            self.app_bin = self.home / ".local" / "share" / "InkBridge" / "inkbridge"
+        tag = os.environ.get("INKBRIDGE_TAG", "").strip()
+        rc, out = 1, ""
+        for attempt in range(1, 4):
+            if IS_WIN:
+                local = self.home / "localappdata"
+                local.mkdir(parents=True, exist_ok=True)
+                script = (
+                    "$env:LOCALAPPDATA='%s'; "
+                    "$env:INKBRIDGE_TAG='%s'; "
+                    "Invoke-Expression \"irm https://robinhoo1973.github.io/InkBridge/install.ps1 | iex\""
+                    % (str(local).replace("'", "''"), tag.replace("'", "''"))
+                )
+                rc, out = self.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script], timeout=300)
+                self.app_bin = local / "Programs" / "InkBridge" / "inkbridge.exe"
+            else:
+                cmd = "curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash"
+                rc, out = self.run(
+                    ["bash", "-o", "pipefail", "-c", cmd],
+                    timeout=300,
+                    env={"HOME": str(self.home), "INKBRIDGE_TAG": tag},
+                )
+                self.app_bin = self.home / ".local" / "share" / "InkBridge" / "inkbridge"
+            if rc == 0 and self.app_bin and self.app_bin.exists():
+                break
+            time.sleep(attempt * 5)
         self.install_log.write_text(out, encoding="utf-8", errors="replace")
         return rc, out
 

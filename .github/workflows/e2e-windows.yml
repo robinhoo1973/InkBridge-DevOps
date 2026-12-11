@@ -181,6 +181,13 @@ jobs:
           New-Item -ItemType Directory -Force -Path C:\ib-weread | Out-Null
           [IO.File]::WriteAllBytes("C:\ib-weread\credentials.json", [Convert]::FromBase64String($env:WEREAD_CREDENTIALS_B64))
           "WEREAD_CONFIG_DIR=C:\ib-weread" >> $env:GITHUB_ENV
+      - name: Resolve InkBridge release tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
+          echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
       - name: Run Windows full-flow suite
         shell: pwsh
         run: |

@@ -127,6 +127,13 @@ jobs:
           printf '%s' "$WEREAD_CREDENTIALS_B64" | base64 -d > "$RUNNER_TEMP/ib-weread/credentials.json"
           chmod 600 "$RUNNER_TEMP/ib-weread/credentials.json"
           echo "WEREAD_CONFIG_DIR=$RUNNER_TEMP/ib-weread" >> "$GITHUB_ENV"
+      - name: Resolve InkBridge release tag
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
+          echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
       - name: Run full-flow suite
         run: scripts/e2e/run-full-flow.sh "$OS_FAMILY"
 
