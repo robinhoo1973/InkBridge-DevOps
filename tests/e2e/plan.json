@@ -350,8 +350,7 @@
       "phase": 6,
       "priority": "P2",
       "depends": [
-        "TC-001",
-        "TC-009"
+        "TC-001"
       ],
       "automation": "GUI-AUTO",
       "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
@@ -388,7 +387,7 @@
       "priority": "P1",
       "depends": [
         "TC-001",
-        "TC-009"
+        "TC-006"
       ],
       "automation": "GUI-AUTO",
       "expected": "详情打开；书籍 ID 一致；Tab 正常；异常不崩溃",
