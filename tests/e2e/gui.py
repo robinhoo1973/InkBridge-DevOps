@@ -73,6 +73,10 @@ class GUI:
         if self.e2e:
             argv += ["-e2e-state", str(self.snapshot_path)]
         e = os.environ.copy()
+        # Keep the app on the test HOME so a developer's real WeRead session
+        # cannot leak into TC-003 or any clean-session assertion.
+        e["HOME"] = str(self.env.home)
+        e.setdefault("WEREAD_CONFIG_DIR", str(self.env.home / ".config" / "weread"))
         e.update(env_extra or {})
         self.log = Path(self.env.run_dir) / "gui-app.log"
         self._logfh = open(self.log, "ab")
@@ -361,12 +365,20 @@ def decode_qr(path):
     try:
         from pyzbar.pyzbar import decode
     except Exception:
-        return None
+        decode = None
+    if decode is not None:
+        try:
+            with open(path, "rb") as f:
+                from PIL import Image
+                img = Image.open(f)
+                rows = decode(img)
+            return rows[0].data.decode("utf-8", "replace") if rows else None
+        except Exception:
+            return None
     try:
-        with open(path, "rb") as f:
-            from PIL import Image
-            img = Image.open(f)
-            rows = decode(img)
+        out = subprocess.check_output(
+            ["zbarimg", "--quiet", "--raw", str(path)],
+            text=True, stderr=subprocess.DEVNULL, timeout=30)
+        return out.strip() or None
     except Exception:
         return None
-    return rows[0].data.decode("utf-8", "replace") if rows else None

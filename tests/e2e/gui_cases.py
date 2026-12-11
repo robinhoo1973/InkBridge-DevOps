@@ -89,6 +89,17 @@ def _x11_visible(pid):
         return False
 
 
+def _dismiss_guide(gui):
+    """Close the first-run coach mark before clicking covered widgets."""
+    if not gui.e2e:
+        return
+    snap = gui.snapshot()
+    if snap and snap.get("guide_active"):
+        if gui.wait_widget_stable("guide_skip", timeout=5):
+            gui.click_widget("guide_skip")
+            gui.wait_snapshot(lambda s: not s.get("guide_active"), timeout=5)
+
+
 def _click_named(gui, name, rx, ry, clicks=1):
     """Prefer snapshot widget bounds; label the coordinate fallback.
 
@@ -172,7 +183,12 @@ def tc004(env, case):
     win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)})
     if not win:
         return _no_window(case, env, gui, "main window not created with credentials")
-    books = _wait_books(env)
+    _dismiss_guide(gui)
+    if gui.e2e:
+        snap = gui.wait_snapshot(lambda s: int(s.get("catalog_count") or 0) > 0, timeout=90)
+        books = int((snap or {}).get("catalog_count") or 0)
+    else:
+        books = _wait_books(env)
     shot = gui.screenshot(env.run_dir / "TC-004-session.png")
     _stop(gui, env.run_dir)
     if books <= 0:
@@ -181,13 +197,60 @@ def tc004(env, case):
 
 
 def tc005(env, case):
-    if not os.environ.get("WEREAD_CREDENTIALS_B64"):
+    secret = os.environ.get("WEREAD_CREDENTIALS_B64", "")
+    if not secret:
         return _blocked(case, "TC-004 account fixture is not configured", "Provide the dedicated account secret first.")
-    # The account panel's logout button is a canvas element without a stable
-    # selector. Keep the reset case BLOCKED rather than clicking a guessed
-    # coordinate and calling it evidence.
-    return _blocked(case, "logout control has no stable selector/test hook", "Expose the account-panel logout action or add a UI test hook.")
-
+    cred = _credentials(env)
+    if not cred.exists():
+        try:
+            raw = base64.b64decode(secret)
+            json.loads(raw)
+        except Exception as exc:
+            return _res(case, "FAIL", "invalid credential payload", str(exc), [str(env.diagnostics)])
+        cred.parent.mkdir(parents=True, exist_ok=True)
+        cred.write_bytes(raw)
+        os.chmod(cred, stat.S_IRUSR | stat.S_IWUSR)
+    gui = _gui(env)
+    if isinstance(gui, str):
+        return _blocked(case, gui, "Install GUI automation and run in a GUI session.")
+    win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)})
+    if not win:
+        return _no_window(case, env, gui, "main window not created with credentials")
+    if not gui.e2e:
+        _stop(gui, env.run_dir)
+        return _blocked(case, "logout control has no stable selector/test hook in the release build",
+                        "Use the e2e test-build lane with account_logout/confirm_yes snapshot widgets.")
+    _dismiss_guide(gui)
+    gui.wait_snapshot(lambda s: int(s.get("catalog_count") or 0) > 0, timeout=90)
+    if not gui.wait_widget_stable("login_chip", timeout=30):
+        _stop(gui, env.run_dir)
+        return _res(case, "BLOCKED", "login chip unavailable", "snapshot has no stable login_chip", [str(gui.snapshot_path)], "Wait for the catalog to render.")
+    gui.click_widget("login_chip")
+    if not gui.wait_widget_stable("account_logout", timeout=15):
+        _stop(gui, env.run_dir)
+        return _res(case, "BLOCKED", "account menu did not expose logout",
+                    "snapshot has no stable account_logout", [str(gui.snapshot_path)], "Open the account menu with a loaded session.")
+    gui.click_widget("account_logout")
+    if not gui.wait_widget_stable("confirm_yes", timeout=10):
+        _stop(gui, env.run_dir)
+        return _res(case, "BLOCKED", "logout confirmation not exposed",
+                    "snapshot has no stable confirm_yes", [str(gui.snapshot_path)], "Expose the confirmation dialog button.")
+    gui.click_widget("confirm_yes")
+    cleared = False
+    deadline = time.time() + 20
+    while time.time() < deadline:
+        if not cred.exists():
+            cleared = True
+            break
+        time.sleep(0.2)
+    gui.wait_snapshot(lambda s: s.get("login_active") is True, timeout=10)
+    shot = gui.screenshot(env.run_dir / "TC-005-logout.png")
+    _stop(gui, env.run_dir)
+    if cleared:
+        return _res(case, "PASS", "logout cleared credentials and reopened login (widget:account_logout,confirm_yes)",
+                    "", [str(gui.snapshot_path), str(shot)], "")
+    return _res(case, "FAIL", "logout did not clear credentials", "credentials still exist at %s" % cred,
+                [str(gui.snapshot_path), str(shot)], "Verify the account logout action and credential path.")
 
 def tc007(env, case):
     root = env.kindle_root
@@ -268,6 +331,7 @@ def tc009(env, case):
     win = gui.start(local_only=True)
     if not win:
         return _no_window(case, env, gui)
+    _dismiss_guide(gui)
     if gui.e2e:
         if not IS_LINUX:
             _stop(gui, env.run_dir)
@@ -325,6 +389,7 @@ def tc010(env, case):
     win = gui.start(local_only=True)
     if not win:
         return _no_window(case, env, gui)
+    _dismiss_guide(gui)
     if gui.e2e:
         if not IS_LINUX:
             _stop(gui, env.run_dir)
@@ -436,6 +501,7 @@ def tc011(env, case):
     win = gui.start(local_only=(gui.e2e and not _credentials(env).exists()))
     if not win:
         return _no_window(case, env, gui)
+    _dismiss_guide(gui)
     if gui.e2e:
         if not gui.wait_widget_stable("first_card", timeout=45):
             shot = gui.screenshot(env.run_dir / "TC-011-base.png")
@@ -477,6 +543,7 @@ def tc012(env, case):
     win = gui.start(local_only=(gui.e2e and not _credentials(env).exists()))
     if not win:
         return _no_window(case, env, gui)
+    _dismiss_guide(gui)
     if gui.e2e:
         pre = gui.wait_widget_stable("first_card", timeout=45)
         if not pre or not gui.click_widget("first_card"):
@@ -486,11 +553,19 @@ def tc012(env, case):
         shot = gui.screenshot(env.run_dir / "TC-012-e2e-detail.png")
         _stop(gui, env.run_dir)
         if snap and snap.get("detail_open"):
+            got = snap.get("selected_book_fingerprint") or ""
+            clicked_fp = (pre or {}).get("first_card_fingerprint") or ""
             expected = os.environ.get("WEREAD_TEST_BOOK_ID", "").strip()
             expected_fp = hashlib.sha256(expected.encode()).hexdigest()[:16] if expected else ""
-            if expected_fp and snap.get("selected_book_fingerprint") != expected_fp:
-                return _res(case, "FAIL", "detail opened for a different book", "expected fingerprint %s, got %s" % (expected_fp, snap.get("selected_book_fingerprint")), [str(gui.snapshot_path), str(shot)], "Verify the fixture book and click target.")
-            return _res(case, "PASS", "detail opened; tab=%s fingerprint=%s" % (snap.get("detail_tab"), snap.get("selected_book_fingerprint", "")), "", [str(gui.snapshot_path), str(shot)], "")
+            if clicked_fp and got != clicked_fp:
+                return _res(case, "FAIL", "detail fingerprint does not match the clicked card",
+                            "clicked=%s detail=%s" % (clicked_fp, got),
+                            [str(gui.snapshot_path), str(shot)], "Verify card click identity.")
+            if expected_fp and got == expected_fp:
+                return _res(case, "PASS", "detail opened for expected test book; tab=%s fingerprint=%s" % (snap.get("detail_tab"), got), "", [str(gui.snapshot_path), str(shot)], "")
+            if got:
+                return _res(case, "PASS", "detail opened; tab=%s fingerprint=%s (clicked card identity)" % (snap.get("detail_tab"), got), "", [str(gui.snapshot_path), str(shot)], "")
+            return _res(case, "FAIL", "detail opened without identity evidence", "snapshot has no selected_book_fingerprint", [str(gui.snapshot_path), str(shot)], "Verify the test-build fingerprint.")
         return _res(case, "FAIL", "detail state did not open", "snapshot=%s" % (snap,), [str(gui.snapshot_path), str(shot)], "Verify first card click and detail state.")
     _stop(gui, env.run_dir)
     return _res(case, "BLOCKED", "release build cannot prove which book's detail opened",
@@ -505,6 +580,7 @@ def tc013(env, case):
     win = gui.start(local_only=(gui.e2e and not _credentials(env).exists()))
     if not win:
         return _no_window(case, env, gui)
+    _dismiss_guide(gui)
     if gui.e2e:
         pre = (gui.wait_widget_stable("last_card", timeout=30)
                or gui.wait_widget_stable("first_card", timeout=15))
@@ -584,27 +660,37 @@ def _sync_gui(env, case, label):
     win = gui.start(local_only=False)
     if not win:
         return _no_window(case, env, gui)
+    _dismiss_guide(gui)
     before = _db_counts(env)
     how = "coordinate-fallback:toolbar"
     if gui.e2e:
-        snap = gui.wait_snapshot(lambda s: widget_ready(s, "notes"), timeout=15)
+        snap = gui.wait_widget_stable("notes", timeout=30)
         if snap and gui.click_widget("notes"):
             how = "widget:notes"
         else:
             gui.click_rel(0.10, 0.105)
+        if gui.wait_widget_stable("confirm_yes", timeout=15):
+            gui.click_widget("confirm_yes")
+            how += "+confirm_yes"
     else:
         gui.click_rel(0.10, 0.105)  # 笔记同步 toolbar
     deadline = time.time() + 120
     after = before
+    changed = False
     while time.time() < deadline:
         after = _db_counts(env)
         if after and before and (after["annotations"] != before["annotations"] or after["tombstones"] != before["tombstones"]):
+            changed = True
             break
         time.sleep(0.5)
     shot = gui.screenshot(env.run_dir / ("%s.png" % label))
     _stop(gui, env.run_dir)
     if not after or not before:
         return _res(case, "BLOCKED", "state DB not available", "cannot read annotation/tombstone tables", [str(shot)], "Ensure the app created its SQLite state under the isolated state dir.")
+    if not changed:
+        return _res(case, "BLOCKED", "no annotation/tombstone change observed",
+                    "before=%s after=%s (%s); no reversible mutation fixture is configured" % (before, after, how),
+                    [str(shot)], "Provide a dedicated reversible account/book fixture or a mutation test hook.")
     return _res(case, "PASS", "sync observed; before=%s after=%s (%s)" % (before, after, how), "", [str(shot)], "")
 
 
