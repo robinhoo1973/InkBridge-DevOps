@@ -234,7 +234,7 @@ def adjudicate_rows(report_dir, rows, manifest, manifest_error):
             spec, detail, make_resolver(report_dir, name), parse_time(row.get("time")))
         for check in checks:
             check["evidence"] = [
-                os.path.relpath(path, report_dir) if os.path.isabs(path) else path
+                os.path.relpath(path, report_dir).replace("\\", "/") if os.path.isabs(path) else path
                 for path in check.get("evidence", [])
             ]
         out.append(case_record(row, verdict, reason, checks, level))
@@ -287,7 +287,7 @@ def find_redaction_marker(report_dir):
         try:
             with open(path, encoding="utf-8", errors="replace") as f:
                 if "E2E_LEAK_DETECTED" in f.read():
-                    return os.path.relpath(path, report_dir)
+                    return os.path.relpath(path, report_dir).replace("\\", "/")
         except OSError:
             continue
     return ""
@@ -346,7 +346,7 @@ def main():
         "counts": counts,
         "phases": phases,
         "cases": cases,
-        "screenshots": [os.path.relpath(p, report_dir) for p in shots],
+        "screenshots": [os.path.relpath(p, report_dir).replace("\\", "/") for p in shots],
         "run_url": os.environ.get("GITHUB_RUN_URL", ""),
         "run_id": os.environ.get("GITHUB_RUN_ID", ""),
     }
@@ -407,7 +407,7 @@ def main():
     md.append("\n## Screenshots\n")
     if shots:
         for shot in shots:
-            rel = os.path.relpath(shot, report_dir)
+            rel = os.path.relpath(shot, report_dir).replace("\\", "/")
             md.append("### %s\n\n![%s](%s)\n" % (os.path.basename(shot), os.path.basename(shot), rel))
     else:
         md.append("No screenshots were captured.")
@@ -466,7 +466,7 @@ def main():
     h.append("<h2>Screenshots</h2>")
     if shots:
         for shot in shots:
-            rel = os.path.relpath(shot, report_dir)
+            rel = os.path.relpath(shot, report_dir).replace("\\", "/")
             h.append("<figure><img src='%s'><figcaption>%s</figcaption></figure>" % (
                 esc(rel), esc(os.path.basename(shot))))
     else:
