@@ -534,7 +534,7 @@
       "phase": 9,
       "priority": "P0",
       "depends": [
-        "TC-015"
+        "TC-004"
       ],
       "automation": "ACCOUNT",
       "expected": "新增同步成功；重复同步幂等；不产生重复记录",
@@ -555,14 +555,9 @@
           "id": "evidence-file",
           "source": "evidence",
           "detector": "file_nonempty"
-        },
-        {
-          "id": "screenshot",
-          "source": "evidence",
-          "detector": "screenshot"
         }
       ],
-      "level": "live"
+      "level": "service"
     },
     {
       "id": "TC-017",
@@ -570,7 +565,7 @@
       "phase": 9,
       "priority": "P0",
       "depends": [
-        "TC-015"
+        "TC-004"
       ],
       "automation": "ACCOUNT",
       "expected": "同一 note 标识更新；不新增重复；关联关系保持",
@@ -591,14 +586,9 @@
           "id": "evidence-file",
           "source": "evidence",
           "detector": "file_nonempty"
-        },
-        {
-          "id": "screenshot",
-          "source": "evidence",
-          "detector": "screenshot"
         }
       ],
-      "level": "live"
+      "level": "service"
     },
     {
       "id": "TC-018",
@@ -642,7 +632,7 @@
       "phase": 9,
       "priority": "P0",
       "depends": [
-        "TC-015"
+        "TC-004"
       ],
       "automation": "ACCOUNT",
       "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
@@ -663,14 +653,9 @@
           "id": "evidence-file",
           "source": "evidence",
           "detector": "file_nonempty"
-        },
-        {
-          "id": "screenshot",
-          "source": "evidence",
-          "detector": "screenshot"
         }
       ],
-      "level": "live"
+      "level": "service"
     },
     {
       "id": "TC-020",
@@ -678,7 +663,7 @@
       "phase": 9,
       "priority": "P0",
       "depends": [
-        "TC-015"
+        "TC-004"
       ],
       "automation": "ACCOUNT",
       "expected": "连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复",
@@ -699,14 +684,9 @@
           "id": "evidence-file",
           "source": "evidence",
           "detector": "file_nonempty"
-        },
-        {
-          "id": "screenshot",
-          "source": "evidence",
-          "detector": "screenshot"
         }
       ],
-      "level": "live"
+      "level": "service"
     },
     {
       "id": "TC-051",

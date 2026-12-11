@@ -135,7 +135,9 @@ jobs:
         run: |
           mkdir -p e2e-bin
           (cd product/go && CGO_ENABLED=1 go build -tags e2e -trimpath -o "$GITHUB_WORKSPACE/e2e-bin/inkbridge-e2e-gui" ./cmd/inkbridge-e2e-gui)
+          (cd product/go && CGO_ENABLED=0 go build -tags e2e -trimpath -o "$GITHUB_WORKSPACE/e2e-bin/inkbridge-e2e-live" ./cmd/inkbridge-e2e-live)
           echo "INKBRIDGE_E2E_GUI_BIN=$GITHUB_WORKSPACE/e2e-bin/inkbridge-e2e-gui" >> "$GITHUB_ENV"
+          echo "INKBRIDGE_E2E_LIVE_BIN=$GITHUB_WORKSPACE/e2e-bin/inkbridge-e2e-live" >> "$GITHUB_ENV"
       - name: Resolve InkBridge release tag
         shell: bash
         env:

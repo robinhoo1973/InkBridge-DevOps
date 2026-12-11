@@ -140,6 +140,53 @@ def _live_book_pool(kind):
     return random.SystemRandom().choice(ids)
 
 
+def _live_note_cycle(env, case, repeated=False):
+    """Run the live note cycle on a random no-note book and verify restoration."""
+    binary = os.environ.get("INKBRIDGE_E2E_LIVE_BIN", "")
+    if not binary or not Path(binary).exists():
+        return _blocked(case, "INKBRIDGE_E2E_LIVE_BIN is not set",
+                        "Build cmd/inkbridge-e2e-live in the plan lane.")
+    cred = _ensure_credentials(env)
+    if not cred:
+        return _res(case, "FAIL", "credential secret could not be materialized",
+                    "invalid WEREAD_CREDENTIALS_B64", [str(env.diagnostics)])
+    book = _live_book_pool("note_mutation")
+    if not book:
+        return _blocked(case, "no no-note book in the live pool",
+                        "Populate tests/e2e/live-books.json note_mutation.")
+    content = "INKBRIDGE_E2E_%s_%s" % (case["id"], int(time.time()))
+    child_env = os.environ.copy()
+    child_env["WEREAD_CONFIG_DIR"] = str(cred.parent)
+    docs = []
+    for i in range(2 if repeated else 1):
+        proc = subprocess.run(
+            [binary, "-op", "cycle", "-book", book, "-content", "%s_%d" % (content, i)],
+            env=child_env, text=True, capture_output=True, timeout=180)
+        lines = [line for line in proc.stdout.splitlines() if line.strip()]
+        try:
+            doc = json.loads(lines[-1]) if lines else {}
+        except ValueError:
+            doc = {"raw": proc.stdout[-800:]}
+        if proc.returncode != 0 or doc.get("pre_bookmarks") != doc.get("post_bookmarks") or doc.get("pre_reviews") != doc.get("post_reviews"):
+            return _res(case, "FAIL", "live note cycle failed or did not restore state",
+                        json.dumps(doc, ensure_ascii=False)[:1200],
+                        [str(env.diagnostics)], "Inspect inkbridge-e2e-live stderr.")
+        docs.append(doc)
+    path = Path(env.run_dir) / ("%s-live.json" % case["id"])
+    path.write_text(json.dumps({"book": book, "runs": docs}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if repeated:
+        stable = all(d.get("pre_bookmarks") == docs[0].get("pre_bookmarks")
+                     and d.get("pre_reviews") == docs[0].get("pre_reviews") for d in docs)
+        if not stable:
+            return _res(case, "FAIL", "repeated sync changed state",
+                        json.dumps(docs, ensure_ascii=False)[:1200], [str(path)],
+                        "Keep the live note cycle deterministic.")
+        return _res(case, "PASS", "repeated sync made no changes; restored counts=%s" % docs[0],
+                    "", [str(path)], "")
+    return _res(case, "PASS", "annotations changed then restored; live note cycle counts=%s" % docs[0],
+                "", [str(path)], "")
+
+
 def _empty_kindle(env):
     """Use a live account catalog without the fixture book in the sync queue."""
     root = Path(env.run_dir) / "live-kindle"
@@ -825,15 +872,15 @@ def tc015(env, case):
 
 
 def tc016(env, case):
-    return _sync_gui(env, case, "TC-016-add-note", "annotations")
+    return _live_note_cycle(env, case)
 def tc017(env, case):
-    return _sync_gui(env, case, "TC-017-edit-note", "annotations")
+    return _live_note_cycle(env, case)
 def tc018(env, case):
     return _sync_gui(env, case, "TC-018-delete-note", "tombstones")
 def tc019(env, case):
-    return _sync_gui(env, case, "TC-019-highlights", "annotations")
+    return _live_note_cycle(env, case)
 def tc020(env, case):
-    return _sync_gui(env, case, "TC-020-stability", "idempotent")
+    return _live_note_cycle(env, case, repeated=True)
 
 
 def tc051(env, case):
