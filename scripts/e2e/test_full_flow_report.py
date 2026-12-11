@@ -18,6 +18,21 @@ def posix_path(value):
     return Path(value).as_posix()
 
 
+def bash_exe():
+    """`bash` on Windows PATH is often WSL, not Git Bash."""
+    if os.name != "nt":
+        return "bash"
+    candidates = [
+        os.environ.get("BASH_EXE", ""),
+        r"C:\Program Files\Git\bin\bash.exe",
+        r"C:\Program Files\Git\usr\bin\bash.exe",
+    ]
+    for path in candidates:
+        if path and os.path.isfile(path):
+            return path
+    return "bash"
+
+
 def png_bytes(blank=False, width=320, height=200):
     def chunk(kind, data):
         return (struct.pack(">I", len(data)) + kind + data +
@@ -296,7 +311,7 @@ class FullFlowReportTest(unittest.TestCase):
             readme = f.read()
         self.assertIn("Verdict: PASS", readme)
         gate = subprocess.run(
-            ["bash", posix_path(os.path.join(HERE, "gate.sh")), posix_path(self.dir)],
+            [bash_exe(), posix_path(os.path.join(HERE, "gate.sh")), posix_path(self.dir)],
             text=True, capture_output=True,
             env=dict(os.environ, PYTHON=posix_path(sys.executable)),
         )
@@ -312,7 +327,7 @@ class FullFlowReportTest(unittest.TestCase):
         )
         self.assertEqual(package.returncode, 0, package.stderr)
         gate = subprocess.run(
-            ["bash", posix_path(os.path.join(HERE, "gate.sh")), posix_path(self.dir)],
+            [bash_exe(), posix_path(os.path.join(HERE, "gate.sh")), posix_path(self.dir)],
             text=True, capture_output=True,
             env=dict(os.environ, PYTHON=posix_path(sys.executable)),
         )
