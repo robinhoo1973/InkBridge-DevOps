@@ -1,10 +1,10 @@
-time=2026-12-11T01:28:56Z
+time=2026-12-11T01:32:02Z
 platform=Linux
 release=7.0.0-1020-azure
 machine=x86_64
 python=3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]
 cwd=/home/runner/work/InkBridge-DevOps/InkBridge-DevOps
-home=plan/20261211T012856/home
+home=plan/20261211T013202/home
 kindle_root=
 WEREAD_CREDENTIALS_B64=unset
 git=/usr/bin/git

@@ -7,18 +7,18 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T01:28:57Z",
-  "duration_ms": 46,
+  "execution_time": "2026-12-11T01:32:03Z",
+  "duration_ms": 59,
   "result": "PASS",
   "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
-  "actual": "desktop entry: plan/20261211T012856/home/.local/share/applications/inkbridge.desktop",
+  "actual": "desktop entry: plan/20261211T013202/home/.local/share/applications/inkbridge.desktop",
   "failure_reason": "",
   "evidence": [
-    "plan/20261211T012856/home/.local/share/applications/inkbridge.desktop",
-    "plan/20261211T012856/TC-002.png",
-    "plan/20261211T012856/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T012856/TC-002",
-    "plan/20261211T012856/environment.txt"
+    "plan/20261211T013202/home/.local/share/applications/inkbridge.desktop",
+    "plan/20261211T013202/TC-002.png",
+    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T013202/TC-002",
+    "plan/20261211T013202/environment.txt"
   ],
   "suggested_fix": ""
 }

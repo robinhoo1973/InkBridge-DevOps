@@ -8,17 +8,17 @@
     "TC-001",
     "TC-002"
   ],
-  "execution_time": "2026-12-11T01:28:49Z",
-  "duration_ms": 54,
+  "execution_time": "2026-12-11T01:31:53Z",
+  "duration_ms": 113,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
   "actual": "case not executed",
   "failure_reason": "dependency TC-002 did not PASS",
   "evidence": [
-    "plan/20261211T012848/TC-010.png",
-    "plan/20261211T012848/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T012848/TC-010",
-    "plan/20261211T012848/environment.txt"
+    "plan/20261211T013150/TC-010.png",
+    "plan/20261211T013150/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T013150/TC-010",
+    "plan/20261211T013150/environment.txt"
   ],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

@@ -7,17 +7,17 @@
   "depends": [
     "TC-015"
   ],
-  "execution_time": "2026-12-11T01:28:57Z",
-  "duration_ms": 48,
+  "execution_time": "2026-12-11T01:32:04Z",
+  "duration_ms": 58,
   "result": "BLOCKED",
   "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
   "actual": "case not executed",
   "failure_reason": "dependency TC-015 did not PASS",
   "evidence": [
-    "plan/20261211T012856/TC-019.png",
-    "plan/20261211T012856/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T012856/TC-019",
-    "plan/20261211T012856/environment.txt"
+    "plan/20261211T013202/TC-019.png",
+    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T013202/TC-019",
+    "plan/20261211T013202/environment.txt"
   ],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

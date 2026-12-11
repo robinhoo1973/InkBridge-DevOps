@@ -8,17 +8,17 @@
     "TC-001",
     "TC-002"
   ],
-  "execution_time": "2026-12-11T01:28:57Z",
-  "duration_ms": 46,
+  "execution_time": "2026-12-11T01:32:03Z",
+  "duration_ms": 59,
   "result": "BLOCKED",
   "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
   "actual": "case not executed",
   "failure_reason": "GUI login QR automation has no stable product test hook",
   "evidence": [
-    "plan/20261211T012856/TC-003.png",
-    "plan/20261211T012856/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T012856/TC-003",
-    "plan/20261211T012856/environment.txt"
+    "plan/20261211T013202/TC-003.png",
+    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T013202/TC-003",
+    "plan/20261211T013202/environment.txt"
   ],
   "suggested_fix": "Expose a login/QR test hook or add platform Accessibility selectors."
 }

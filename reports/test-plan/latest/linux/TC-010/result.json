@@ -8,17 +8,17 @@
     "TC-001",
     "TC-002"
   ],
-  "execution_time": "2026-12-11T01:28:57Z",
-  "duration_ms": 47,
+  "execution_time": "2026-12-11T01:32:03Z",
+  "duration_ms": 59,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
   "actual": "case not executed",
   "failure_reason": "Window control automation is not implemented",
   "evidence": [
-    "plan/20261211T012856/TC-010.png",
-    "plan/20261211T012856/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T012856/TC-010",
-    "plan/20261211T012856/environment.txt"
+    "plan/20261211T013202/TC-010.png",
+    "plan/20261211T013202/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T013202/TC-010",
+    "plan/20261211T013202/environment.txt"
   ],
   "suggested_fix": "Use UI Automation/Accessibility hooks; verify process/window state after each button."
 }
