@@ -300,7 +300,7 @@ class FullFlowReportTest(unittest.TestCase):
             text=True, capture_output=True,
             env=dict(os.environ, PYTHON=posix_path(sys.executable)),
         )
-        self.assertEqual(gate.returncode, 0, gate.stderr)
+        self.assertEqual(gate.returncode, 0, gate.stderr + gate.stdout)
 
         cases = list(self.cases)
         cases[0] = ("install", "PASS", "nothing useful")
