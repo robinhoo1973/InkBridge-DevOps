@@ -26,6 +26,11 @@ def check(doc: dict) -> list[str]:
         if status not in VALID:
             errors.append("%s: invalid result %r" % (cid, status))
             continue
+        provenance = item.get("provenance")
+        if provenance not in ("release", "test-build"):
+            errors.append("%s: invalid provenance %r" % (cid, provenance))
+        if provenance == "test-build" and not str(item.get("source_binary", "")).strip():
+            errors.append("%s: test-build without source_binary" % cid)
         checks = item.get("assertions")
         if not isinstance(checks, list):
             errors.append("%s: missing assertions array" % cid)

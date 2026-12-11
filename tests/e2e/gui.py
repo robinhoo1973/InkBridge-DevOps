@@ -80,14 +80,21 @@ class GUI:
         return self.wait_window(title)
 
     def snapshot(self):
-        """Return the latest read-only e2e snapshot, or None."""
+        """Return the latest read-only e2e snapshot, or None.
+
+        The pid field binds the file to this process. A stale snapshot from a
+        previous run or another test build must never be accepted.
+        """
         if not self.e2e:
             return None
         try:
             with open(self.snapshot_path, encoding="utf-8") as f:
-                return json.load(f)
+                doc = json.load(f)
         except (OSError, ValueError):
             return None
+        if not self.proc or doc.get("pid") != self.proc.pid:
+            return None
+        return doc
 
     def wait_snapshot(self, predicate=None, timeout=30):
         deadline = time.time() + timeout
@@ -119,8 +126,17 @@ class GUI:
         scale = float(win.get("scale") or 1)
         cw = int(win.get("width") or 0)
         ch = int(win.get("height") or 0)
-        if cw <= 0 or ch <= 0 or scale <= 0 or abs(r["width"] / float(cw) - scale) > 0.05:
+        if cw <= 0 or ch <= 0 or scale <= 0:
+            return None
+        ratio = r["width"] / float(cw)
+        if abs(ratio - scale) <= 0.05:
+            pass
+        elif abs(ratio - 1.0) <= 0.05:
             scale = 1.0
+        else:
+            # Unknown DPI/client-area translation. A wrong click is worse than
+            # a blocked case, so let the caller report BLOCKED.
+            return None
         off_x = max(0, (r["width"] - int(cw * scale)) // 2) if cw else 0
         off_y = max(0, r["height"] - int(ch * scale)) if ch else 0
         return {
@@ -143,19 +159,29 @@ class GUI:
         self.pyautogui.click(x, y, clicks=clicks, interval=0.15)
         return True
 
-    def _x11_window(self, title):
+    def _x11_window(self, title=None):
         import subprocess
+        cmd = ["xdotool", "search", "--onlyvisible"]
+        if self.e2e and self.proc:
+            cmd += ["--pid", str(self.proc.pid)]
+        if title:
+            cmd += ["--name", title]
         try:
-            ids = subprocess.check_output(["xdotool", "search", "--onlyvisible", "--name", title], text=True).split()
+            ids = subprocess.check_output(cmd, text=True).split()
         except Exception:
             return None
         for wid in ids:
             try:
+                if self.e2e:
+                    name = subprocess.check_output(
+                        ["xdotool", "getwindowname", wid], text=True).strip()
+                    if not name.endswith("[e2e]"):
+                        continue
                 out = subprocess.check_output(["xdotool", "getwindowgeometry", "--shell", wid], text=True)
                 vals = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
                 w = type("X11Window", (), {})()
                 w.id = wid
-                w.title = title
+                w.title = title or "e2e"
                 w.visible = True
                 w.left = int(vals.get("X", 0))
                 w.top = int(vals.get("Y", 0))
@@ -167,11 +193,48 @@ class GUI:
                 continue
         return None
 
+    def _window_pid(self, window):
+        if not IS_WIN:
+            return None
+        hwnd = getattr(window, "_hWnd", None)
+        if not hwnd:
+            return None
+        try:
+            import ctypes
+            pid = ctypes.c_ulong()
+            ctypes.windll.user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+            return int(pid.value)
+        except Exception:
+            return None
+
+    def _e2e_window(self, title):
+        """Find only the window owned by the launched test-build process."""
+        if not self.proc or self.proc.poll() is not None:
+            return None
+        if IS_LINUX:
+            return self._x11_window()
+        if self.pygetwindow is None:
+            return None
+        try:
+            windows = [w for w in self.pygetwindow.getAllWindows()
+                       if (w.title or "").strip().endswith("[e2e]") and w.visible
+                       and not getattr(w, "isMinimized", False)]
+        except Exception:
+            return None
+        for w in windows:
+            if self._window_pid(w) == self.proc.pid:
+                return w
+        return None
+
     def wait_window(self, title="Kindle", timeout=60):
         deadline = time.time() + timeout
         while time.time() < deadline:
             wins = []
-            if self.pygetwindow is not None:
+            if self.e2e:
+                w = self._e2e_window(title)
+                if w:
+                    wins = [w]
+            elif self.pygetwindow is not None:
                 try:
                     wins = [w for w in self.pygetwindow.getAllWindows() if title in (w.title or "") and w.visible]
                 except Exception:

@@ -7,7 +7,7 @@ import json
 import os
 from pathlib import Path
 
-FIELDS = ["Test ID", "Test Name", "Execution Time", "Result", "Expected Result", "Actual Result", "Failure Reason", "Evidence", "Suggested Fix"]
+FIELDS = ["Test ID", "Test Name", "Execution Time", "Result", "Provenance", "Source Binary", "Expected Result", "Actual Result", "Failure Reason", "Evidence", "Suggested Fix"]
 
 
 def esc(value):
@@ -46,8 +46,18 @@ def main():
     if counts["BLOCKED"] and verdict == "PASS":
         verdict = "PASS (with BLOCKED cases)"
 
+    provenance_counts = {}
+    for r in results:
+        key = r.get("provenance") or "unknown"
+        provenance_counts[key] = provenance_counts.get(key, 0) + 1
+    evidence_class = "release" if set(provenance_counts) == {"release"} else "test-build"
+    data["evidence_class"] = evidence_class
+    data["provenance_counts"] = provenance_counts
+    (d / "results.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     lines = ["# InkBridge Test Plan Report", "",
              "- Platform: `%s`" % data.get("platform", "unknown"),
+             "- Evidence class: `%s` (never release evidence unless `release`)" % evidence_class,
+             "- Provenance: " + ", ".join("%s=%d" % (k, v) for k, v in sorted(provenance_counts.items())),
              "- Run: `%s`" % data.get("run_id", ""),
              "- Started: %s" % data.get("started", ""),
              "- Verdict: **%s**" % verdict,
@@ -63,7 +73,7 @@ def main():
     for r in results:
         lines += ["### %s — %s" % (r["test_id"], r["test_name"]), ""]
         lines += ["| Field | Value |", "|---|---|"]
-        for field, key in zip(FIELDS, ["test_id", "test_name", "execution_time", "result", "expected", "actual", "failure_reason", "evidence", "suggested_fix"]):
+        for field, key in zip(FIELDS, ["test_id", "test_name", "execution_time", "result", "provenance", "source_binary", "expected", "actual", "failure_reason", "evidence", "suggested_fix"]):
             value = r.get(key, "")
             if key == "evidence":
                 value = "<br>".join(esc(e) for e in value or [])
@@ -116,9 +126,12 @@ def main():
     h.append("</table><h2>Detailed Test Results</h2>")
     for r in results:
         h.append("<h3>%s — %s</h3><table>" % (esc(r["test_id"]), esc(r["test_name"])))
-        for field, key in zip(FIELDS, ["test_id", "test_name", "execution_time", "result", "expected", "actual", "failure_reason", "suggested_fix"]):
-            h.append("<tr><th>%s</th><td>%s</td></tr>" % (field, esc(r.get(key, "")).replace("\n", "<br>")))
-        h.append("<tr><th>Evidence</th><td>%s</td></tr>" % evidence_html(r.get("evidence")))
+        for field, key in zip(FIELDS, ["test_id", "test_name", "execution_time", "result", "provenance", "source_binary", "expected", "actual", "failure_reason", "evidence", "suggested_fix"]):
+            if key == "evidence":
+                value = evidence_html(r.get("evidence"))
+            else:
+                value = esc(r.get(key, "")).replace("\n", "<br>")
+            h.append("<tr><th>%s</th><td>%s</td></tr>" % (field, value))
         checks = r.get("assertions", [])
         h.append("<tr><th>Assertions</th><td>%s</td></tr></table>" % ("<br>".join("<span class='%s'>%s</span> %s: %s" % (esc("PASS" if c.get("ok") else "FAIL"), esc("PASS" if c.get("ok") else "FAIL"), esc(c.get("id","")), esc(c.get("detail",""))) for c in checks) or "none"))
     h.append("<h2>Failure Analysis</h2>")
@@ -129,7 +142,9 @@ def main():
     (d / "index.html").write_text("\n".join(h), encoding="utf-8")
     (d / "report.html").write_text("\n".join(h), encoding="utf-8")
     (d / "verdict").write_text(verdict + "\n", encoding="utf-8")
-    (d / "README.txt").write_text("InkBridge Test Plan Report\nPlatform: %s\nVerdict: %s\nOpen index.html in a browser.\n" % (data.get("platform"), verdict), encoding="utf-8")
+    (d / "README.txt").write_text(
+        "InkBridge Test Plan Report\nPlatform: %s\nEvidence class: %s\nVerdict: %s\nOpen index.html in a browser.\n"
+        % (data.get("platform"), evidence_class, verdict), encoding="utf-8")
     print(str(d))
     return 0 if counts["FAIL"] == 0 and counts["ERROR"] == 0 else 1
 

@@ -63,8 +63,11 @@ export INKBRIDGE_E2E_GUI_BIN=/tmp/inkbridge-e2e-gui
 - `INKBRIDGE_E2E_GUI_BIN` makes `gui.py` start the GUI test build with
   `-e2e-state`, read its read-only snapshot, and click stable widget bounds by
   name (`first_card`, `kindle_chip`, `detail_panel`, ...). It never calls an
-  action RPC. Every GUI result produced in this mode is prefixed
-  `[test-build]` and cites the test-build binary in its evidence.
+  action RPC. Every GUI result produced in this mode carries structured
+  `provenance: "test-build"` and `source_binary` fields; the test binary is
+  not added to evidence. Results without a matching snapshot `pid` are
+  ignored, and the window must have an exact `[e2e]` title suffix plus the
+  launched process identity (PID on Linux/Windows).
 - The service harness (`inkbridge-e2e`) runs the fake-WeRead scenarios
   (`smoke`, `notes-pull`, `notes-idempotent`, `notes-mutation`,
   `notes-tombstone`, `download`, `convert-write`); it is exercised by

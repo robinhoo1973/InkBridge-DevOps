@@ -24,13 +24,12 @@ def _res(case, status, actual, reason="", evidence=None, fix=""):
     from runner import Result
     evidence = list(evidence or [])
     e2e_bin = os.environ.get("INKBRIDGE_E2E_GUI_BIN", "")
-    if e2e_bin:
-        # Mark test-build observations so they can never be mistaken for
-        # release-artifact evidence (see docs/TEST-GAP-ANALYSIS.md section 6.4).
-        actual = "[test-build] " + actual
-        if e2e_bin not in evidence:
-            evidence.append(e2e_bin)
-    return Result(case, status, actual, reason, evidence, fix)
+    provenance = "test-build" if e2e_bin else "release"
+    # Provenance is structured. Do not mutate actual output with a text prefix:
+    # assertions must judge only what the product emitted, and evidence must
+    # not include the test binary itself.
+    return Result(case, status, actual, reason, evidence, fix,
+                  provenance=provenance, source_binary=e2e_bin)
 
 
 def _blocked(case, reason, fix):
@@ -79,10 +78,28 @@ def _stop(gui, case_dir):
         pass
 
 
+def _click_named(gui, name, rx, ry, clicks=1):
+    """Prefer snapshot widget bounds; label the coordinate fallback."""
+    if gui.e2e:
+        snap = gui.wait_snapshot(lambda s: widget_ready(s, name), timeout=15)
+        if snap and gui.click_widget(name, clicks=clicks):
+            return "widget:%s" % name
+    gui.click_rel(rx, ry, clicks=clicks)
+    return "coordinate-fallback:%s" % name
+
+
 def _no_window(case, env, gui, actual="main window not created"):
     start_error = gui.start_error
     if start_error:
         return _res(case, "BLOCKED", actual, start_error, [], "Build the test GUI binary or unset INKBRIDGE_E2E_GUI_BIN.")
+    if gui.e2e and not IS_WIN and not platform.system() == "Linux":
+        return _res(case, "BLOCKED", actual,
+                    "e2e window binding requires X11 xdotool or Win32 PID lookup",
+                    [], "Run the e2e GUI lane on Linux/Windows, or add a Quartz owner-PID adapter.")
+    if gui.e2e and IS_WIN and gui.pygetwindow is None:
+        return _res(case, "BLOCKED", actual,
+                    "pygetwindow unavailable; cannot bind a Win32 window to the launched PID",
+                    [], "Install pygetwindow on Windows.")
     log = Path(env.run_dir) / "gui-app.log"
     text = log.read_text(errors="replace") if log.exists() else ""
     if gui.proc and gui.proc.poll() is not None:
@@ -102,9 +119,9 @@ def tc003(env, case):
     win = gui.start(local_only=True)
     if not win:
         return _no_window(case, env, gui)
-    # Account chip sits in the top-left header. Click it once, then poll the
-    # QR overlay with a bounded deadline; no fixed sleep is the sole wait.
-    gui.click_rel(0.776, 0.033)
+    # Account chip sits in the top-left header. Prefer the snapshot widget;
+    # label the coordinate fallback in the observation.
+    how = _click_named(gui, "login_chip", 0.776, 0.033)
     shot = gui.screenshot(env.run_dir / "TC-003-qr.png")
     deadline = time.time() + 45
     text = None
@@ -116,8 +133,8 @@ def tc003(env, case):
         time.sleep(0.5)
     _stop(gui, env.run_dir)
     if text:
-        return _res(case, "PASS", "QR decoded after login click", "", [str(shot), str(cred)], "")
-    return _res(case, "FAIL", "no decodable QR in screenshot", "QR overlay was not shown or pyzbar could not decode it", [str(shot)], "Verify the account chip coordinates and install libzbar/pyzbar.")
+        return _res(case, "PASS", "QR decoded after login click (%s)" % how, "", [str(shot), str(cred)], "")
+    return _res(case, "FAIL", "no decodable QR in screenshot (%s)" % how, "QR overlay was not shown or pyzbar could not decode it", [str(shot)], "Verify the account chip coordinates and install libzbar/pyzbar.")
 
 
 def tc004(env, case):
@@ -183,14 +200,14 @@ def tc007(env, case):
         if snap and snap.get("dialog_open"):
             return _res(case, "PASS", "Kindle panel opened for %s" % root, "", [str(gui.snapshot_path), str(shot), str(root)], "")
         return _res(case, "FAIL", "Kindle chip click did not open a dialog", "snapshot=%s" % (snap,), [str(gui.snapshot_path), str(shot)], "Verify Kindle chip visibility and dialog state.")
-    before = gui.screenshot(env.run_dir / "TC-007-before.png")
-    gui.click_rel(0.851, 0.033)
-    time.sleep(1)
-    after = gui.screenshot(env.run_dir / "TC-007-detail.png")
+    # A release binary exposes no stable panel-state observation. A coordinate
+    # click plus a whole-screen diff proves only that pixels changed, so it is
+    # not sufficient for PASS.
     _stop(gui, env.run_dir)
-    if Path(before).read_bytes() == Path(after).read_bytes():
-        return _res(case, "FAIL", "Kindle detail click produced no screen change", "panel did not open or coordinate is wrong", [str(before), str(after)], "Add a stable Kindle chip test hook.")
-    return _res(case, "PASS", "Kindle panel opened for %s" % root, "", [str(before), str(after), str(root)], "")
+    return _res(case, "BLOCKED", "release build cannot prove the Kindle panel state",
+                "coordinate click plus screenshot diff is not element evidence",
+                [str(gui.snapshot_path)] if gui.e2e else [],
+                "Use the e2e test-build lane for state assertions or add a production-visible state signal.")
 
 
 def tc008(env, case):
@@ -207,9 +224,10 @@ def tc008(env, case):
     win = gui.start(local_only=True, env_extra={"INKBRIDGE_BROWSER": str(shim)})
     if not win:
         return _no_window(case, env, gui)
-    gui.click_rel(0.812, 0.033)
+    how = _click_named(gui, "cloud_chip", 0.812, 0.033)
     time.sleep(0.8)
     gui.click_rel(0.50, 0.46)  # "打开 Amazon 登录页" in the cloud dialog
+    how += "; coordinate-fallback:cloud-login"
     deadline = time.time() + 20
     args = ""
     while time.time() < deadline:
@@ -220,10 +238,10 @@ def tc008(env, case):
     shot = gui.screenshot(env.run_dir / "TC-008-cloud-entry.png")
     _stop(gui, env.run_dir)
     if not args:
-        return _res(case, "FAIL", "cloud entry did not launch the browser shim", "no --app= URL captured", [str(shot), str(shim)], "Verify the cloud icon coordinate and INKBRIDGE_BROWSER support.")
+        return _res(case, "FAIL", "cloud entry did not launch the browser shim (%s)" % how, "no --app= URL captured", [str(shot), str(shim)], "Verify the cloud icon coordinate and INKBRIDGE_BROWSER support.")
     if "amazon." not in args.lower() and "amazon" not in args.lower():
-        return _res(case, "FAIL", "browser URL is not an Amazon auth URL", args[-1000:], [str(log), str(shot)])
-    return _res(case, "PASS", "cloud entry opened a URL via the shim", "", [str(log), str(shot)], "")
+        return _res(case, "FAIL", "browser URL is not an Amazon auth URL (%s)" % how, args[-1000:], [str(log), str(shot)])
+    return _res(case, "PASS", "cloud entry opened a URL via the shim (%s)" % how, "", [str(log), str(shot)], "")
 
 
 def tc009(env, case):
@@ -247,27 +265,8 @@ def tc009(env, case):
     changed = maxed != before
     close = abs(restored["width"] - before["width"]) <= 8 and abs(restored["height"] - before["height"]) <= 8
     if changed and close:
-        return _res(case, "PASS", "maximize/restore geometry changed and restored", "", [str(shot)], "")
+        return _res(case, "PASS", "maximize/restore geometry changed and restored (coordinate-fallback:titlebar)", "", [str(shot)], "")
     return _res(case, "BLOCKED", "window manager did not apply maximize/restore", "before=%s maxed=%s restored=%s" % (before, maxed, restored), [str(shot)], "Use a window manager with EWMH support or add a geometry test hook.")
-
-
-def _img_diff(a, b):
-    try:
-        from PIL import Image, ImageChops
-        ia = Image.open(a).convert("RGB")
-        ib = Image.open(b).convert("RGB")
-        if ia.size != ib.size:
-            return 1.0
-        diff = ImageChops.difference(ia, ib)
-        box = diff.getbbox()
-        if not box:
-            return 0.0
-        # Fraction of pixels with any channel difference.
-        hist = diff.convert("L").histogram()
-        changed = sum(hist[1:])
-        return changed / float(ia.size[0] * ia.size[1])
-    except Exception:
-        return 0.0
 
 
 def tc010(env, case):
@@ -300,8 +299,11 @@ def tc010(env, case):
     _stop(gui, env.run_dir)
     if not maxed or not restored:
         return _res(case, "FAIL", "window geometry missing after controls", "before=%s maxed=%s restored=%s" % (before, maxed, restored), [str(shot)])
-    if closed and (minimized or maxed["width"] != before["width"]):
-        return _res(case, "PASS", "minimize/maximize/close controls reacted; minimized=%s" % minimized, "", [str(shot)])
+    maxed_changed = (maxed["width"] != before["width"] or maxed["height"] != before["height"])
+    restored_ok = (abs(restored["width"] - before["width"]) <= 8
+                   and abs(restored["height"] - before["height"]) <= 8)
+    if closed and maxed_changed and restored_ok:
+        return _res(case, "PASS", "minimize/maximize/restore/close controls reacted; minimized=%s (coordinate-fallback:titlebar)" % minimized, "", [str(shot)])
     return _res(case, "BLOCKED", "window controls did not reach expected states in this environment", "minimized=%s before=%s maxed=%s restored=%s closed=%s" % (minimized, before, maxed, restored, closed), [str(shot)], "Use a supported window manager or add stable window-control test hooks.")
 
 def tc011(env, case):
@@ -314,17 +316,12 @@ def tc011(env, case):
     if not win:
         return _no_window(case, env, gui)
     base = gui.screenshot(env.run_dir / "TC-011-base.png")
-    gui.move_rel(0.15, 0.35)
-    time.sleep(1)
-    hover = gui.screenshot(env.run_dir / "TC-011-hover1.png")
-    gui.move_rel(0.45, 0.35)
-    time.sleep(1)
-    hover2 = gui.screenshot(env.run_dir / "TC-011-hover2.png")
-    d1, d2 = _img_diff(base, hover), _img_diff(base, hover2)
     _stop(gui, env.run_dir)
-    if d1 > 0.0005 and d2 > 0.0005:
-        return _res(case, "PASS", "hover changed cover region (diff1=%.4f diff2=%.4f)" % (d1, d2), "", [str(base), str(hover), str(hover2)], "")
-    return _res(case, "FAIL", "hover produced no measurable cover change", "diff1=%.4f diff2=%.4f" % (d1, d2), [str(base), str(hover), str(hover2)], "Add a hover-state hook or baseline images.")
+    # Hover has no observable state in the snapshot. A screen-wide diff cannot
+    # distinguish the hover treatment from a cursor blink or animation.
+    return _res(case, "BLOCKED", "hover state has no stable observation",
+                "coordinate move plus screenshot diff is not element evidence",
+                [str(base)], "Expose a hover/focus widget state in the test-build snapshot.")
 def tc012(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
@@ -349,16 +346,10 @@ def tc012(env, case):
                 return _res(case, "FAIL", "detail opened for a different book", "expected fingerprint %s, got %s" % (expected_fp, snap.get("selected_book_fingerprint")), [str(gui.snapshot_path), str(shot)], "Verify the fixture book and click target.")
             return _res(case, "PASS", "detail opened; tab=%s fingerprint=%s" % (snap.get("detail_tab"), snap.get("selected_book_fingerprint", "")), "", [str(gui.snapshot_path), str(shot)], "")
         return _res(case, "FAIL", "detail state did not open", "snapshot=%s" % (snap,), [str(gui.snapshot_path), str(shot)], "Verify first card click and detail state.")
-    before = gui.screenshot(env.run_dir / "TC-012-list.png")
-    gui.click_rel(0.15, 0.35)
-    time.sleep(1)
-    after = gui.screenshot(env.run_dir / "TC-012-detail.png")
-    alive = gui.proc is not None and gui.proc.poll() is None
-    d = _img_diff(before, after)
     _stop(gui, env.run_dir)
-    if alive and d > 0.0005:
-        return _res(case, "PASS", "detail opened; screen diff=%.4f" % d, "", [str(before), str(after)], "")
-    return _res(case, "FAIL", "detail did not visibly open", "alive=%s diff=%.4f" % (alive, d), [str(before), str(after)], "Add a detail-panel/book-ID test hook.")
+    return _res(case, "BLOCKED", "release build cannot prove which book's detail opened",
+                "coordinate click plus screenshot diff has no identity evidence",
+                [], "Use the e2e test-build lane with selected_book_fingerprint.")
 def tc013(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
@@ -399,16 +390,10 @@ def tc013(env, case):
         if snap and snap.get("detail_open") and inside:
             return _res(case, "PASS", "edge detail opened; sheet bounds=%s" % ((snap or {}).get("widgets", {}).get("detail_sheet")), "", [str(gui.snapshot_path), str(shot)], "")
         return _res(case, "FAIL", "detail state/bounds invalid", "snapshot=%s" % (snap,), [str(gui.snapshot_path), str(shot)], "Verify card click and detail panel bounds.")
-    before = gui.screenshot(env.run_dir / "TC-013-list.png")
-    gui.click_rel(0.85, 0.35)
-    time.sleep(1)
-    after = gui.screenshot(env.run_dir / "TC-013-detail.png")
-    alive = gui.proc is not None and gui.proc.poll() is None
-    d = _img_diff(before, after)
     _stop(gui, env.run_dir)
-    if alive and d > 0.0005:
-        return _res(case, "PASS", "edge detail opened; screen diff=%.4f" % d, "", [str(before), str(after)], "")
-    return _res(case, "FAIL", "edge detail did not visibly open", "alive=%s diff=%.4f" % (alive, d), [str(before), str(after)], "Add a detail geometry test hook.")
+    return _res(case, "BLOCKED", "release build cannot prove edge detail sheet geometry",
+                "coordinate click plus screenshot diff has no bounds evidence",
+                [], "Use the e2e test-build lane with detail_sheet bounds.")
 
 def _require_live_fixture(env):
     if not os.environ.get("WEREAD_CREDENTIALS_B64"):
@@ -456,7 +441,15 @@ def _sync_gui(env, case, label):
     if not win:
         return _no_window(case, env, gui)
     before = _db_counts(env)
-    gui.click_rel(0.10, 0.105)  # 笔记同步 toolbar
+    how = "coordinate-fallback:toolbar"
+    if gui.e2e:
+        snap = gui.wait_snapshot(lambda s: widget_ready(s, "notes"), timeout=15)
+        if snap and gui.click_widget("notes"):
+            how = "widget:notes"
+        else:
+            gui.click_rel(0.10, 0.105)
+    else:
+        gui.click_rel(0.10, 0.105)  # 笔记同步 toolbar
     deadline = time.time() + 120
     after = before
     while time.time() < deadline:
@@ -468,7 +461,7 @@ def _sync_gui(env, case, label):
     _stop(gui, env.run_dir)
     if not after or not before:
         return _res(case, "BLOCKED", "state DB not available", "cannot read annotation/tombstone tables", [str(shot)], "Ensure the app created its SQLite state under the isolated state dir.")
-    return _res(case, "PASS", "sync observed; before=%s after=%s" % (before, after), "", [str(shot)], "")
+    return _res(case, "PASS", "sync observed; before=%s after=%s (%s)" % (before, after, how), "", [str(shot)], "")
 
 
 def tc014(env, case):

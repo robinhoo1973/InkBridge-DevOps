@@ -299,7 +299,7 @@ POST /web/login/session/init
 
 GUI 观察面放在非发布的 `-tags e2e` 构建中，正式二进制不包含测试状态出口：
 
-- `//go:build e2e` 的 `RunE2E` 复用生产 `run` 启动路径，写只读 snapshot：`phase`、`busy`、`login_active`、`detail_open`、`detail_tab`、`guide_active`、`dialog_open`、`window`、按名字的 widget `bounds/visibility`。
+- `//go:build e2e` 的 `RunE2E` 复用生产 `run` 启动路径，写只读 snapshot：`version`、`pid`、`phase`、`seq`、`shown`、`busy`、`login_active`、`detail_open`、`detail_tab`、`selected_book_fingerprint`、`guide_active`、`dialog_open`、`window`、按名字的 widget `bounds/visibility`。消费者必须校验 snapshot `pid` 等于自己启动的进程，窗口以精确 `[e2e]` 标题后缀 + PID 绑定；`shown` 只证明 Fyne `OnStarted`（`Show()` 之后）已触发，不证明合成器已映射像素，视觉证据仍看截图与 widget/phase 状态。
 - 禁止输出书名、作者、笔记正文、ledger、token/cookie、凭据、账号 VID、文件路径；这些字段即使测试构建也不允许。
 - 稳定 widget 名称（`login_chip`、`kindle_chip`、`cloud_chip`、`first_card`、`last_card`、`detail_panel`、`detail_tab_*` 等）由测试构建导出；外部适配器读 bounds 后用真实 OS 输入点击，确认框必须点真实按钮。
 - 禁止 action RPC；禁止 `INKBRIDGE_TEST_STATE_FILE` 进入正式二进制。截图只作视觉证据，状态以 snapshot 为准。
@@ -432,7 +432,7 @@ tests/e2e/
 ### Phase C（GUI 稳定化）
 
 1. 实现非发布 `-tags e2e` GUI snapshot/bounds lane，并加 parity/tag-exclusion 门禁。
-2. 实现三平台 Adapter；坐标回退必须写 `coordinate-fallback`。
+2. 实现三平台 Adapter；坐标回退必须写 `coordinate-fallback`。当前 e2e 模式已优先用 snapshot widget 点击登录/Kindle/云入口，其余坐标动作在 actual 中显式标注；未知 DPI 比例直接 BLOCKED。
 3. 跑 TC-040..046，保留截图 + snapshot JSON；测试构建结果不得作为发布证据。
 
 ### Phase D（live 门禁）

@@ -93,6 +93,7 @@ class Env:
                 cwd=str(cwd or ROOT),
                 env=e,
                 text=True,
+                errors="replace",
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 timeout=timeout,
@@ -156,13 +157,16 @@ class Env:
 
 
 class Result:
-    def __init__(self, case, status, actual="", reason="", evidence=None, fix=""):
+    def __init__(self, case, status, actual="", reason="", evidence=None, fix="",
+                 provenance="release", source_binary=""):
         self.case = case
         self.status = status
         self.actual = actual
         self.reason = reason
         self.evidence = evidence or []
         self.fix = fix
+        self.provenance = provenance
+        self.source_binary = source_binary
         self.assertions = []
         self.started = now()
         self.duration_ms = 0
@@ -184,6 +188,8 @@ class Result:
             "failure_reason": self.reason,
             "evidence": self.evidence,
             "assertions": self.assertions,
+            "provenance": self.provenance,
+            "source_binary": self.source_binary,
             "suggested_fix": self.fix,
         }
 
@@ -308,6 +314,35 @@ def select_cases(all_cases, args):
     return [c for c in all_cases if c["id"] in wanted]
 
 
+def abort_report(args, reason):
+    """Write and render an ERROR report so a failed invocation still ships HTML."""
+    run_id = datetime.datetime.now().strftime("%Y%m%dT%H%M%S")
+    # Resolve against the invocation CWD: Env.run forces children to ROOT, so
+    # a relative report dir would otherwise split evidence from its directory.
+    run_dir = (Path(args.report_dir) / run_id).resolve()
+    run_dir.mkdir(parents=True, exist_ok=True)
+    case = {
+        "id": "PLAN", "name": "case selection", "phase": 0,
+        "priority": "P0", "automation": "runner",
+        "expected": "case IDs from plan.json",
+    }
+    res = Result(case, STATUS_ERROR, actual="", reason=reason,
+                 fix="Fix plan.json or the selected case IDs, then rerun.")
+    payload = {
+        "run_id": run_id,
+        "platform": platform.system(),
+        "started": now(),
+        "results": [res.as_dict()],
+    }
+    (run_dir / "results.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.render:
+        subprocess.run([sys.executable, str(Path(__file__).with_name("report.py")),
+                        "--dir", str(run_dir)], check=False)
+    print("report_dir=%s" % run_dir)
+    return 1
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--list", action="store_true")
@@ -321,67 +356,93 @@ def main():
     ap.add_argument("--render", action="store_true", help="render the self-contained HTML report")
     args = ap.parse_args()
 
-    cases = load_plan()
     if args.list:
+        try:
+            cases = load_plan()
+        except (OSError, ValueError, KeyError) as exc:
+            print("invalid plan.json: %s" % exc, file=sys.stderr)
+            return 1
         for c in cases:
             print("%s  %s  phase=%s %s deps=%s" % (c["id"], c["name"], c["phase"], c["priority"], ",".join(c.get("depends", [])) or "-"))
         return 0
 
-    selected = select_cases(cases, args)
+    try:
+        cases = load_plan()
+        selected = select_cases(cases, args)
+    except SystemExit as exc:
+        # A bad --case/--phase must still produce the required HTML report;
+        # the workflow uploads the report directory unconditionally.
+        return abort_report(args, "case selection failed: %s" % exc)
+    except (OSError, ValueError, KeyError) as exc:
+        return abort_report(args, "invalid plan.json: %s" % exc)
+
     run_id = datetime.datetime.now().strftime("%Y%m%dT%H%M%S")
-    run_dir = Path(args.report_dir) / run_id
+    # Resolve against the invocation CWD: Env.run forces children to ROOT, so
+    # a relative report dir would otherwise split evidence from its directory.
+    run_dir = (Path(args.report_dir) / run_id).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
-    env = Env(args, run_dir)
     results = []
+    render_failed = False
     by_id = {c["id"]: c for c in cases}
     result_by_id = {}
-    for case in selected:
-        cid = case["id"]
-        failed_dep = next((d for d in case.get("depends", []) if result_by_id.get(d) and result_by_id[d].status != STATUS_PASS), None)
-        started = time.time()
-        case_dir = run_dir / cid
-        case_dir.mkdir(exist_ok=True)
-        if failed_dep:
-            res = blocked(case, "dependency %s did not PASS" % failed_dep, "Fix the dependency first, then rerun this case.")
-        else:
-            handler = HANDLERS.get(cid)
-            if not handler:
-                res = blocked(case, "no handler for %s" % cid)
+    env = None
+    try:
+        env = Env(args, run_dir)
+        for case in selected:
+            cid = case["id"]
+            failed_dep = next((d for d in case.get("depends", []) if result_by_id.get(d) and result_by_id[d].status != STATUS_PASS), None)
+            started = time.time()
+            case_dir = run_dir / cid
+            case_dir.mkdir(exist_ok=True)
+            if failed_dep:
+                res = blocked(case, "dependency %s did not PASS" % failed_dep, "Fix the dependency first, then rerun this case.")
             else:
-                try:
-                    res = handler(env, case)
-                except Exception as exc:
-                    res = Result(case, STATUS_ERROR, actual="exception", reason=str(exc), evidence=[traceback.format_exc()])
-        shot = env.screenshot(cid)
-        if shot:
-            res.evidence.append(str(shot))
-        if env.app_bin and Path(env.app_bin).exists():
-            res.evidence.append(str(env.app_bin))
-        res.evidence.append(str(case_dir))
-        res.evidence.append(str(env.diagnostics))
-        res.status, res.reason, res.assertions = adjudicate(case, res)
-        res.duration_ms = int((time.time() - started) * 1000)
-        result_by_id[cid] = res
-        results.append(res.as_dict())
-        (case_dir / "result.json").write_text(json.dumps(res.as_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        with open(run_dir / "results.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps(res.as_dict(), ensure_ascii=False) + "\n")
-        print("%s %-12s %s" % (res.status, cid, res.reason[:120]))
-
-    payload = {
-        "run_id": run_id,
-        "platform": env.platform,
-        "started": now(),
-        "results": results,
-    }
-    (run_dir / "results.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    if args.render:
-        subprocess.run([sys.executable, str(Path(__file__).with_name("report.py")), "--dir", str(run_dir)], check=False)
-    # Cleanup only data this runner created.
-    if not args.keep:
-        shutil.rmtree(env.home, ignore_errors=True)
-    print("report_dir=%s" % run_dir)
-    return 0 if all(r["result"] not in (STATUS_FAIL, STATUS_ERROR) for r in results) else 1
+                handler = HANDLERS.get(cid)
+                if not handler:
+                    res = blocked(case, "no handler for %s" % cid)
+                else:
+                    try:
+                        res = handler(env, case)
+                    except Exception as exc:
+                        res = Result(case, STATUS_ERROR, actual="exception", reason=str(exc), evidence=[traceback.format_exc()])
+            shot = env.screenshot(cid)
+            if shot:
+                res.evidence.append(str(shot))
+            # Environment diagnostics and the installed binary are runner context,
+            # not evidence for this case. Keeping them here let file_nonempty pass
+            # without any case-specific artifact.
+            res.status, res.reason, res.assertions = adjudicate(case, res)
+            res.duration_ms = int((time.time() - started) * 1000)
+            result_by_id[cid] = res
+            results.append(res.as_dict())
+            (case_dir / "result.json").write_text(json.dumps(res.as_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            with open(run_dir / "results.jsonl", "a", encoding="utf-8") as f:
+                f.write(json.dumps(res.as_dict(), ensure_ascii=False) + "\n")
+            print("%s %-12s %s" % (res.status, cid, res.reason[:120]))
+    finally:
+        # Always persist and render, even when a case raised: the workflow
+        # publishes this directory as the report artifact.
+        payload = {
+            "run_id": run_id,
+            "platform": env.platform if env is not None else platform.system(),
+            "started": now(),
+            "results": results,
+        }
+        (run_dir / "results.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if args.render:
+            subprocess.run([sys.executable, str(Path(__file__).with_name("report.py")), "--dir", str(run_dir)], check=False)
+            # A renderer crash must not leave the workflow with a successful job
+            # and no HTML artifact: fail closed when no report was written.
+            if not (run_dir / "index.html").is_file() and not (run_dir / "report.html").is_file():
+                print("report renderer produced no HTML in %s" % run_dir, file=sys.stderr)
+                render_failed = True
+        # Cleanup only data this runner created.
+        if env is not None and not args.keep:
+            shutil.rmtree(env.home, ignore_errors=True)
+        print("report_dir=%s" % run_dir)
+    if render_failed or any(r["result"] in (STATUS_FAIL, STATUS_ERROR) for r in results):
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
