@@ -57,6 +57,9 @@ def main():
     except (OSError, ValueError) as exc:
         fail("invalid results.json: %s" % exc)
 
+    provenance = doc.get("provenance")
+    require(provenance in ("release", "test-build"),
+            "results.json has missing/invalid provenance %r" % provenance)
     verdict = doc.get("verdict")
     require(verdict in STATUSES, "results.json has invalid verdict %r" % verdict)
     cases = doc.get("cases")

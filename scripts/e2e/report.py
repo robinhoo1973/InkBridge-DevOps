@@ -75,16 +75,24 @@ def load_manifest(report_dir, suite):
         break
     if doc is None:
         return {}, "no assertion manifest found"
+    if not isinstance(doc, dict):
+        return {}, "invalid assertion manifest in %s: not an object" % source
     if "suites" in doc:
-        entry = (doc.get("suites") or {}).get(suite)
+        suites = doc.get("suites")
+        if not isinstance(suites, dict):
+            return {}, "invalid assertion manifest in %s: suites must be an object" % source
+        entry = suites.get(suite)
         if not entry:
             return {}, "no assertion manifest for suite %r" % suite
     else:
         entry = doc
-    if "cases" in entry:
-        entry = entry["cases"]
     if not isinstance(entry, dict):
         return {}, "invalid assertion manifest in %s" % source
+    if "cases" in entry:
+        cases = entry.get("cases")
+        if not isinstance(cases, dict):
+            return {}, "invalid assertion manifest in %s: cases must be an object" % source
+        entry = cases
     problem = validate_manifest(entry)
     if problem:
         return {}, "invalid assertion manifest in %s: %s" % (source, problem)
@@ -96,6 +104,8 @@ def validate_manifest(entry):
     for name, spec in entry.items():
         if not isinstance(spec, dict):
             return "invalid assertion spec for case %r" % name
+        if not isinstance(spec.get("level", ""), str):
+            return "case %r level must be a string" % name
         assertions = spec.get("assertions")
         if not isinstance(assertions, list) or not assertions:
             return "case %r has no assertions" % name
@@ -104,6 +114,9 @@ def validate_manifest(entry):
         for assertion in assertions:
             if not isinstance(assertion, dict):
                 return "case %r has a non-object assertion" % name
+            for key, default in (("id", "assertion"), ("source", "actual"), ("detector", "")):
+                if not isinstance(assertion.get(key, default), str):
+                    return "case %r assertion %s must be a string" % (name, key)
             required_assertion = assertion.get("required", True) is not False
             if required_assertion:
                 required += 1
@@ -293,6 +306,7 @@ def main():
     ap.add_argument("--dir", required=True)
     ap.add_argument("--os", required=True)
     ap.add_argument("--product-ref", default="")
+    ap.add_argument("--provenance", choices=("release", "test-build"), required=True)
     args = ap.parse_args()
 
     report_dir = args.dir
@@ -301,9 +315,11 @@ def main():
     shots = sorted(glob.glob(os.path.join(report_dir, "screenshots", "*.png")))
     suite = ""
     suite_path = os.path.join(report_dir, "suite.txt")
-    if os.path.exists(suite_path):
+    try:
         with open(suite_path, encoding="utf-8", errors="replace") as f:
             suite = suite_id(f.read().strip())
+    except OSError:
+        suite = ""
     manifest, manifest_error = load_manifest(report_dir, suite)
 
     cases = adjudicate_rows(report_dir, raw_cases, manifest, manifest_error)
@@ -320,6 +336,7 @@ def main():
     payload = {
         "version": 2,
         "os": args.os,
+        "provenance": args.provenance,
         "product_ref": args.product_ref,
         "release_tag": os.environ.get("INKBRIDGE_TAG", "") or read_release_tag(report_dir),
         "suite": suite,
@@ -338,7 +355,7 @@ def main():
     with open(os.path.join(report_dir, "verdict"), "w", encoding="utf-8") as f:
         f.write(verdict + "\n")
     with open(os.path.join(report_dir, "summary.txt"), "w", encoding="utf-8") as f:
-        f.write("%s %s %s\n" % (args.os, verdict, reason))
+        f.write("%s %s %s %s\n" % (args.os, args.provenance, verdict, reason))
 
     md = []
     md.append("# InkBridge E2E report: %s\n" % args.os)
@@ -346,6 +363,7 @@ def main():
     if reason:
         md.append("- Reason: %s" % reason)
     md.append("- Counts: " + ", ".join("%s=%d" % (k, counts.get(k, 0)) for k in STATUS_VALUES))
+    md.append("- Provenance: `%s`" % args.provenance)
     md.append("- Product ref: `%s`" % (args.product_ref or "unknown"))
     if payload["release_tag"]:
         md.append("- Release tag: `%s`" % payload["release_tag"])
@@ -408,13 +426,17 @@ def main():
     with open(os.path.join(report_dir, "report.md"), "w", encoding="utf-8") as f:
         f.write(markdown)
 
-    esc = html.escape
+    def esc(value):
+        # Manifest fields are validated as strings, but keep rendering
+        # fail-open so a stray value cannot suppress report.html.
+        return html.escape("" if value is None else str(value))
+
     h = []
     h.append("<!doctype html><html><head><meta charset='utf-8'><title>InkBridge E2E %s</title>" % esc(args.os))
     h.append("<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;line-height:1.45}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}pre{background:#f4f4f4;padding:.75rem;overflow:auto}img{max-width:100%;border:1px solid #ccc}</style></head><body>")
     h.append("<h1>InkBridge E2E report: %s</h1>" % esc(args.os))
-    h.append("<p><strong>Verdict: %s</strong><br>%s<br>Product ref: <code>%s</code><br>Release tag: <code>%s</code><br>%s</p>" % (
-        esc(verdict), esc(reason), esc(args.product_ref),
+    h.append("<p><strong>Verdict: %s</strong><br>%s<br>Provenance: <code>%s</code><br>Product ref: <code>%s</code><br>Release tag: <code>%s</code><br>%s</p>" % (
+        esc(verdict), esc(reason), esc(args.provenance), esc(args.product_ref),
         esc(payload["release_tag"]), esc(finished)))
     h.append("<h2>Phases</h2><table><tr><th>Phase</th><th>Status</th><th>Detail</th></tr>")
     for p in phases:

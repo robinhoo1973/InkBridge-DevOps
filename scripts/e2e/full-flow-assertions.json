@@ -855,6 +855,320 @@
           ]
         }
       }
+    },
+    "product-api": {
+      "cases": {
+        "smoke": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "service harness ready"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "service-log",
+              "source": "file",
+              "path": "logs/service.log",
+              "detector": "file_contains",
+              "present": [
+                "E2E_STEP smoke PASS"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "notes-pull": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "annotations=[0-9]+"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "service-log",
+              "source": "file",
+              "path": "logs/service.log",
+              "detector": "file_contains",
+              "present": [
+                "E2E_STEP notes-pull PASS"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "notes-idempotent": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "keys stable"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "service-log",
+              "source": "file",
+              "path": "logs/service.log",
+              "detector": "file_contains",
+              "present": [
+                "E2E_STEP notes-idempotent PASS"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "notes-mutation": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "mutation observed"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "service-log",
+              "source": "file",
+              "path": "logs/service.log",
+              "detector": "file_contains",
+              "present": [
+                "E2E_STEP notes-mutation PASS"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "notes-tombstone": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "tombstone held"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "service-log",
+              "source": "file",
+              "path": "logs/service.log",
+              "detector": "file_contains",
+              "present": [
+                "E2E_STEP notes-tombstone PASS"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "download": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "annotated EPUB built"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "service-log",
+              "source": "file",
+              "path": "logs/service.log",
+              "detector": "file_contains",
+              "present": [
+                "E2E_STEP download PASS"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "convert-write": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "azw3 written"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "service-log",
+              "source": "file",
+              "path": "logs/service.log",
+              "detector": "file_contains",
+              "present": [
+                "E2E_STEP convert-write PASS"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "gui-snapshot": {
+          "level": "gui",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "phase=catalog"
+              ]
+            },
+            {
+              "id": "snapshot",
+              "source": "file",
+              "path": "snapshot.json",
+              "detector": "file_contains",
+              "present": [
+                "\"phase\"",
+                "\"catalog\""
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            }
+          ]
+        },
+        "upload": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "not-applicable",
+              "source": "actual",
+              "present": [
+                "N/A"
+              ]
+            },
+            {
+              "id": "upload-observation",
+              "source": "file",
+              "path": "observations.txt",
+              "detector": "file_contains",
+              "present": [
+                "upload: BLOCKED"
+              ]
+            }
+          ]
+        }
+      }
     }
   }
 }

@@ -12,7 +12,8 @@ phase report START
 if python3 "$ROOT/scripts/e2e/report.py" \
   --dir "$REPORT_DIR" \
   --os "$OS_FAMILY" \
-  --product-ref "${PRODUCT_REF:-}"; then
+  --product-ref "${PRODUCT_REF:-}" \
+  --provenance "${INKBRIDGE_PROVENANCE:-test-build}"; then
   phase report PASS
 else
   phase report FAIL "report renderer failed"

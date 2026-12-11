@@ -20,6 +20,16 @@ def read(path, default=""):
         return default
 
 
+def provenance(dirpath):
+    try:
+        import json
+        with open(os.path.join(dirpath, "results.json"), encoding="utf-8-sig") as f:
+            doc = json.load(f)
+        return doc.get("provenance", "unknown")
+    except (OSError, ValueError, AttributeError):
+        return "unknown"
+
+
 def cases(dirpath):
     """Read only adjudicated verdicts; never present raw suite status as a verdict."""
     try:
@@ -101,6 +111,7 @@ def main():
         "InkBridge E2E report",
         "====================",
         "OS: %s" % os_name,
+        "Provenance: %s" % provenance(d),
         "Verdict: %s" % verdict,
         "",
         "Open index.html in a browser. All screenshots are embedded;",

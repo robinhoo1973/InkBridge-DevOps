@@ -105,7 +105,8 @@ class FullFlowReportTest(unittest.TestCase):
     def run_report(self):
         proc = subprocess.run(
             [sys.executable, os.path.join(HERE, "report.py"),
-             "--dir", self.dir, "--os", "linux", "--product-ref", "test"],
+             "--dir", self.dir, "--os", "linux", "--product-ref", "test",
+             "--provenance", "test-build"],
             text=True, capture_output=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -162,8 +163,12 @@ class FullFlowReportTest(unittest.TestCase):
                 self.assertTrue(spec["assertions"], "%s/%s" % (suite, name))
                 self.assertTrue(any(a.get("source") == "actual" for a in spec["assertions"]),
                                 "%s/%s has no actual assertion" % (suite, name))
-                self.assertTrue(any(a.get("source") == "screenshot" for a in spec["assertions"]),
-                                "%s/%s has no screenshot assertion" % (suite, name))
+                if suite == "product-api":
+                    self.assertTrue(any(a.get("source") in ("file", "screenshot") for a in spec["assertions"]),
+                                    "%s/%s has no file/snapshot evidence" % (suite, name))
+                else:
+                    self.assertTrue(any(a.get("source") == "screenshot" for a in spec["assertions"]),
+                                    "%s/%s has no screenshot assertion" % (suite, name))
                 for assertion in spec["assertions"]:
                     for pattern in assertion.get("present", []) + assertion.get("absent", []):
                         re.compile(pattern)
@@ -260,9 +265,30 @@ class FullFlowReportTest(unittest.TestCase):
         self.assertEqual(self.case(doc, "install")["verdict"], "FAIL")
         self.assertEqual(doc["verdict"], "FAIL")
 
+    def test_validator_rejects_missing_provenance(self):
+        doc = {
+            "suite": "linux-smoke",
+            "verdict": "PASS",
+            "phases": [],
+            "cases": [{
+                "name": "install",
+                "status": "PASS",
+                "verdict": "PASS",
+                "reason": "",
+                "assertions": [{"id": "a", "source": "actual", "ok": True, "detail": "ok"}],
+            }],
+            "screenshots": [],
+        }
+        with open(os.path.join(self.dir, "results.json"), "w", encoding="utf-8") as f:
+            json.dump(doc, f)
+        proc = self.run_validate()
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("provenance", proc.stderr)
+
     def test_validator_rejects_status_only_pass(self):
         doc = {
             "suite": "linux-smoke",
+            "provenance": "test-build",
             "verdict": "PASS",
             "phases": [],
             "cases": [{
@@ -283,6 +309,7 @@ class FullFlowReportTest(unittest.TestCase):
     def test_validator_rejects_mismatched_top_verdict(self):
         doc = {
             "suite": "linux-smoke",
+            "provenance": "test-build",
             "verdict": "PASS",
             "phases": [],
             "cases": [{
@@ -315,6 +342,14 @@ class FullFlowReportTest(unittest.TestCase):
             text=True, capture_output=True,
             env=dict(os.environ, PYTHON=posix_path(sys.executable)),
         )
+        self.assertNotEqual(gate.returncode, 0)
+        self.assertIn("test-build", gate.stderr + gate.stdout)
+        gate = subprocess.run(
+            [bash_exe(), posix_path(os.path.join(HERE, "gate.sh")),
+             "--allow-test-build", posix_path(self.dir)],
+            text=True, capture_output=True,
+            env=dict(os.environ, PYTHON=posix_path(sys.executable)),
+        )
         self.assertEqual(gate.returncode, 0, gate.stderr + gate.stdout)
 
         cases = list(self.cases)
@@ -327,7 +362,8 @@ class FullFlowReportTest(unittest.TestCase):
         )
         self.assertEqual(package.returncode, 0, package.stderr)
         gate = subprocess.run(
-            [bash_exe(), posix_path(os.path.join(HERE, "gate.sh")), posix_path(self.dir)],
+            [bash_exe(), posix_path(os.path.join(HERE, "gate.sh")),
+             "--allow-test-build", posix_path(self.dir)],
             text=True, capture_output=True,
             env=dict(os.environ, PYTHON=posix_path(sys.executable)),
         )

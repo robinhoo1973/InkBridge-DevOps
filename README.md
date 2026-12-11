@@ -46,6 +46,8 @@ TC-001..TC-020 用例执行报告：[reports/test-plan/latest/index.md](reports/
 
 Product e2e API 报告：[reports/product-api/latest/index.md](reports/product-api/latest/index.md)
 
+> 已提交的报告是在结构化 `provenance` 字段之前生成的，只作历史记录，不是 release 证据。下一次 workflow 会用 `provenance: test-build|release` 重新生成；`gate.sh` 默认拒绝 `test-build`，源码构建的 full-flow 报告也按 `test-build` 出具。
+
 运行器：`tests/e2e/runner.py`；计划：`tests/e2e/plan.json`。
 
 ## 触发

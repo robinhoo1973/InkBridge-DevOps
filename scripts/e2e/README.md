@@ -64,14 +64,20 @@ elements are regular expressions evaluated case-insensitively.
   assertion PASS.
 - Missing expected element or present forbidden element -> FAIL.
 - Missing, unreadable, stale, or undecodable evidence -> ERROR; `file_nonempty`
-  also treats an empty file as an error. For `file_contains`, an empty file fails
-  a declared `present[]` element and matches no `absent[]` element.
+  also treats an empty file as an error. Screenshot PNGs must be nonblank for
+  both screenshot detectors. Non-PNG screenshots cannot be checked for
+  blankness: `screenshot_nonblank` rejects them, plain `screenshot` accepts
+  presence only.
+- `file_contains`/actual assertions with no patterns are ERROR (not vacuous
+  PASS). A forbidden element in any declared evidence file fails the case.
 - `SKIP` requires a reason and becomes `SKIPPED`; it is never counted as PASS.
 - A suite `FAIL`/`ERROR` cannot be upgraded by assertions.
 - A case PASS without assertions, an unknown case, or an unknown suite is
   ERROR. Every manifest case must also declare at least one required
   file/log/screenshot assertion; an actual-output-only manifest is rejected.
-- `gate.sh` runs `check_report.sh` and fails unless the top-level verdict is
-  PASS.
+- Reports carry `provenance: release|test-build`; `validate_report.py`
+  requires it. `gate.sh` fails a `test-build` report unless
+  `--allow-test-build` is passed, so source-built lanes cannot be mistaken
+  for release evidence.
 
 No agent, LLM, or visual inspection is used to decide a case.

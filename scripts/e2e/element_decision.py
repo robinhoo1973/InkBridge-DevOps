@@ -29,11 +29,15 @@ def _check_text(assertion, actual):
     """Check required/forbidden elements in an output string."""
     text = actual or ""
     if not text.strip():
-        return FAIL, "actual output is empty"
-    for pattern in assertion.get("present", []):
+        return ERROR, "actual output is empty"
+    patterns = assertion.get("present", [])
+    absent = assertion.get("absent", [])
+    if not patterns and not absent:
+        return ERROR, "assertion declares no output patterns"
+    for pattern in patterns:
         if not _text_has(pattern, text):
             return FAIL, "missing expected output element /%s/" % pattern
-    for pattern in assertion.get("absent", []):
+    for pattern in absent:
         if _text_has(pattern, text):
             return FAIL, "forbidden output element /%s/ present" % pattern
     return PASS, "output elements ok"
@@ -60,7 +64,7 @@ def _check_file(assertion, paths):
         return ERROR, "unknown file detector %r" % detector
     if not paths:
         return ERROR, "evidence file missing for /%s/" % assertion.get("id", "assertion")
-    readable = 0
+    texts = []
     last = "required evidence elements absent"
     for path in paths:
         if not os.path.isfile(path):
@@ -77,17 +81,26 @@ def _check_file(assertion, paths):
         if read_error:
             last = "evidence file unreadable: %s" % read_error
             continue
-        readable += 1
-        missing = [p for p in assertion.get("present", []) if not _text_has(p, text)]
-        forbidden = [p for p in assertion.get("absent", []) if _text_has(p, text)]
-        if missing:
-            last = "missing expected file element /%s/ in %s" % (missing[0], os.path.basename(path))
-        elif forbidden:
-            last = "forbidden file element /%s/ present in %s" % (forbidden[0], os.path.basename(path))
-        else:
-            return PASS, "evidence elements ok in %s" % os.path.basename(path)
-    if readable == 0:
+        texts.append((path, text))
+    if detector == "file_nonempty":
+        return ERROR, last
+    if not texts:
         return ERROR, "evidence file unreadable or missing"
+    patterns = assertion.get("present", [])
+    if not patterns and not assertion.get("absent", []):
+        return ERROR, "file_contains declares no patterns"
+    # A forbidden element anywhere in the evidence fails the case.
+    for path, text in texts:
+        for pattern in assertion.get("absent", []):
+            if _text_has(pattern, text):
+                return FAIL, "forbidden file element /%s/ present in %s" % (
+                    pattern, os.path.basename(path))
+    for path, text in texts:
+        if all(_text_has(pattern, text) for pattern in patterns):
+            return PASS, "evidence elements ok in %s" % os.path.basename(path)
+    missing = [p for p in patterns if not any(_text_has(p, t) for _, t in texts)]
+    if missing:
+        return FAIL, "missing expected file element /%s/ in evidence" % missing[0]
     return FAIL, last
 
 
@@ -153,8 +166,9 @@ def _check_screenshot(assertion, paths, since=None):
             if not valid:
                 continue
             saw_valid = True
-            if detector != "screenshot_nonblank" or nonblank:
+            if nonblank:
                 return PASS, "screenshot elements ok"
+            # A constant image is not evidence regardless of detector name.
             saw_blank = True
         else:
             # Non-PNG evidence cannot be checked for blankness. The strict
