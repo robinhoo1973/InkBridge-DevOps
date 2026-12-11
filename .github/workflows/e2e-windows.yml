@@ -235,6 +235,9 @@ jobs:
       - name: Package report
         if: always()
         run: python3 scripts/e2e/package_report.py --dir report
+      - name: Validate evidence elements
+        if: always()
+        run: scripts/e2e/check_report.sh report
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
@@ -257,8 +260,5 @@ jobs:
         with:
           name: e2e-windows-report
           path: report
-      - name: Validate report package
-        run: scripts/e2e/check_report.sh report
-      - name: Enforce verdict
-        run: |
-          test "$(tr -d '[:space:]' < report/verdict)" = PASS
+      - name: Gate report
+        run: scripts/e2e/gate.sh report

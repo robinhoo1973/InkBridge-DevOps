@@ -85,7 +85,10 @@ if [ -z "$SUITE" ]; then
   esac
 fi
 [ -f "$SUITE" ] || { phase tests FAIL "suite not found"; exit 1; }
-printf '%s\n' "$(basename "$SUITE")" >"$REPORT_DIR/suite.txt"
+suite_id=$(basename "$SUITE")
+suite_id=${suite_id%.sh}
+suite_id=${suite_id%.ps1}
+printf '%s\n' "$suite_id" >"$REPORT_DIR/suite.txt"
 cp "$SUITE" "$PRODUCT/$(basename "$SUITE")"
 
 copy_bundle() {
@@ -162,8 +165,14 @@ suite_rc=${PIPESTATUS[0]:-0}
 
 # Keep the app log even when a GUI case fails.
 case "$OS_FAMILY" in
-  linux|macos) vm_scp_from /tmp/ib-e2e-app.log "$REPORT_DIR/logs/$OS_FAMILY-app.log" >/dev/null 2>&1 || true ;;
-  windows) vm_scp_from 'C:/ib-e2e-app.log' "$REPORT_DIR/logs/$OS_FAMILY-app.log" >/dev/null 2>&1 || true ;;
+  linux|macos)
+    vm_scp_from /tmp/ib-e2e-app.log "$REPORT_DIR/logs/$OS_FAMILY-app.log" >/dev/null 2>&1 || true
+    vm_scp_from /tmp/ib-e2e-install.log "$REPORT_DIR/logs/$OS_FAMILY-install.log" >/dev/null 2>&1 || true
+    ;;
+  windows)
+    vm_scp_from 'C:/ib-e2e-app.log' "$REPORT_DIR/logs/$OS_FAMILY-app.log" >/dev/null 2>&1 || true
+    vm_scp_from 'C:/ib-e2e-install.log' "$REPORT_DIR/logs/$OS_FAMILY-install.log" >/dev/null 2>&1 || true
+    ;;
 esac
 
 seen=0

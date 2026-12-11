@@ -167,6 +167,9 @@ jobs:
       - name: Package report
         if: always()
         run: python3 scripts/e2e/package_report.py --dir "$REPORT_DIR"
+      - name: Validate evidence elements
+        if: always()
+        run: scripts/e2e/check_report.sh "$REPORT_DIR"
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
@@ -184,7 +187,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/e2e-state
-      - name: Validate report package
-        run: scripts/e2e/check_report.sh "$REPORT_DIR"
-      - name: Enforce verdict
-        run: scripts/e2e/gate.sh "$OS_FAMILY"
+      - name: Gate report
+        run: scripts/e2e/gate.sh "$REPORT_DIR"

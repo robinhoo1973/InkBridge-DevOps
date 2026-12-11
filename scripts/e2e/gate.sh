@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# Fail the workflow when the report verdict is not PASS.
+# Validate an adjudicated report and fail unless its verdict is PASS.
 set -euo pipefail
-OS_FAMILY=${1:?usage: gate.sh <linux|windows|macos>}
-source "$(dirname "$0")/../qemu/lib.sh"
-if [ ! -f "$REPORT_DIR/verdict" ]; then
-  echo "missing $REPORT_DIR/verdict" >&2
-  exit 1
-fi
-verdict=$(tr -d '[:space:]' <"$REPORT_DIR/verdict")
-echo "$OS_FAMILY verdict: $verdict"
+arg=${1:?usage: gate.sh <report-dir|linux|windows|macos>}
+here=$(cd "$(dirname "$0")" && pwd)
+case "$arg" in
+  linux|windows|macos)
+    OS_FAMILY=$arg
+    export OS_FAMILY
+    source "$here/../qemu/lib.sh"
+    dir=$REPORT_DIR
+    ;;
+  *)
+    dir=$arg
+    ;;
+esac
+"$here/check_report.sh" "$dir"
+verdict=$(tr -d '[:space:]' <"$dir/verdict")
+echo "$arg verdict: $verdict"
 [ "$verdict" = PASS ]

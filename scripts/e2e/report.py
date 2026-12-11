@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
-"""Render the E2E report from phases.tsv/cases.tsv."""
+"""Render the full-flow E2E report and adjudicate suite evidence.
+
+Suite PASS is only accepted when every declared element assertion passes.
+The suite status can downgrade a case, but it can never upgrade missing or
+forbidden evidence to PASS.  No agent or LLM is involved.
+"""
 import argparse
+import datetime
+import glob
 import html
 import json
 import os
-import glob
-import datetime
+
+from element_decision import (
+    BLOCKED, ERROR, FAIL, PASS, SKIPPED, evaluate_case,
+)
 
 FAIL_STATUSES = {"FAIL", "ERROR", "TIMEOUT", "CANCELLED"}
+STATUS_VALUES = (PASS, FAIL, ERROR, BLOCKED, SKIPPED)
 
 
 def read_tsv(path):
@@ -31,6 +41,174 @@ def read_tsv(path):
     return rows
 
 
+def read_json(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f), ""
+    except (OSError, ValueError) as exc:
+        return None, str(exc)
+
+
+def suite_id(raw):
+    name = os.path.basename((raw or "").strip())
+    for suffix in (".sh", ".bash", ".ps1"):
+        if name.endswith(suffix):
+            name = name[:-len(suffix)]
+    return name
+
+
+def load_manifest(report_dir, suite):
+    """Return (case_specs, error). A suite may ship its own assertions.json."""
+    candidates = [
+        os.path.join(report_dir, "assertions.json"),
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "full-flow-assertions.json"),
+    ]
+    source = ""
+    doc = None
+    for path in candidates:
+        if not os.path.exists(path):
+            continue
+        doc, error = read_json(path)
+        if error:
+            return {}, "invalid assertion manifest %s: %s" % (path, error)
+        source = path
+        break
+    if doc is None:
+        return {}, "no assertion manifest found"
+    if "suites" in doc:
+        entry = (doc.get("suites") or {}).get(suite)
+        if not entry:
+            return {}, "no assertion manifest for suite %r" % suite
+    else:
+        entry = doc
+    if "cases" in entry:
+        entry = entry["cases"]
+    if not isinstance(entry, dict):
+        return {}, "invalid assertion manifest in %s" % source
+    return entry, ""
+
+
+def parse_time(value):
+    text = (value or "").strip()
+    if not text:
+        return None
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        return datetime.datetime.fromisoformat(text).timestamp()
+    except ValueError:
+        return None
+
+
+def make_resolver(report_dir, case_name):
+    root = os.path.abspath(report_dir)
+
+    def resolve(assertion):
+        pattern = assertion.get("path") or ""
+        if not pattern and assertion.get("source") == "screenshot":
+            pattern = "screenshots/%s-*.png" % case_name
+        if not pattern:
+            return []
+        target = os.path.abspath(os.path.join(root, pattern))
+        try:
+            if os.path.commonpath([root, target]) != root:
+                return []
+        except ValueError:
+            return []
+        return sorted(path for path in glob.glob(target) if os.path.isfile(path))
+
+    return resolve
+
+
+def case_record(row, verdict, reason, checks, level=""):
+    return {
+        "time": row.get("time", ""),
+        "name": row.get("name", ""),
+        "status": row.get("status", ""),
+        "detail": row.get("detail", ""),
+        "verdict": verdict,
+        "reason": reason,
+        "level": level,
+        "assertions": checks,
+    }
+
+
+def adjudicate_rows(report_dir, rows, manifest, manifest_error):
+    out = []
+    for row in rows:
+        name = row["name"]
+        spec = manifest.get(name) if isinstance(manifest, dict) else None
+        if not isinstance(spec, dict):
+            spec = None
+        level = spec.get("level", "") if spec else ""
+        proposed = (row.get("status") or "").strip().upper()
+        detail = row.get("detail") or ""
+
+        if proposed in (SKIPPED, "SKIP"):
+            reason = detail.strip()
+            verdict = SKIPPED if reason else ERROR
+            out.append(case_record(row, verdict, reason or "SKIPPED without a reason", [], level))
+            continue
+        if proposed == BLOCKED:
+            reason = detail.strip()
+            verdict = BLOCKED if reason else ERROR
+            out.append(case_record(row, verdict, reason or "BLOCKED without a reason", [], level))
+            continue
+        if proposed in (FAIL, ERROR):
+            # A suite failure is an observed element. Declared assertions may
+            # never overwrite it with PASS.
+            out.append(case_record(row, proposed, detail.strip() or "suite reported %s" % proposed, [], level))
+            continue
+        if proposed != PASS:
+            out.append(case_record(row, ERROR, "unrecognized suite status %r" % proposed, [], level))
+            continue
+        if manifest_error:
+            out.append(case_record(row, ERROR, manifest_error, [], level))
+            continue
+        if spec is None:
+            out.append(case_record(row, ERROR, "no assertion spec for case %r" % name, [], level))
+            continue
+
+        checks, verdict, reason = evaluate_case(
+            spec, detail, make_resolver(report_dir, name), parse_time(row.get("time")))
+        for check in checks:
+            check["evidence"] = [
+                os.path.relpath(path, report_dir) if os.path.isabs(path) else path
+                for path in check.get("evidence", [])
+            ]
+        out.append(case_record(row, verdict, reason, checks, level))
+    return out
+
+
+def aggregate(phase_rows, cases, manifest_error):
+    counts = {value: 0 for value in STATUS_VALUES}
+    for case in cases:
+        counts[case["verdict"]] = counts.get(case["verdict"], 0) + 1
+    failed_phases = [p for p in phase_rows if p["status"] in FAIL_STATUSES]
+    if manifest_error and cases:
+        return ERROR, "assertion manifest error: " + manifest_error, counts
+    if counts[ERROR]:
+        names = [c["name"] for c in cases if c["verdict"] == ERROR]
+        return ERROR, "case error: " + ", ".join(names), counts
+    if failed_phases:
+        return FAIL, "failed phase: " + ", ".join(p["name"] for p in failed_phases), counts
+    if counts[FAIL]:
+        names = [c["name"] for c in cases if c["verdict"] == FAIL]
+        return FAIL, "failed case: " + ", ".join(names), counts
+    if counts[BLOCKED]:
+        names = [c["name"] for c in cases if c["verdict"] == BLOCKED]
+        return BLOCKED, "blocked case: " + ", ".join(names), counts
+    if not cases:
+        return FAIL, "no test cases were recorded", counts
+    if not counts[PASS]:
+        return ERROR, "no executed PASS cases", counts
+    return PASS, "", counts
+
+
+def assertion_rows(case):
+    return case.get("assertions", [])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
@@ -40,33 +218,30 @@ def main():
 
     report_dir = args.dir
     phases = read_tsv(os.path.join(report_dir, "phases.tsv"))
-    cases = read_tsv(os.path.join(report_dir, "cases.tsv"))
+    raw_cases = read_tsv(os.path.join(report_dir, "cases.tsv"))
     shots = sorted(glob.glob(os.path.join(report_dir, "screenshots", "*.png")))
     suite = ""
     suite_path = os.path.join(report_dir, "suite.txt")
     if os.path.exists(suite_path):
-        suite = open(suite_path, encoding="utf-8").read().strip()
+        with open(suite_path, encoding="utf-8", errors="replace") as f:
+            suite = suite_id(f.read().strip())
+    manifest, manifest_error = load_manifest(report_dir, suite)
 
-    failed_phases = [p for p in phases if p["status"] in FAIL_STATUSES]
-    failed_cases = [c for c in cases if c["status"] in FAIL_STATUSES]
-    no_cases = len(cases) == 0
-    verdict = "FAIL" if (failed_phases or failed_cases or no_cases) else "PASS"
-    reason = ""
-    if failed_phases:
-        reason = "failed phase: " + ", ".join(p["name"] for p in failed_phases)
-    elif failed_cases:
-        reason = "failed case: " + ", ".join(c["name"] for c in failed_cases)
-    elif no_cases:
-        reason = "no test cases were recorded"
+    cases = adjudicate_rows(report_dir, raw_cases, manifest, manifest_error)
+    verdict, reason, counts = aggregate(phases, cases, manifest_error)
+    failed_cases = [c for c in cases if c["verdict"] not in (PASS, SKIPPED)]
 
     finished = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     payload = {
+        "version": 2,
         "os": args.os,
         "product_ref": args.product_ref,
+        "release_tag": os.environ.get("INKBRIDGE_TAG", ""),
         "suite": suite,
         "finished": finished,
         "verdict": verdict,
         "reason": reason,
+        "counts": counts,
         "phases": phases,
         "cases": cases,
         "screenshots": [os.path.relpath(p, report_dir) for p in shots],
@@ -85,7 +260,10 @@ def main():
     md.append("- Verdict: **%s**" % verdict)
     if reason:
         md.append("- Reason: %s" % reason)
+    md.append("- Counts: " + ", ".join("%s=%d" % (k, counts.get(k, 0)) for k in STATUS_VALUES))
     md.append("- Product ref: `%s`" % (args.product_ref or "unknown"))
+    if payload["release_tag"]:
+        md.append("- Release tag: `%s`" % payload["release_tag"])
     if suite:
         md.append("- Suite: `%s`" % suite)
     md.append("- Finished: %s" % finished)
@@ -98,12 +276,31 @@ def main():
         md.append("| %s | %s | %s |" % (p["name"], p["status"], p["detail"].replace("|", "\\|")))
     md.append("\n## Cases\n")
     if cases:
-        md.append("| Case | Status | Detail |")
-        md.append("|---|---|---|")
+        md.append("| Case | Verdict | Suite status | Level | Detail |")
+        md.append("|---|---|---|---|---|")
         for c in cases:
-            md.append("| %s | %s | %s |" % (c["name"], c["status"], c["detail"].replace("|", "\\|")))
+            md.append("| %s | %s | %s | %s | %s |" % (
+                c["name"], c["verdict"], c["status"], c.get("level", ""),
+                c["detail"].replace("|", "\\|")))
     else:
         md.append("No cases were recorded.")
+    md.append("\n## Assertions\n")
+    any_assertions = False
+    for c in cases:
+        rows = assertion_rows(c)
+        if not rows:
+            continue
+        any_assertions = True
+        md.append("### %s (%s)\n" % (c["name"], c["verdict"]))
+        md.append("| Assertion | Source | Status | Evidence | Detail |")
+        md.append("|---|---|---|---|---|")
+        for a in rows:
+            evidence = ", ".join(a.get("evidence", []))
+            md.append("| %s | %s | %s | %s | %s |" % (
+                a["id"], a["source"], a["status"], evidence.replace("|", "\\|"),
+                a["detail"].replace("|", "\\|")))
+    if not any_assertions:
+        md.append("No assertions were evaluated.")
     md.append("\n## Screenshots\n")
     if shots:
         for shot in shots:
@@ -112,10 +309,12 @@ def main():
     else:
         md.append("No screenshots were captured.")
     md.append("\n## Failure details\n")
-    failures = failed_phases + failed_cases
-    if failures:
-        for f in failures:
-            md.append("### %s\n\n```\n%s\n```\n" % (f["name"], f["detail"]))
+    if failed_cases:
+        for c in failed_cases:
+            md.append("### %s (%s)\n\n```\n%s\n```\n" % (c["name"], c["verdict"], c["reason"]))
+            for a in c["assertions"]:
+                if not a["ok"]:
+                    md.append("- `%s`: %s\n" % (a["id"], a["detail"]))
     else:
         md.append("No failures recorded.")
     markdown = "\n".join(md) + "\n"
@@ -127,21 +326,34 @@ def main():
     h.append("<!doctype html><html><head><meta charset='utf-8'><title>InkBridge E2E %s</title>" % esc(args.os))
     h.append("<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;line-height:1.45}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}pre{background:#f4f4f4;padding:.75rem;overflow:auto}img{max-width:100%;border:1px solid #ccc}</style></head><body>")
     h.append("<h1>InkBridge E2E report: %s</h1>" % esc(args.os))
-    h.append("<p><strong>Verdict: %s</strong><br>%s<br>Product ref: <code>%s</code><br>%s</p>" % (
-        esc(verdict), esc(reason), esc(args.product_ref), esc(finished)))
+    h.append("<p><strong>Verdict: %s</strong><br>%s<br>Product ref: <code>%s</code><br>Release tag: <code>%s</code><br>%s</p>" % (
+        esc(verdict), esc(reason), esc(args.product_ref),
+        esc(payload["release_tag"]), esc(finished)))
     h.append("<h2>Phases</h2><table><tr><th>Phase</th><th>Status</th><th>Detail</th></tr>")
     for p in phases:
         h.append("<tr><td>%s</td><td>%s</td><td><pre>%s</pre></td></tr>" % (
             esc(p["name"]), esc(p["status"]), esc(p["detail"])))
     h.append("</table><h2>Cases</h2>")
     if cases:
-        h.append("<table><tr><th>Case</th><th>Status</th><th>Detail</th></tr>")
+        h.append("<table><tr><th>Case</th><th>Verdict</th><th>Suite status</th><th>Level</th><th>Detail</th></tr>")
         for c in cases:
-            h.append("<tr><td>%s</td><td>%s</td><td><pre>%s</pre></td></tr>" % (
-                esc(c["name"]), esc(c["status"]), esc(c["detail"])))
+            h.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td><pre>%s</pre></td></tr>" % (
+                esc(c["name"]), esc(c["verdict"]), esc(c["status"]),
+                esc(c.get("level", "")), esc(c["detail"])))
         h.append("</table>")
     else:
         h.append("<p>No cases were recorded.</p>")
+    h.append("<h2>Assertions</h2>")
+    if any_assertions:
+        h.append("<table><tr><th>Case</th><th>Assertion</th><th>Source</th><th>Status</th><th>Evidence</th><th>Detail</th></tr>")
+        for c in cases:
+            for a in assertion_rows(c):
+                h.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+                    esc(c["name"]), esc(a["id"]), esc(a["source"]), esc(a["status"]),
+                    esc(", ".join(a.get("evidence", []))), esc(a["detail"])))
+        h.append("</table>")
+    else:
+        h.append("<p>No assertions were evaluated.</p>")
     h.append("<h2>Screenshots</h2>")
     if shots:
         for shot in shots:
@@ -151,9 +363,13 @@ def main():
     else:
         h.append("<p>No screenshots were captured.</p>")
     h.append("<h2>Failure details</h2>")
-    if failures:
-        for f in failures:
-            h.append("<h3>%s</h3><pre>%s</pre>" % (esc(f["name"]), esc(f["detail"])))
+    if failed_cases:
+        for c in failed_cases:
+            h.append("<h3>%s (%s)</h3><pre>%s</pre>" % (
+                esc(c["name"]), esc(c["verdict"]), esc(c["reason"])))
+            for a in c["assertions"]:
+                if not a["ok"]:
+                    h.append("<p><code>%s</code>: %s</p>" % (esc(a["id"]), esc(a["detail"])))
     else:
         h.append("<p>No failures recorded.</p>")
     h.append("</body></html>")
@@ -167,7 +383,10 @@ def main():
             f.write("- Verdict: **%s**\n" % verdict)
             if reason:
                 f.write("- Reason: %s\n" % reason)
+            f.write("- Counts: " + ", ".join("%s=%d" % (k, counts.get(k, 0)) for k in STATUS_VALUES) + "\n")
             f.write("- Product ref: `%s`\n" % (args.product_ref or "unknown"))
+            if payload["release_tag"]:
+                f.write("- Release tag: `%s`\n" % payload["release_tag"])
             if suite:
                 f.write("- Suite: `%s`\n" % suite)
             f.write("- Report: `report/report.md`, `report/report.html`\n")

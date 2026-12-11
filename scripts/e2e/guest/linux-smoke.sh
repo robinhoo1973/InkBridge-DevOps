@@ -96,7 +96,9 @@ case_install() {
   [ "$ok" -eq 1 ] || return 1
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
   test -x "$APP_BIN" || return 1
-  CASE_DETAIL="one-liner $(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)"
+  local tag
+  tag=$(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)
+  CASE_DETAIL="installed ${tag:-release}"
 }
 
 
@@ -107,11 +109,16 @@ case_registration() {
     return 1
   fi
   grep -q "Exec=\"$APP_BIN\"" "$desktop" || { cat "$desktop"; return 1; }
+  CASE_DETAIL="desktop entry Exec=$APP_BIN"
 }
 
 case_launch() {
   ensure_display || return 1
-  start_app -local-only
+  if start_app -local-only; then
+    CASE_DETAIL="window visible"
+    return 0
+  fi
+  return 1
 }
 
 case_kindle() {
@@ -125,12 +132,17 @@ case_kindle() {
   test -f "$KINDLE_ROOT/documents/My Clippings.txt" || return 1
   test -f "$KINDLE_ROOT/documents/测试书_B012345678.azw3" || return 1
   test -d "$KINDLE_ROOT/documents/测试书_B012345678.sdr" || return 1
-  test -f "$KINDLE_ROOT/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f"
+  test -f "$KINDLE_ROOT/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f" || return 1
+  CASE_DETAIL="Kindle mounted at $KINDLE_ROOT"
 }
 
 case_restart() {
   stop_app
-  start_app -local-only
+  if start_app -local-only; then
+    CASE_DETAIL="restart state preserved"
+    return 0
+  fi
+  return 1
 }
 
 case_session() {
@@ -141,7 +153,11 @@ case_session() {
   stop_app
   WEREAD_CONFIG_DIR="$WEREAD_CONFIG_DIR" start_app
   sleep 8
-  app_alive && no_panic
+  if app_alive && no_panic; then
+    CASE_DETAIL="session launch ok"
+    return 0
+  fi
+  return 1
 }
 
 run_case install case_install

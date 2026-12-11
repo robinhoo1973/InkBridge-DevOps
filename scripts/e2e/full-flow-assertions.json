@@ -1,0 +1,818 @@
+{
+  "version": 1,
+  "suites": {
+    "linux-smoke": {
+      "cases": {
+        "install": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "\\binstalled\\b"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "install-linux-install.log",
+              "source": "file",
+              "path": "logs/linux-install.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ],
+              "present": [
+                "inkbridge"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/linux-install-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "registration": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "desktop entry"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/linux-registration-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "launch": {
+          "level": "gui",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "window visible"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "launch-linux-app.log",
+              "source": "file",
+              "path": "logs/linux-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/linux-launch-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "kindle": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "Kindle mounted at"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/linux-kindle-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "restart": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "restart state preserved"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "restart-linux-app.log",
+              "source": "file",
+              "path": "logs/linux-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/linux-restart-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "session": {
+          "level": "live",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "session launch ok"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "session-linux-app.log",
+              "source": "file",
+              "path": "logs/linux-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/linux-session-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        }
+      }
+    },
+    "windows-smoke": {
+      "cases": {
+        "desktop": {
+          "level": "gui",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "desktop interactive"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/desktop-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "install": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "\\binstalled\\b"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "install-windows-install.log",
+              "source": "file",
+              "path": "logs/windows-install.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ],
+              "present": [
+                "inkbridge"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/install-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "registration": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "desktop entry"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/registration-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "launch": {
+          "level": "gui",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "window visible"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "launch-windows-app.log",
+              "source": "file",
+              "path": "logs/windows-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/launch-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "kindle": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "Kindle mounted at"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/kindle-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "fixture": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "clippings=\\d+"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/fixture-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "write": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "write-probe verified"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/write-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "restart": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "restart state preserved"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "restart-windows-app.log",
+              "source": "file",
+              "path": "logs/windows-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/restart-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "session": {
+          "level": "live",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "session launch ok"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "session-windows-app.log",
+              "source": "file",
+              "path": "logs/windows-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/session-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        }
+      }
+    },
+    "macos-smoke": {
+      "cases": {
+        "desktop": {
+          "level": "gui",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "desktop active"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/desktop-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "install": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "\\binstalled\\b"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "install-macos-install.log",
+              "source": "file",
+              "path": "logs/macos-install.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ],
+              "present": [
+                "inkbridge"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/install-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "registration": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "desktop entry"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/registration-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "launch": {
+          "level": "gui",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "window visible"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "launch-macos-app.log",
+              "source": "file",
+              "path": "logs/macos-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/launch-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "kindle": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "Kindle mounted at"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/kindle-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "fixture": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "clippings=\\d+"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/fixture-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "write": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "write-probe verified"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/write-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "restart": {
+          "level": "service",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "restart state preserved"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "restart-macos-app.log",
+              "source": "file",
+              "path": "logs/macos-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/restart-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        },
+        "session": {
+          "level": "live",
+          "assertions": [
+            {
+              "id": "actual-output",
+              "source": "actual",
+              "present": [
+                "session launch ok"
+              ],
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception"
+              ]
+            },
+            {
+              "id": "session-macos-app.log",
+              "source": "file",
+              "path": "logs/macos-app.log",
+              "detector": "file_contains",
+              "absent": [
+                "panic",
+                "fatal error",
+                "SIGSEGV",
+                "traceback",
+                "Exception",
+                "(?:access_token|refresh_token|authorization|cookie)\\s*[:=]\\s*[A-Za-z0-9+/=_-]{16,}"
+              ]
+            },
+            {
+              "id": "screenshot",
+              "source": "screenshot",
+              "path": "screenshots/session-PASS*.png",
+              "detector": "screenshot_nonblank",
+              "fresh": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

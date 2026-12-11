@@ -154,11 +154,15 @@ function Case-Install {
         if (Test-Path $onlineBin) { $ok = $true; break }
         Start-Sleep -Seconds ($attempt * 5)
     }
+    if (Test-Path "C:\ib-e2e-install.log") {
+        Copy-Item -LiteralPath "C:\ib-e2e-install.log" -Destination (Join-Path $ReportDir "logs\windows-install.log") -Force -ErrorAction SilentlyContinue
+    }
     if (-not $ok) {
         if (-not $script:CaseDetail) { $script:CaseDetail = "official installer did not create $onlineBin" }
         return
     }
     $script:AppBin = $onlineBin
+    $script:CaseDetail = ""
     if ($env:MESA_DIR -and (Test-Path $env:MESA_DIR)) {
         Copy-Item -Path (Join-Path $env:MESA_DIR "*.dll") -Destination (Split-Path $onlineBin) -Force
     }
@@ -166,9 +170,10 @@ function Case-Install {
     if (Test-Path $info) {
         try {
             $v = Get-Content -Raw -LiteralPath $info | ConvertFrom-Json
-            $script:CaseDetail = "official install $($v.version)"
+            $script:CaseDetail = "installed $($v.version)"
         } catch {}
     }
+    if (-not $script:CaseDetail) { $script:CaseDetail = "installed inkbridge" }
     $script:CaseResult = $true
 }
 
@@ -186,6 +191,8 @@ function Case-Desktop {
         $script:CaseDetail = "CopyFromScreen failed"
         return
     }
+    Remove-Item -LiteralPath (Join-Path $ReportDir "screenshots\desktop-probe.png") -Force -ErrorAction SilentlyContinue
+    $script:CaseDetail = "desktop interactive"
     $script:CaseResult = $true
 }
 
@@ -198,7 +205,11 @@ function Case-Registration {
 
 function Case-Launch {
     $script:CaseResult = ((Start-App $false) -and (No-Panic))
-    if (-not $script:CaseResult) { $script:CaseDetail = "window did not appear; see $ErrLog" }
+    if ($script:CaseResult) {
+        $script:CaseDetail = "window visible"
+    } else {
+        $script:CaseDetail = "window did not appear; see $ErrLog"
+    }
 }
 
 function Get-KindleVolume {
@@ -219,6 +230,7 @@ function Case-Kindle {
     if (-not (Test-Path "$root\documents\测试书_B012345678.sdr\测试书_B012345678.azw3f")) { return }
     $p = Get-AppProcess
     if (-not $p) { $script:CaseDetail = "app is not running"; return }
+    $script:CaseDetail = "Kindle mounted at $root"
     $script:CaseResult = $true
 }
 
@@ -247,6 +259,7 @@ function Case-Write {
         $read = Get-Content -LiteralPath $probe -Raw -ErrorAction Stop
         Remove-Item -LiteralPath $probe -Force -ErrorAction Stop
         $script:CaseResult = ($read.Trim() -eq "write-probe")
+        if ($script:CaseResult) { $script:CaseDetail = "write-probe verified" }
     } catch {
         $script:CaseDetail = $_.Exception.Message
     }
@@ -255,7 +268,11 @@ function Case-Write {
 function Case-Restart {
     $hasState = [bool](Get-ChildItem -LiteralPath $State -Recurse -File -ErrorAction SilentlyContinue | Select-Object -First 1)
     $script:CaseResult = ((Start-App $false $true) -and (No-Panic) -and $hasState)
-    if (-not $script:CaseResult) { $script:CaseDetail = "restart or state persistence failed" }
+    if ($script:CaseResult) {
+        $script:CaseDetail = "restart state preserved"
+    } else {
+        $script:CaseDetail = "restart or state persistence failed"
+    }
 }
 
 function Case-Session {
@@ -264,7 +281,11 @@ function Case-Session {
         $script:CaseResult = 2; $script:CaseDetail = "WEREAD_CREDENTIALS_B64 not configured"; return
     }
     $script:CaseResult = ((Start-App $true) -and (No-Panic))
-    if (-not $script:CaseResult) { $script:CaseDetail = "session launch failed" }
+    if ($script:CaseResult) {
+        $script:CaseDetail = "session launch ok"
+    } else {
+        $script:CaseDetail = "session launch failed"
+    }
 }
 
 Phase "desktop" "START"

@@ -84,3 +84,11 @@ It must run every case and exit non-zero on any required failure.
 - Each case links to a screenshot and, where relevant, the guest app log.
 - Online cases use `WEREAD_CREDENTIALS_B64`; missing fixture is a hard failure
   when `online=true`.
+- A full-flow report is fail-closed: `suite.txt` must name a suite in
+  [`scripts/e2e/full-flow-assertions.json`](../scripts/e2e/full-flow-assertions.json),
+  or the raw report must provide `assertions.json`. Each declared case needs
+  `present[]`/`absent[]` elements and matching evidence. Missing evidence is
+  `ERROR`; a missing expected or present forbidden element is `FAIL`.
+- The suite's `PASS` is an observation, not the verdict. A suite `FAIL`/`ERROR`
+  can only downgrade; it is never upgraded. `scripts/e2e/gate.sh` rejects any
+  top-level verdict other than `PASS`.

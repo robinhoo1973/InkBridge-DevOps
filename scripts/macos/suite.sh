@@ -112,6 +112,7 @@ case_desktop() {
   pgrep -x WindowServer >/dev/null 2>&1 || return 1
   screencapture -x "$REPORT_DIR/screenshots/.desktop-check.png" >/dev/null 2>&1 || return 1
   rm -f "$REPORT_DIR/screenshots/.desktop-check.png"
+  CASE_DETAIL="desktop active"
 }
 
 case_install() {
@@ -140,6 +141,9 @@ case_install() {
     return 1
   fi
   cp -f /tmp/ib-e2e-install.log "$REPORT_DIR/logs/macos-install.log" 2>/dev/null || true
+  local rel_tag
+  rel_tag=$(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)
+  CASE_DETAIL="installed ${rel_tag:-release}"
   # GitHub's macOS VM has no accelerated GL context. The released binary
   # hard-codes NSOpenGLPFAAccelerated; the locally built binary is the same
   # source with that attribute removed. Validate the installer, then run the
@@ -147,9 +151,7 @@ case_install() {
   if [ -n "$BUILD_BIN" ] && [ -f "$BUILD_BIN" ]; then
     cp -f "$BUILD_BIN" "$APP_BIN"
     chmod +x "$APP_BIN"
-    local rel_tag
-    rel_tag=$(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)
-    CASE_DETAIL="one-liner ${rel_tag:-release}; patched OpenGL build"
+    CASE_DETAIL="$CASE_DETAIL; patched OpenGL build"
   fi
 }
 
@@ -163,7 +165,11 @@ case_registration() {
 
 case_launch() {
   create_bundle
-  start_app false && no_panic
+  if start_app false && no_panic; then
+    CASE_DETAIL="window visible"
+    return 0
+  fi
+  return 1
 }
 
 case_kindle() {
@@ -174,7 +180,8 @@ case_kindle() {
   [ -f "$KINDLE_ROOT/documents/测试书_B012345678.azw3" ] || return 1
   [ -d "$KINDLE_ROOT/documents/测试书_B012345678.sdr" ] || return 1
   [ -f "$KINDLE_ROOT/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f" ] || return 1
-  pgrep -f "$app_pattern" >/dev/null 2>&1
+  pgrep -f "$app_pattern" >/dev/null 2>&1 || return 1
+  CASE_DETAIL="Kindle mounted at $KINDLE_ROOT"
 }
 
 case_fixture() {
@@ -185,6 +192,7 @@ case_fixture() {
   grep -q '自动化测试' "$clip" || return 1
   [ -s "$krds" ] || return 1
   [ -d "$KINDLE_ROOT/documents/测试书_B012345678.sdr" ] || return 1
+  CASE_DETAIL="clippings=$(wc -l <"$clip") sdr=True krds=True"
 }
 
 case_write() {
@@ -194,20 +202,29 @@ case_write() {
   printf 'write-probe' >"$probe" || return 1
   [ "$(cat "$probe")" = "write-probe" ] || return 1
   rm -f "$probe"
+  CASE_DETAIL="write-probe verified"
 }
 
 case_restart() {
   local has_state=false
   [ -n "$(find "$STATE" -type f 2>/dev/null | head -n 1)" ] && has_state=true
   stop_app
-  start_app false true && no_panic && [ "$has_state" = "true" ]
+  if start_app false true && no_panic && [ "$has_state" = "true" ]; then
+    CASE_DETAIL="restart state preserved"
+    return 0
+  fi
+  return 1
 }
 
 case_session() {
   [ "$ONLINE" = "true" ] || return 2
   [ -n "$WEREAD_CONFIG_DIR" ] && [ -f "$WEREAD_CONFIG_DIR/credentials.json" ] || return 2
   create_bundle
-  start_app true && no_panic
+  if start_app true && no_panic; then
+    CASE_DETAIL="session launch ok"
+    return 0
+  fi
+  return 1
 }
 
 cleanup() {

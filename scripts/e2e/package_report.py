@@ -21,6 +21,22 @@ def read(path, default=""):
 
 
 def cases(dirpath):
+    """Prefer adjudicated case verdicts from results.json over suite status."""
+    try:
+        import json
+        with open(os.path.join(dirpath, "results.json"), encoding="utf-8") as f:
+            doc = json.load(f)
+        rows = []
+        for case in doc.get("cases", []):
+            rows.append((
+                case.get("name", ""),
+                case.get("verdict") or case.get("status", ""),
+                case.get("reason") or case.get("detail", ""),
+            ))
+        if rows:
+            return rows
+    except (OSError, ValueError):
+        pass
     rows = []
     path = os.path.join(dirpath, "cases.tsv")
     for line in read(path).splitlines():
