@@ -7,15 +7,17 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T01:12:47Z",
-  "duration_ms": 0,
+  "execution_time": "2026-12-11T01:28:57Z",
+  "duration_ms": 46,
   "result": "BLOCKED",
   "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
   "actual": "KINDLE_ROOT unset",
   "failure_reason": "Kindle fixture is not mounted in this run",
   "evidence": [
-    "plan/20261211T011246/TC-006",
-    "plan/20261211T011246/environment.txt"
+    "plan/20261211T012856/TC-006.png",
+    "plan/20261211T012856/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T012856/TC-006",
+    "plan/20261211T012856/environment.txt"
   ],
   "suggested_fix": "Create/mount the FAT32 Kindle fixture or pass --kindle-root."
 }

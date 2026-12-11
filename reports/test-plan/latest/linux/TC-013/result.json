@@ -7,12 +7,17 @@
   "depends": [
     "TC-012"
   ],
-  "execution_time": "2026-12-11T01:12:47Z",
-  "duration_ms": 0,
+  "execution_time": "2026-12-11T01:28:57Z",
+  "duration_ms": 47,
   "result": "BLOCKED",
   "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
   "actual": "case not executed",
   "failure_reason": "dependency TC-012 did not PASS",
-  "evidence": [],
+  "evidence": [
+    "plan/20261211T012856/TC-013.png",
+    "plan/20261211T012856/home/.local/share/InkBridge/inkbridge",
+    "plan/20261211T012856/TC-013",
+    "plan/20261211T012856/environment.txt"
+  ],
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }
