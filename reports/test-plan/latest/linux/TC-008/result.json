@@ -8,16 +8,16 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T10:30:52Z",
-  "duration_ms": 2387,
+  "execution_time": "2026-12-11T12:09:41Z",
+  "duration_ms": 2335,
   "result": "PASS",
   "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
   "actual": "cloud entry opened a URL via the shim (widget:cloud_chip; coordinate-fallback:cloud-login)",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/browser-args.log",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/TC-008-cloud-entry.png",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/TC-008.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/browser-args.log",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-008-cloud-entry.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-008.png"
   ],
   "assertions": [
     {

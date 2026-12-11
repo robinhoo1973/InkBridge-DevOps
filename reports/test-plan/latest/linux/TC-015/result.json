@@ -9,15 +9,15 @@
     "TC-004",
     "TC-006"
   ],
-  "execution_time": "2026-12-11T10:31:34Z",
-  "duration_ms": 16097,
+  "execution_time": "2026-12-11T12:10:09Z",
+  "duration_ms": 16253,
   "result": "BLOCKED",
   "expected": "笔记/划线数量、内容、章节、位置一致；无重复",
   "actual": "sync job was not started or confirmed",
   "failure_reason": "notes/confirm_yes widget or jobs_busy state missing",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/TC-015-initial-sync.png",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/TC-015.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-015-initial-sync.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-015.png"
   ],
   "assertions": [],
   "provenance": "test-build",

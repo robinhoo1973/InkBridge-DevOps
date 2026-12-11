@@ -6,20 +6,19 @@
   "automation": "GUI-AUTO",
   "level": "gui",
   "depends": [
-    "TC-001",
-    "TC-009"
+    "TC-001"
   ],
-  "execution_time": "2026-12-11T10:33:05Z",
-  "duration_ms": 397,
+  "execution_time": "2026-12-11T12:11:49Z",
+  "duration_ms": 330,
   "result": "BLOCKED",
   "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
   "actual": "case not executed",
-  "failure_reason": "dependency TC-009 did not PASS",
+  "failure_reason": "catalog is empty; hover needs a live account and a deterministic grid",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T102833\\TC-011.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-011.png"
   ],
   "assertions": [],
   "provenance": "release",
   "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "suggested_fix": "Configure WEREAD_CREDENTIALS_B64 and a fixed test account."
 }

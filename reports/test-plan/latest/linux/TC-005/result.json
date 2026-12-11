@@ -8,16 +8,16 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-11T10:30:48Z",
-  "duration_ms": 19260,
+  "execution_time": "2026-12-11T12:09:37Z",
+  "duration_ms": 3983,
   "result": "PASS",
   "expected": "重置清除登录态；二维码重现；再次注入可登录",
   "actual": "logout cleared credentials and reopened login (widget:account_logout,confirm_yes)",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/e2e-snapshot-4314ad6d5466.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/TC-005-logout.png",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/TC-005.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/e2e-snapshot-7ed6275cb7d1.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-005-logout.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-005.png"
   ],
   "assertions": [
     {

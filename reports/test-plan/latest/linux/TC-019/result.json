@@ -4,21 +4,37 @@
   "phase": 9,
   "priority": "P0",
   "automation": "ACCOUNT",
-  "level": "live",
+  "level": "service",
   "depends": [
-    "TC-015"
+    "TC-004"
   ],
-  "execution_time": "2026-12-11T10:31:35Z",
-  "duration_ms": 49,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-11T12:10:43Z",
+  "duration_ms": 12416,
+  "result": "PASS",
   "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-015 did not PASS",
+  "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
+  "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T103017/TC-019.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-019-live.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-019.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+  "suggested_fix": ""
 }
