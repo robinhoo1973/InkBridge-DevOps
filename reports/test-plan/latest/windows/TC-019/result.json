@@ -8,14 +8,14 @@
   "depends": [
     "TC-015"
   ],
-  "execution_time": "2026-12-11T09:54:23Z",
-  "duration_ms": 283,
+  "execution_time": "2026-12-11T10:33:08Z",
+  "duration_ms": 490,
   "result": "BLOCKED",
   "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
   "actual": "case not executed",
   "failure_reason": "dependency TC-015 did not PASS",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T094958\\TC-019.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T102833\\TC-019.png"
   ],
   "assertions": [],
   "provenance": "release",

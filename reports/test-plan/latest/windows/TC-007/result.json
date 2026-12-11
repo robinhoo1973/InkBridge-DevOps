@@ -8,15 +8,15 @@
   "depends": [
     "TC-006"
   ],
-  "execution_time": "2026-12-11T09:52:19Z",
-  "duration_ms": 60438,
+  "execution_time": "2026-12-11T10:31:03Z",
+  "duration_ms": 60535,
   "result": "BLOCKED",
   "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
   "actual": "main window not created",
   "failure_reason": "hosted runner has no usable OpenGL context",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T094958\\gui-app.log",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T094958\\TC-007.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T102833\\gui-app.log",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T102833\\TC-007.png"
   ],
   "assertions": [],
   "provenance": "release",

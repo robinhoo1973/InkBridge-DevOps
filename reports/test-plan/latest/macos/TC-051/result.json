@@ -1,0 +1,24 @@
+{
+  "test_id": "TC-051",
+  "test_name": "阅读进度写回（不可逆）",
+  "phase": 9,
+  "priority": "P0",
+  "automation": "ACCOUNT",
+  "level": "live",
+  "depends": [
+    "TC-004"
+  ],
+  "execution_time": "2026-12-11T10:28:51Z",
+  "duration_ms": 144,
+  "result": "BLOCKED",
+  "expected": "Kindle 位置映射到正确章节；确认后只写一次；回读一致；失败不重试；本地无变化时不写。",
+  "actual": "case not executed",
+  "failure_reason": "dependency TC-004 did not PASS",
+  "evidence": [
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T102838/TC-051.png"
+  ],
+  "assertions": [],
+  "provenance": "release",
+  "source_binary": "",
+  "suggested_fix": "Fix the dependency first, then rerun this case."
+}
