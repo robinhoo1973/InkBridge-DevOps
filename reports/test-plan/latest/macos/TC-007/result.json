@@ -8,15 +8,15 @@
   "depends": [
     "TC-006"
   ],
-  "execution_time": "2026-12-11T08:34:48Z",
-  "duration_ms": 1060,
+  "execution_time": "2026-12-11T09:50:32Z",
+  "duration_ms": 764,
   "result": "BLOCKED",
   "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
   "actual": "main window not created",
   "failure_reason": "app exited before exposing a window; hosted GUI/OpenGL may be unavailable",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/gui-app.log",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/TC-007.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095027/gui-app.log",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095027/TC-007.png"
   ],
   "assertions": [],
   "provenance": "release",

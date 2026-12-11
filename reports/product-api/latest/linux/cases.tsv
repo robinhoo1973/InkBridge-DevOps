@@ -1,9 +1,9 @@
-2026-12-11T08:36:40Z	convert-write	PASS	azw3 written to Kindle shelf
-2026-12-11T08:36:40Z	download	PASS	annotated EPUB built
-2026-12-11T08:36:40Z	notes-idempotent	PASS	keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6
-2026-12-11T08:36:40Z	notes-mutation	PASS	mutation observed
-2026-12-11T08:36:40Z	notes-pull	PASS	annotations=2 cached=2
-2026-12-11T08:36:40Z	notes-tombstone	PASS	tombstone held
-2026-12-11T08:36:40Z	smoke	PASS	service harness ready at /tmp/inkbridge-e2e-2540045291
-2026-12-11T08:36:40Z	upload	SKIP	N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account
-2026-12-11T08:36:40Z	gui-snapshot	PASS	phase=catalog widgets=27
+2026-12-11T09:52:10Z	convert-write	PASS	azw3 written to Kindle shelf
+2026-12-11T09:52:10Z	download	PASS	annotated EPUB built
+2026-12-11T09:52:10Z	notes-idempotent	PASS	keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6
+2026-12-11T09:52:10Z	notes-mutation	PASS	mutation observed
+2026-12-11T09:52:10Z	notes-pull	PASS	annotations=2 cached=2
+2026-12-11T09:52:10Z	notes-tombstone	PASS	tombstone held
+2026-12-11T09:52:10Z	smoke	PASS	service harness ready at /tmp/inkbridge-e2e-2164585447
+2026-12-11T09:52:10Z	upload	SKIP	N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account
+2026-12-11T09:52:10Z	gui-snapshot	PASS	phase=catalog widgets=28

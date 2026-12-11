@@ -8,8 +8,8 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T08:35:53Z",
-  "duration_ms": 265,
+  "execution_time": "2026-12-11T09:51:19Z",
+  "duration_ms": 253,
   "result": "PASS",
   "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
   "actual": "Kindle mounted at E:\\ with fixture",
@@ -18,7 +18,7 @@
     "E:\\documents\\My Clippings.txt",
     "E:\\documents\\测试书_B012345678.azw3",
     "E:\\documents\\测试书_B012345678.sdr\\测试书_B012345678.azw3f",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T083434\\TC-006.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T094958\\TC-006.png"
   ],
   "assertions": [
     {

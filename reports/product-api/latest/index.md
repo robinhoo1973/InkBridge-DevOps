@@ -1,7 +1,7 @@
 # InkBridge product e2e API 报告
 
-- 生成时间：2026-12-11T08:40:55Z
-- CI run: [48745918952](https://github.com/robinhoo1973/InkBridge-DevOps/actions/runs/48745918952)
+- 生成时间：2026-12-11T09:56:59Z
+- CI run: [48757686769](https://github.com/robinhoo1973/InkBridge-DevOps/actions/runs/48757686769)
 - 服务 harness 与 GUI snapshot 均为编译期 `e2e` 构建，不出现在 release。
 - `upload` 无可用注入 seam，按 N/A/SKIPPED 记录，绝不 PASS。
 

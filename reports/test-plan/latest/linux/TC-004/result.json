@@ -8,17 +8,42 @@
   "depends": [
     "TC-003"
   ],
-  "execution_time": "2026-12-11T08:36:50Z",
-  "duration_ms": 59,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-11T09:52:12Z",
+  "duration_ms": 3956,
+  "result": "PASS",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
-  "actual": "case not executed",
-  "failure_reason": "WEREAD_CREDENTIALS_B64 is not configured",
+  "actual": "credentials loaded; catalog books=36",
+  "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-004.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/TC-004-session.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/state/state.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/home/.config/weread/credentials.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/TC-004.png"
   ],
-  "assertions": [],
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
   "provenance": "test-build",
   "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
-  "suggested_fix": "Configure a dedicated WeRead test account secret."
+  "suggested_fix": ""
 }

@@ -9,14 +9,14 @@
     "TC-004",
     "TC-006"
   ],
-  "execution_time": "2026-12-11T08:38:56Z",
-  "duration_ms": 268,
+  "execution_time": "2026-12-11T09:54:21Z",
+  "duration_ms": 279,
   "result": "BLOCKED",
   "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
   "actual": "case not executed",
   "failure_reason": "dependency TC-004 did not PASS",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T083434\\TC-014.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T094958\\TC-014.png"
   ],
   "assertions": [],
   "provenance": "release",

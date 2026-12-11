@@ -9,17 +9,18 @@
     "TC-004",
     "TC-006"
   ],
-  "execution_time": "2026-12-11T08:37:05Z",
-  "duration_ms": 59,
+  "execution_time": "2026-12-11T09:54:48Z",
+  "duration_ms": 136581,
   "result": "BLOCKED",
   "expected": "笔记/划线数量、内容、章节、位置一致；无重复",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-004 did not PASS",
+  "actual": "no annotation/tombstone change observed",
+  "failure_reason": "before={'annotations': 0, 'tombstones': 0, 'books': 0} after={'annotations': 0, 'tombstones': 0, 'books': 0} (widget:notes); no reversible mutation fixture is configured",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-015.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/TC-015-initial-sync.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/TC-015.png"
   ],
   "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "provenance": "test-build",
+  "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+  "suggested_fix": "Provide a dedicated reversible account/book fixture or a mutation test hook."
 }

@@ -1,9 +1,9 @@
-2026-12-11T08:34:08Z	convert-write	PASS	azw3 written to Kindle shelf
-2026-12-11T08:34:08Z	download	PASS	annotated EPUB built
-2026-12-11T08:34:08Z	notes-idempotent	PASS	keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6
-2026-12-11T08:34:08Z	notes-mutation	PASS	mutation observed
-2026-12-11T08:34:08Z	notes-pull	PASS	annotations=2 cached=2
-2026-12-11T08:34:08Z	notes-tombstone	PASS	tombstone held
-2026-12-11T08:34:08Z	smoke	PASS	service harness ready at /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/inkbridge-e2e-2712219286
-2026-12-11T08:34:08Z	upload	SKIP	N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account
-2026-12-11T08:34:08Z	gui-snapshot	SKIP	GUI observer disabled
+2026-12-11T09:49:55Z	convert-write	PASS	azw3 written to Kindle shelf
+2026-12-11T09:49:55Z	download	PASS	annotated EPUB built
+2026-12-11T09:49:55Z	notes-idempotent	PASS	keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6
+2026-12-11T09:49:55Z	notes-mutation	PASS	mutation observed
+2026-12-11T09:49:55Z	notes-pull	PASS	annotations=2 cached=2
+2026-12-11T09:49:55Z	notes-tombstone	PASS	tombstone held
+2026-12-11T09:49:55Z	smoke	PASS	service harness ready at /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/inkbridge-e2e-447312228
+2026-12-11T09:49:55Z	upload	SKIP	N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account
+2026-12-11T09:49:55Z	gui-snapshot	SKIP	GUI observer disabled

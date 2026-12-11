@@ -8,15 +8,15 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T08:36:45Z",
-  "duration_ms": 58,
+  "execution_time": "2026-12-11T09:52:02Z",
+  "duration_ms": 44,
   "result": "PASS",
   "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
-  "actual": "desktop entry: /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/home/.local/share/applications/inkbridge.desktop",
+  "actual": "desktop entry: /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/home/.local/share/applications/inkbridge.desktop",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/home/.local/share/applications/inkbridge.desktop",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-002.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/home/.local/share/applications/inkbridge.desktop",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/TC-002.png"
   ],
   "assertions": [
     {

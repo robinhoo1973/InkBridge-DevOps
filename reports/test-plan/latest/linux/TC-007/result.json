@@ -8,17 +8,17 @@
   "depends": [
     "TC-006"
   ],
-  "execution_time": "2026-12-11T08:36:52Z",
-  "duration_ms": 1403,
+  "execution_time": "2026-12-11T09:52:18Z",
+  "duration_ms": 1351,
   "result": "PASS",
   "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
   "actual": "Kindle panel opened for /home/runner/work/_temp/kindle-mnt",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-9cc452f75825.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-007-e2e-detail.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/e2e-snapshot-988bde7a19f5.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/TC-007-e2e-detail.png",
     "/home/runner/work/_temp/kindle-mnt",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-007.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T095200/TC-007.png"
   ],
   "assertions": [
     {

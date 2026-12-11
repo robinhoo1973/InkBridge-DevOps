@@ -1,12 +1,12 @@
-time=2026-12-11T08:34:34Z
+time=2026-12-11T09:49:58Z
 platform=Windows
 release=2025Server
 machine=AMD64
 python=3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]
 cwd=D:\a\InkBridge-DevOps\InkBridge-DevOps
-home=D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261211T083434\home
+home=D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261211T094958\home
 kindle_root=E:\
-WEREAD_CREDENTIALS_B64=unset
+WEREAD_CREDENTIALS_B64=set
 git=C:\Program Files\Git\ucrt64\bin\git.EXE
 go=C:\hostedtoolcache\windows\go\1.26.11\x64\bin\go.EXE
 curl=C:\Program Files\Git\ucrt64\bin\curl.EXE
