@@ -350,7 +350,9 @@ def tc009(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install pygetwindow and run in a desktop session.")
-    win = gui.start(local_only=True)
+    state = env.run_dir / ("state-%s" % case["id"].lower())
+    state.mkdir(parents=True, exist_ok=True)
+    win = gui.start(local_only=True, state_dir=state)
     if not win:
         return _no_window(case, env, gui)
     _dismiss_guide(gui)
@@ -408,7 +410,9 @@ def tc010(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install pygetwindow and run in a desktop session.")
-    win = gui.start(local_only=True)
+    state = env.run_dir / ("state-%s" % case["id"].lower())
+    state.mkdir(parents=True, exist_ok=True)
+    win = gui.start(local_only=True, state_dir=state)
     if not win:
         return _no_window(case, env, gui)
     _dismiss_guide(gui)

@@ -55,7 +55,7 @@ class GUI:
         # overwrite an earlier case's evidence or be mistaken for it.
         self.snapshot_path = Path(env.run_dir) / ("e2e-snapshot-%s.json" % uuid.uuid4().hex[:12])
 
-    def start(self, local_only=True, env_extra=None, title="Kindle", root=None):
+    def start(self, local_only=True, env_extra=None, title="Kindle", root=None, state_dir=None):
         if self.proc and self.proc.poll() is None:
             return self.window
         if self.e2e and title == "Kindle":
@@ -67,7 +67,8 @@ class GUI:
             return None
         argv = [str(binary)]
         argv += ["-local-only"] if local_only else []
-        argv += ["-state-dir", str(self.env.run_dir / "state")]
+        state = Path(state_dir) if state_dir else (self.env.run_dir / "state")
+        argv += ["-state-dir", str(state)]
         effective_root = self.env.kindle_root if root is None else root
         if effective_root:
             argv += ["-root", str(effective_root)]
