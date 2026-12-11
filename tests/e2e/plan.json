@@ -707,6 +707,42 @@
         }
       ],
       "level": "live"
+    },
+    {
+      "id": "TC-051",
+      "name": "阅读进度写回（不可逆）",
+      "phase": 9,
+      "priority": "P0",
+      "level": "live",
+      "automation": "ACCOUNT",
+      "depends": [
+        "TC-004"
+      ],
+      "expected": "Kindle 位置映射到正确章节；确认后只写一次；回读一致；失败不重试；本地无变化时不写。",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "present": [
+            "progress"
+          ],
+          "absent": [
+            "panic",
+            "traceback",
+            "Exception"
+          ]
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "detector": "file_nonempty"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "detector": "screenshot"
+        }
+      ]
     }
   ]
 }

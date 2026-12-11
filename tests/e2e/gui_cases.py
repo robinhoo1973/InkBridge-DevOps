@@ -657,6 +657,7 @@ def _db_counts(env):
     if not db:
         return None
     try:
+        import hashlib
         import sqlite3
         conn = sqlite3.connect(str(db))
         def one(sql):
@@ -664,10 +665,32 @@ def _db_counts(env):
                 return conn.execute(sql).fetchone()[0]
             except sqlite3.Error:
                 return 0
+        # The annotations table stores JSON blobs. Hash identity/content fields
+        # instead of exposing note text in the report; an edit that keeps the
+        # row count constant still changes the digest.
+        notes = []
+        try:
+            rows = conn.execute("select json from annotations").fetchall()
+        except sqlite3.Error:
+            rows = []
+        want_book = os.environ.get("WEREAD_TEST_BOOK_ID", "").strip()
+        for row in rows:
+            try:
+                doc = json.loads(row[0])
+            except (TypeError, ValueError):
+                continue
+            if want_book and doc.get("book_id") not in ("", None, want_book):
+                continue
+            notes.append({k: doc.get(k, "") for k in
+                          ("book_id", "key", "remote_id", "chapter_uid", "range", "text", "note")})
+        notes.sort(key=lambda d: str(d.get("key")))
+        digest = hashlib.sha256(
+            json.dumps(notes, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
         return {
             "annotations": one("select count(*) from annotations"),
             "tombstones": one("select count(*) from note_tombstones"),
             "books": one("select count(*) from book_info"),
+            "digest": digest,
         }
     except Exception:
         return None
@@ -687,12 +710,20 @@ def _sync_once(gui):
     return "widget:notes+confirm_yes"
 
 
+def _state_changed(before, after, key):
+    if not before or not after:
+        return False
+    if key == "annotations":
+        return after.get("digest") != before.get("digest")
+    return after.get(key) != before.get(key)
+
+
 def _wait_counts(gui, before, key, deadline=120):
     end = time.time() + deadline
     after = before
     while time.time() < end:
         after = _db_counts(gui.env)
-        if before and after and after[key] != before[key]:
+        if _state_changed(before, after, key):
             return after
         time.sleep(0.5)
     return after
@@ -740,15 +771,15 @@ def _sync_gui(env, case, label, expect):
         second_after = _wait_counts(gui, second_before, "annotations", deadline=20)
         shot = gui.screenshot(env.run_dir / ("%s.png" % label))
         _stop(gui, env.run_dir)
-        if second_after == second_before:
-            return _res(case, "PASS", "repeated sync made no changes; counts=%s (%s)" % (second_after, second_how),
-                        "", [str(shot)], "")
+        if second_after and second_before and second_after.get("digest") == second_before.get("digest"):
+            return _res(case, "PASS", "repeated sync made no changes; digest=%s (%s)"
+                        % (second_after.get("digest"), second_how), "", [str(shot)], "")
         return _res(case, "FAIL", "repeated sync changed state",
                     "before=%s after=%s" % (second_before, second_after), [str(shot)],
                     "Make the upload ledger/idempotency check deterministic.")
     shot = gui.screenshot(env.run_dir / ("%s.png" % label))
     _stop(gui, env.run_dir)
-    if not after or after[expect] == before[expect]:
+    if not _state_changed(before, after, expect):
         return _res(case, "BLOCKED", "no %s change observed" % expect,
                     "before=%s after=%s (%s); the fixture did not produce the expected mutation"
                     % (before, after, how), [str(shot)],
@@ -784,11 +815,20 @@ def tc020(env, case):
     return _sync_gui(env, case, "TC-020-stability", "idempotent")
 
 
+def tc051(env, case):
+    # Deterministic contract coverage lives in
+    # go/internal/service/progress_push_test.go. A live PASS requires a
+    # disposable account with a known cloud position and a restore step; until
+    # that exists the case stays BLOCKED rather than claiming mock evidence.
+    return _blocked(case, "live progress-write fixture is not configured",
+                    "Provide a disposable account/book with a known position and restore step.")
+
+
 EXTRA_HANDLERS = {
     "TC-003": tc003, "TC-004": tc004, "TC-005": tc005,
     "TC-007": tc007, "TC-008": tc008, "TC-009": tc009,
     "TC-010": tc010, "TC-011": tc011, "TC-012": tc012,
     "TC-013": tc013, "TC-014": tc014, "TC-015": tc015,
     "TC-016": tc016, "TC-017": tc017, "TC-018": tc018,
-    "TC-019": tc019, "TC-020": tc020,
+    "TC-019": tc019, "TC-020": tc020, "TC-051": tc051,
 }
