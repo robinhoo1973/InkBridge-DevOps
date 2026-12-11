@@ -354,7 +354,7 @@ PY
 import json, re, sys
 doc = json.load(open(sys.argv[1], encoding="utf-8"))
 allowed = {
-    "version", "pid", "phase", "seq", "shown", "busy", "login_active", "detail_open", "detail_tab",
+    "version", "pid", "phase", "seq", "shown", "busy", "jobs_busy", "login_active", "detail_open", "detail_tab",
     "selected_book_fingerprint", "guide_active", "dialog_open", "window",
     "widgets", "updated",
 }

@@ -79,9 +79,18 @@ def _stop(gui, case_dir):
 
 
 def _click_named(gui, name, rx, ry, clicks=1):
-    """Prefer snapshot widget bounds; label the coordinate fallback."""
+    """Prefer snapshot widget bounds; label the coordinate fallback.
+
+    Wait for the startup job queue to drain before clicking.  The product
+    rejects account/cloud actions while jobs are busy; a click fired as soon
+    as widget bounds exist is silently discarded.
+    """
     if gui.e2e:
-        snap = gui.wait_snapshot(lambda s: widget_ready(s, name), timeout=15)
+        snap = gui.wait_snapshot(
+            lambda s: s.get("shown") is True and s.get("jobs_busy") is False
+            and widget_ready(s, name),
+            timeout=15,
+        )
         if snap and gui.click_widget(name, clicks=clicks):
             return "widget:%s" % name
     gui.click_rel(rx, ry, clicks=clicks)
