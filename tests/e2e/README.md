@@ -37,6 +37,15 @@ The runner creates an isolated `HOME`/`LOCALAPPDATA`, installs with the exact
 README one-liner, and deletes the isolated home unless `--keep` is passed. It
 writes `results.json`, one `result.json` per case, and diagnostics.
 
+`decision.py` owns PASS/FAIL. A handler only records output/evidence; each case
+must declare `assertions` in `plan.json` with expected `present` elements and
+forbidden `absent` elements. `check_results.py` verifies the final JSON before
+the workflow gate.
+
+```bash
+python3 tests/e2e/check_results.py --dir plan
+```
+
 Cases TC-003..TC-005, TC-007..TC-020 require product GUI hooks, a dedicated
 WeRead account, or reversible cloud fixtures. They are registered and reported
 as BLOCKED until those prerequisites exist; see
