@@ -193,6 +193,19 @@ class GUI:
         time.sleep(0.25)
         x = b["left"] + b["width"] // 2
         y = b["top"] + b["height"] // 2
+        if IS_LINUX and self.e2e:
+            # Use XTEST directly on the X11 lane; pyautogui's X11 backend has
+            # intermittently dropped the first click on hosted runners.
+            cmd = ["xdotool", "mousemove", "--sync", str(x), str(y)]
+            if clicks > 1:
+                cmd += ["click", "--repeat", str(clicks), "--delay", "150", "1"]
+            else:
+                cmd += ["click", "1"]
+            try:
+                subprocess.call(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                return True
+            except Exception:
+                pass
         self.pyautogui.click(x, y, clicks=clicks, interval=0.15)
         return True
 
