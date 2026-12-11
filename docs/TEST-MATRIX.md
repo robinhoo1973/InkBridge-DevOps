@@ -1,5 +1,9 @@
 # E2E coverage matrix
 
+Detailed, executable test plan: [TEST-PLAN.md](TEST-PLAN.md).
+The current native suites remain smoke-level; `FULL` below is owned by the
+product repository E2E suite and must not be reported as PASS until wired.
+
 Status values:
 
 - `SMOKE` — covered by the built-in smoke suite; infrastructure only.

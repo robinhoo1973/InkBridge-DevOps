@@ -88,7 +88,7 @@ case_install() {
   for attempt in 1 2 3; do
     rm -rf /tmp/ib-online-home
     mkdir -p /tmp/ib-online-home
-    if HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >>/tmp/ib-e2e-install.log 2>&1; then
+    if HOME=/tmp/ib-online-home bash -o pipefail -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >>/tmp/ib-e2e-install.log 2>&1; then
       ok=1
       break
     fi
@@ -98,6 +98,13 @@ case_install() {
   APP_BIN=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
   test -x "$APP_BIN" || return 1
   CASE_DETAIL="one-liner $(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)"
+}
+
+
+case_registration() {
+  local desktop=/tmp/ib-online-home/.local/share/applications/inkbridge.desktop
+  [ -f "$desktop" ] || return 1
+  grep -q "Exec="$APP_BIN"" "$desktop" || return 1
 }
 
 case_launch() {
@@ -136,6 +143,7 @@ case_session() {
 }
 
 run_case install case_install
+run_case registration case_registration
 run_case launch case_launch
 run_case kindle case_kindle
 run_case restart case_restart

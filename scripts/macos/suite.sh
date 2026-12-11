@@ -122,7 +122,7 @@ case_install() {
   for attempt in 1 2 3; do
     rm -rf /tmp/ib-online-home
     mkdir -p /tmp/ib-online-home
-    if HOME=/tmp/ib-online-home sh -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >>/tmp/ib-e2e-install.log 2>&1; then
+    if HOME=/tmp/ib-online-home bash -o pipefail -c 'curl -fsSL https://robinhoo1973.github.io/InkBridge/install.sh | bash' >>/tmp/ib-e2e-install.log 2>&1; then
       ok=1
       break
     fi
@@ -151,6 +151,14 @@ case_install() {
     rel_tag=$(sed -n 's/.*GUI v\([^ ]*\) (.*/\1/p' /tmp/ib-e2e-install.log | tail -n1)
     CASE_DETAIL="one-liner ${rel_tag:-release}; patched OpenGL build"
   fi
+}
+
+
+case_registration() {
+  # The README one-liner installs a portable binary, not an .app bundle.
+  [ -d /tmp/ib-online-home/Applications/InkBridge.app ] && return 0
+  CASE_DETAIL="N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration"
+  return 2
 }
 
 case_launch() {
@@ -211,6 +219,7 @@ trap cleanup EXIT
 phase "suite" "START"
 run_case desktop case_desktop
 run_case install case_install
+run_case registration case_registration
 run_case launch case_launch
 run_case kindle case_kindle
 run_case fixture case_fixture

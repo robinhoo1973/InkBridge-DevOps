@@ -28,8 +28,9 @@ Windows / macOS（GitHub 托管 runner）：
 详细设计、runner 依赖、secret、缓存布局见
 [docs/E2E-QEMU.md](docs/E2E-QEMU.md)。
 
-覆盖矩阵与“smoke / 全流程”边界见
-[docs/TEST-MATRIX.md](docs/TEST-MATRIX.md)。
+可执行测试计划见 [docs/TEST-PLAN.md](docs/TEST-PLAN.md)。
+
+覆盖矩阵与“smoke / 全流程”边界见 [docs/TEST-MATRIX.md](docs/TEST-MATRIX.md)。
 
 ## 最新测试报告
 

@@ -189,6 +189,13 @@ function Case-Desktop {
     $script:CaseResult = $true
 }
 
+function Case-Registration {
+    # The README one-liner installs a portable exe and adds PATH; it does not
+    # create a Start Menu .lnk. Test the installer package for that behavior.
+    $script:CaseResult = 2
+    $script:CaseDetail = "N/A: one-liner portable install has no Start Menu registration"
+}
+
 function Case-Launch {
     $script:CaseResult = ((Start-App $false) -and (No-Panic))
     if (-not $script:CaseResult) { $script:CaseDetail = "window did not appear; see $ErrLog" }
@@ -263,6 +270,7 @@ function Case-Session {
 Phase "desktop" "START"
 Run-Case "desktop" { Case-Desktop }
 Run-Case "install" { Case-Install }
+Run-Case "registration" { Case-Registration }
 Run-Case "launch" { Case-Launch }
 Run-Case "kindle" { Case-Kindle }
 Run-Case "fixture" { Case-Fixture }
