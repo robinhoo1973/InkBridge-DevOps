@@ -123,6 +123,23 @@ def _ensure_credentials(env):
     return cred
 
 
+def _live_book_pool(kind):
+    """Pick a random authorized no-note book for destructive live tests."""
+    raw = os.environ.get("WEREAD_TEST_BOOK_POOL", "").strip()
+    ids = [x.strip() for x in raw.split(",") if x.strip()]
+    if not ids:
+        path = Path(__file__).with_name("live-books.json")
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+            ids = [str(x) for x in doc.get(kind, []) if str(x).strip()]
+        except (OSError, ValueError, TypeError):
+            ids = []
+    if not ids:
+        return ""
+    import random
+    return random.SystemRandom().choice(ids)
+
+
 def _empty_kindle(env):
     """Use a live account catalog without the fixture book in the sync queue."""
     root = Path(env.run_dir) / "live-kindle"
