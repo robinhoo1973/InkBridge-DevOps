@@ -507,7 +507,7 @@
           "id": "actual-output",
           "source": "actual",
           "present": [
-            "sync observed"
+            "annotations changed"
           ],
           "absent": [
             "panic",
@@ -543,7 +543,7 @@
           "id": "actual-output",
           "source": "actual",
           "present": [
-            "sync observed"
+            "annotations changed"
           ],
           "absent": [
             "panic",
@@ -579,7 +579,7 @@
           "id": "actual-output",
           "source": "actual",
           "present": [
-            "sync observed"
+            "annotations changed"
           ],
           "absent": [
             "panic",
@@ -615,7 +615,7 @@
           "id": "actual-output",
           "source": "actual",
           "present": [
-            "sync observed"
+            "tombstones changed"
           ],
           "absent": [
             "panic",
@@ -651,7 +651,7 @@
           "id": "actual-output",
           "source": "actual",
           "present": [
-            "sync observed"
+            "annotations changed"
           ],
           "absent": [
             "panic",
@@ -687,7 +687,7 @@
           "id": "actual-output",
           "source": "actual",
           "present": [
-            "sync observed"
+            "repeated sync made no changes"
           ],
           "absent": [
             "panic",

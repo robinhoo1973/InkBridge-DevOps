@@ -100,6 +100,36 @@ def _dismiss_guide(gui):
             gui.wait_snapshot(lambda s: not s.get("guide_active"), timeout=5)
 
 
+def _ensure_credentials(env):
+    """Recreate the isolated credentials file from the secret when needed.
+
+    TC-005 deliberately logs out; later live cases still depend on TC-004's
+    fixture, so each live case must be able to restore it from the secret.
+    """
+    secret = os.environ.get("WEREAD_CREDENTIALS_B64", "")
+    if not secret:
+        return None
+    cred = _credentials(env)
+    if cred.exists():
+        return cred
+    try:
+        raw = base64.b64decode(secret)
+        json.loads(raw)
+    except Exception:
+        return None
+    cred.parent.mkdir(parents=True, exist_ok=True)
+    cred.write_bytes(raw)
+    os.chmod(cred, stat.S_IRUSR | stat.S_IWUSR)
+    return cred
+
+
+def _empty_kindle(env):
+    """Use a live account catalog without the fixture book in the sync queue."""
+    root = Path(env.run_dir) / "live-kindle"
+    (root / "documents").mkdir(parents=True, exist_ok=True)
+    return root
+
+
 def _click_named(gui, name, rx, ry, clicks=1):
     """Prefer snapshot widget bounds; label the coordinate fallback.
 
@@ -173,14 +203,13 @@ def tc004(env, case):
         json.loads(raw)
     except Exception as exc:
         return _res(case, "FAIL", "invalid credential payload", str(exc), [str(env.diagnostics)])
-    cred = _credentials(env)
-    cred.parent.mkdir(parents=True, exist_ok=True)
-    cred.write_bytes(raw)
-    os.chmod(cred, stat.S_IRUSR | stat.S_IWUSR)
+    cred = _ensure_credentials(env)
+    if not cred:
+        return _res(case, "FAIL", "credential secret could not be materialized", "invalid WEREAD_CREDENTIALS_B64", [str(env.diagnostics)])
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install pyautogui/pygetwindow and run in a GUI session.")
-    win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)})
+    win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)}, root=_empty_kindle(env))
     if not win:
         return _no_window(case, env, gui, "main window not created with credentials")
     _dismiss_guide(gui)
@@ -200,20 +229,13 @@ def tc005(env, case):
     secret = os.environ.get("WEREAD_CREDENTIALS_B64", "")
     if not secret:
         return _blocked(case, "TC-004 account fixture is not configured", "Provide the dedicated account secret first.")
-    cred = _credentials(env)
-    if not cred.exists():
-        try:
-            raw = base64.b64decode(secret)
-            json.loads(raw)
-        except Exception as exc:
-            return _res(case, "FAIL", "invalid credential payload", str(exc), [str(env.diagnostics)])
-        cred.parent.mkdir(parents=True, exist_ok=True)
-        cred.write_bytes(raw)
-        os.chmod(cred, stat.S_IRUSR | stat.S_IWUSR)
+    cred = _ensure_credentials(env)
+    if not cred:
+        return _res(case, "FAIL", "credential secret could not be materialized", "invalid WEREAD_CREDENTIALS_B64", [str(env.diagnostics)])
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install GUI automation and run in a GUI session.")
-    win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)})
+    win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)}, root=_empty_kindle(env))
     if not win:
         return _no_window(case, env, gui, "main window not created with credentials")
     if not gui.e2e:
@@ -624,8 +646,9 @@ def _require_live_fixture(env):
 
 
 def _db_path(env):
-    for p in Path(env.run_dir).rglob("*.db"):
-        return p
+    candidate = Path(env.run_dir) / "state" / "state.db"
+    if candidate.is_file():
+        return candidate
     return None
 
 
@@ -650,48 +673,88 @@ def _db_counts(env):
         return None
 
 
-def _sync_gui(env, case, label):
+def _sync_once(gui):
+    """Click the notes action, accept the real confirmation, wait for a job."""
+    snap = gui.wait_widget_stable("notes", timeout=30)
+    if not snap or not gui.click_widget("notes"):
+        return None
+    if not gui.wait_widget_stable("confirm_yes", timeout=15):
+        return None
+    if not gui.click_widget("confirm_yes"):
+        return None
+    if not gui.wait_snapshot(lambda s: s.get("jobs_busy") is True, timeout=15):
+        return None
+    return "widget:notes+confirm_yes"
+
+
+def _wait_counts(gui, before, key, deadline=120):
+    end = time.time() + deadline
+    after = before
+    while time.time() < end:
+        after = _db_counts(gui.env)
+        if before and after and after[key] != before[key]:
+            return after
+        time.sleep(0.5)
+    return after
+
+
+def _sync_gui(env, case, label, expect):
     missing = _require_live_fixture(env)
     if missing:
         return _blocked(case, missing, "Configure a dedicated account and WEREAD_TEST_BOOK_ID with reversible fixtures.")
+    cred = _ensure_credentials(env)
+    if not cred:
+        return _res(case, "FAIL", "credential secret could not be materialized", "invalid WEREAD_CREDENTIALS_B64", [str(env.diagnostics)])
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
-    win = gui.start(local_only=False)
+    if not gui.e2e:
+        return _blocked(case, "sync state is observable only through the e2e test-build snapshot",
+                        "Run with INKBRIDGE_E2E_GUI_BIN; a release build has no state-observation surface.")
+    win = gui.start(local_only=False, env_extra={"WEREAD_CONFIG_DIR": str(cred.parent)}, root=_empty_kindle(env))
     if not win:
         return _no_window(case, env, gui)
     _dismiss_guide(gui)
     before = _db_counts(env)
-    how = "coordinate-fallback:toolbar"
-    if gui.e2e:
-        snap = gui.wait_widget_stable("notes", timeout=30)
-        if snap and gui.click_widget("notes"):
-            how = "widget:notes"
-        else:
-            gui.click_rel(0.10, 0.105)
-        if gui.wait_widget_stable("confirm_yes", timeout=15):
-            gui.click_widget("confirm_yes")
-            how += "+confirm_yes"
-    else:
-        gui.click_rel(0.10, 0.105)  # 笔记同步 toolbar
-    deadline = time.time() + 120
-    after = before
-    changed = False
-    while time.time() < deadline:
-        after = _db_counts(env)
-        if after and before and (after["annotations"] != before["annotations"] or after["tombstones"] != before["tombstones"]):
-            changed = True
-            break
-        time.sleep(0.5)
+    if not before:
+        _stop(gui, env.run_dir)
+        return _res(case, "BLOCKED", "state DB not available",
+                    "expected %s/state/state.db" % env.run_dir, [], "Ensure the app created its SQLite state under the isolated state dir.")
+    how = _sync_once(gui)
+    if not how:
+        shot = gui.screenshot(env.run_dir / ("%s.png" % label))
+        _stop(gui, env.run_dir)
+        return _res(case, "BLOCKED", "sync job was not started or confirmed",
+                    "notes/confirm_yes widget or jobs_busy state missing", [str(shot)],
+                    "Wait for the catalog to settle, then rerun; check the confirm dialog target.")
+    after = _wait_counts(gui, before, expect)
+    if expect == "idempotent":
+        second_before = after
+        second_how = _sync_once(gui)
+        if not second_how:
+            shot = gui.screenshot(env.run_dir / ("%s.png" % label))
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "second sync job was not started",
+                        "cannot prove repeated sync made no change", [str(shot)],
+                        "Keep the fixture unchanged between the two runs.")
+        second_after = _wait_counts(gui, second_before, "annotations", deadline=20)
+        shot = gui.screenshot(env.run_dir / ("%s.png" % label))
+        _stop(gui, env.run_dir)
+        if second_after == second_before:
+            return _res(case, "PASS", "repeated sync made no changes; counts=%s (%s)" % (second_after, second_how),
+                        "", [str(shot)], "")
+        return _res(case, "FAIL", "repeated sync changed state",
+                    "before=%s after=%s" % (second_before, second_after), [str(shot)],
+                    "Make the upload ledger/idempotency check deterministic.")
     shot = gui.screenshot(env.run_dir / ("%s.png" % label))
     _stop(gui, env.run_dir)
-    if not after or not before:
-        return _res(case, "BLOCKED", "state DB not available", "cannot read annotation/tombstone tables", [str(shot)], "Ensure the app created its SQLite state under the isolated state dir.")
-    if not changed:
-        return _res(case, "BLOCKED", "no annotation/tombstone change observed",
-                    "before=%s after=%s (%s); no reversible mutation fixture is configured" % (before, after, how),
-                    [str(shot)], "Provide a dedicated reversible account/book fixture or a mutation test hook.")
-    return _res(case, "PASS", "sync observed; before=%s after=%s (%s)" % (before, after, how), "", [str(shot)], "")
+    if not after or after[expect] == before[expect]:
+        return _res(case, "BLOCKED", "no %s change observed" % expect,
+                    "before=%s after=%s (%s); the fixture did not produce the expected mutation"
+                    % (before, after, how), [str(shot)],
+                    "Provide a reversible fixture that exercises this case's operation.")
+    return _res(case, "PASS", "%s changed; before=%s after=%s (%s)"
+                % (expect, before, after, how), "", [str(shot)], "")
 
 
 def tc014(env, case):
@@ -706,19 +769,19 @@ def tc014(env, case):
 
 
 def tc015(env, case):
-    return _sync_gui(env, case, "TC-015-initial-sync")
+    return _sync_gui(env, case, "TC-015-initial-sync", "annotations")
 
 
 def tc016(env, case):
-    return _sync_gui(env, case, "TC-016-add-note")
+    return _sync_gui(env, case, "TC-016-add-note", "annotations")
 def tc017(env, case):
-    return _sync_gui(env, case, "TC-017-edit-note")
+    return _sync_gui(env, case, "TC-017-edit-note", "annotations")
 def tc018(env, case):
-    return _sync_gui(env, case, "TC-018-delete-note")
+    return _sync_gui(env, case, "TC-018-delete-note", "tombstones")
 def tc019(env, case):
-    return _sync_gui(env, case, "TC-019-highlights")
+    return _sync_gui(env, case, "TC-019-highlights", "annotations")
 def tc020(env, case):
-    return _sync_gui(env, case, "TC-020-stability")
+    return _sync_gui(env, case, "TC-020-stability", "idempotent")
 
 
 EXTRA_HANDLERS = {
