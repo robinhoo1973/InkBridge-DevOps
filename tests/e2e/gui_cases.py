@@ -406,21 +406,46 @@ def tc010(env, case):
 
 
 def tc011(env, case):
-    if _books(env) <= 0:
-        return _blocked(case, "catalog is empty; hover needs a live account and a deterministic grid", "Configure WEREAD_CREDENTIALS_B64 and a fixed test account.")
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
-    win = gui.start(local_only=False)
+    if not gui.e2e and _books(env) <= 0:
+        return _blocked(case, "catalog is empty; hover needs a live account and a deterministic grid", "Configure WEREAD_CREDENTIALS_B64 and a fixed test account.")
+    win = gui.start(local_only=(gui.e2e and not _credentials(env).exists()))
     if not win:
         return _no_window(case, env, gui)
+    if gui.e2e:
+        if not gui.wait_widget_stable("first_card", timeout=45):
+            shot = gui.screenshot(env.run_dir / "TC-011-base.png")
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "first card bounds unavailable",
+                        "snapshot has no visible first_card", [str(shot)],
+                        "Wait for the catalog to render, then rerun.")
+        if not gui.move_widget("first_card"):
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "first card bounds unavailable",
+                        "snapshot first_card has no clickable bounds",
+                        [str(gui.snapshot_path)], "Wait for the catalog to render.")
+        entered = bool(gui.wait_snapshot(lambda s: s.get("first_card_hovered") is True, timeout=10))
+        gui.move_rel(0.5, 0.9)
+        left = bool(gui.wait_snapshot(lambda s: s.get("first_card_hovered") is False, timeout=10))
+        shot = gui.screenshot(env.run_dir / "TC-011-hover.png")
+        _stop(gui, env.run_dir)
+        if entered and left:
+            return _res(case, "PASS", "hover changed: first_card hovered=true then false via snapshot",
+                        "", [str(gui.snapshot_path), str(shot)], "")
+        return _res(case, "FAIL", "hover changed: first_card state did not toggle",
+                    "entered=%s left=%s" % (entered, left),
+                    [str(gui.snapshot_path), str(shot)],
+                    "Verify card hover handling and snapshot.first_card_hovered.")
     base = gui.screenshot(env.run_dir / "TC-011-base.png")
     _stop(gui, env.run_dir)
-    # Hover has no observable state in the snapshot. A screen-wide diff cannot
-    # distinguish the hover treatment from a cursor blink or animation.
+    # A release build exposes no stable hover observation. A screen-wide diff
+    # cannot distinguish hover from a cursor blink or animation.
     return _res(case, "BLOCKED", "hover state has no stable observation",
-                "coordinate move plus screenshot diff is not element evidence",
-                [str(base)], "Expose a hover/focus widget state in the test-build snapshot.")
+                "release build exposes no hover state; screenshot diff is not element evidence",
+                [str(base)], "Use the e2e test-build lane or add a production-visible hover signal.")
+
 def tc012(env, case):
     gui = _gui(env)
     if isinstance(gui, str):

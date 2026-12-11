@@ -320,6 +320,17 @@ class GUI:
         self.pyautogui.moveTo(r["left"] + int(r["width"] * rx), r["top"] + int(r["height"] * ry), duration=0.2)
         return True
 
+    def move_widget(self, name):
+        b = self.widget_bounds(name)
+        if not b:
+            return False
+        self.pyautogui.moveTo(
+            b["left"] + b["width"] // 2,
+            b["top"] + b["height"] // 2,
+            duration=0.2,
+        )
+        return True
+
     def double_click_title(self):
         return self.click_rel(0.5, 0.02, clicks=2)
 
