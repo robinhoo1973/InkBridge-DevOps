@@ -1,5 +1,6 @@
-2026-12-10T11:55:07Z	install	PASS	
-2026-12-10T11:55:08Z	launch	PASS	
-2026-12-10T11:55:13Z	kindle	PASS	
-2026-12-10T11:55:14Z	restart	PASS	
-2026-12-10T11:55:14Z	session	SKIP	not applicable
+2026-12-11T01:25:06Z	install	PASS	one-liner 0.1.0-r8
+2026-12-11T01:25:06Z	registration	PASS	
+2026-12-11T01:25:07Z	launch	PASS	
+2026-12-11T01:25:12Z	kindle	PASS	
+2026-12-11T01:25:13Z	restart	PASS	
+2026-12-11T01:25:13Z	session	SKIP	not applicable

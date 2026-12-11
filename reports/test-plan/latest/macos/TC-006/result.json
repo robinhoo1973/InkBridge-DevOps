@@ -1,0 +1,21 @@
+{
+  "test_id": "TC-006",
+  "test_name": "模拟 Kindle USB 挂载与检测",
+  "phase": 3,
+  "priority": "P0",
+  "automation": "AUTO",
+  "depends": [
+    "TC-001"
+  ],
+  "execution_time": "2026-12-11T01:12:49Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
+  "actual": "KINDLE_ROOT unset",
+  "failure_reason": "Kindle fixture is not mounted in this run",
+  "evidence": [
+    "plan/20261211T011247/TC-006",
+    "plan/20261211T011247/environment.txt"
+  ],
+  "suggested_fix": "Create/mount the FAT32 Kindle fixture or pass --kindle-root."
+}

@@ -1,0 +1,19 @@
+{
+  "test_id": "TC-014",
+  "test_name": "书籍下载完整生命周期",
+  "phase": 8,
+  "priority": "P0",
+  "automation": "ACCOUNT",
+  "depends": [
+    "TC-004",
+    "TC-006"
+  ],
+  "execution_time": "2026-12-11T01:13:16Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
+  "actual": "case not executed",
+  "failure_reason": "dependency TC-004 did not PASS",
+  "evidence": [],
+  "suggested_fix": "Fix the dependency first, then rerun this case."
+}

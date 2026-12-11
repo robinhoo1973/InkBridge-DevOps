@@ -2,96 +2,96 @@
   "os": "linux",
   "product_ref": "main",
   "suite": "linux-smoke.sh",
-  "finished": "2026-12-10T11:56:11Z",
+  "finished": "2026-12-11T01:25:58Z",
   "verdict": "PASS",
   "reason": "",
   "phases": [
     {
-      "time": "2026-12-10T11:52:25Z",
+      "time": "2026-12-11T01:22:53Z",
       "name": "preflight",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:52:25Z",
+      "time": "2026-12-11T01:22:53Z",
       "name": "preflight",
       "status": "PASS",
       "detail": "KVM=yes free=870GB"
     },
     {
-      "time": "2026-12-10T11:52:54Z",
+      "time": "2026-12-11T01:23:13Z",
       "name": "cache",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:52:54Z",
+      "time": "2026-12-11T01:23:13Z",
       "name": "cache",
       "status": "PASS",
       "detail": "golden qcow2 cached"
     },
     {
-      "time": "2026-12-10T11:53:22Z",
+      "time": "2026-12-11T01:23:38Z",
       "name": "boot",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:53:39Z",
+      "time": "2026-12-11T01:23:46Z",
       "name": "boot",
       "status": "PASS",
       "detail": "guest reachable"
     },
     {
-      "time": "2026-12-10T11:54:01Z",
+      "time": "2026-12-11T01:24:09Z",
       "name": "kindle",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:54:03Z",
+      "time": "2026-12-11T01:24:11Z",
       "name": "kindle",
       "status": "PASS",
       "detail": "virtual Kindle attached"
     },
     {
-      "time": "2026-12-10T11:54:36Z",
+      "time": "2026-12-11T01:24:37Z",
       "name": "tests",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:54:40Z",
+      "time": "2026-12-11T01:24:40Z",
       "name": "build",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:54:44Z",
+      "time": "2026-12-11T01:24:44Z",
       "name": "bundle",
       "status": "PASS",
       "detail": "product and suite copied"
     },
     {
-      "time": "2026-12-10T11:55:15Z",
+      "time": "2026-12-11T01:25:13Z",
       "name": "tests",
       "status": "PASS",
-      "detail": "5 cases"
+      "detail": "6 cases"
     },
     {
-      "time": "2026-12-10T11:55:37Z",
+      "time": "2026-12-11T01:25:32Z",
       "name": "cleanup",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:55:38Z",
+      "time": "2026-12-11T01:25:33Z",
       "name": "cleanup",
       "status": "PASS",
       "detail": "QEMU stopped; overlay removed"
     },
     {
-      "time": "2026-12-10T11:56:11Z",
+      "time": "2026-12-11T01:25:58Z",
       "name": "report",
       "status": "START",
       "detail": ""
@@ -99,43 +99,50 @@
   ],
   "cases": [
     {
-      "time": "2026-12-10T11:55:07Z",
+      "time": "2026-12-11T01:25:06Z",
       "name": "install",
+      "status": "PASS",
+      "detail": "one-liner 0.1.0-r8"
+    },
+    {
+      "time": "2026-12-11T01:25:06Z",
+      "name": "registration",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:55:08Z",
+      "time": "2026-12-11T01:25:07Z",
       "name": "launch",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:55:13Z",
+      "time": "2026-12-11T01:25:12Z",
       "name": "kindle",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:55:14Z",
+      "time": "2026-12-11T01:25:13Z",
       "name": "restart",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:55:14Z",
+      "time": "2026-12-11T01:25:13Z",
       "name": "session",
       "status": "SKIP",
       "detail": "not applicable"
     }
   ],
   "screenshots": [
-    "screenshots/linux-install-PASS-20261210T115507Z.png",
-    "screenshots/linux-kindle-PASS-20261210T115513Z.png",
-    "screenshots/linux-launch-PASS-20261210T115508Z.png",
-    "screenshots/linux-restart-PASS-20261210T115514Z.png",
-    "screenshots/linux-session-SKIP-20261210T115514Z.png"
+    "screenshots/linux-install-PASS-20261211T012506Z.png",
+    "screenshots/linux-kindle-PASS-20261211T012512Z.png",
+    "screenshots/linux-launch-PASS-20261211T012507Z.png",
+    "screenshots/linux-registration-PASS-20261211T012506Z.png",
+    "screenshots/linux-restart-PASS-20261211T012513Z.png",
+    "screenshots/linux-session-SKIP-20261211T012513Z.png"
   ],
   "run_url": "",
-  "run_id": "48539692824"
+  "run_id": "48689632934"
 }

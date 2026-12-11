@@ -42,6 +42,10 @@ Windows / macOS（GitHub 托管 runner）：
 - [Windows](reports/latest/windows/index.html)
 - [macOS](reports/latest/macos/index.html)
 
+TC-001..TC-020 用例执行报告：[reports/test-plan/latest/index.md](reports/test-plan/latest/index.md)
+
+运行器：`tests/e2e/runner.py`；计划：`tests/e2e/plan.json`。
+
 ## 触发
 
 手动：

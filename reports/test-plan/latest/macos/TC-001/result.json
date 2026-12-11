@@ -1,0 +1,21 @@
+{
+  "test_id": "TC-001",
+  "test_name": "安装脚本执行验证",
+  "phase": 1,
+  "priority": "P0",
+  "automation": "AUTO",
+  "depends": [],
+  "execution_time": "2026-12-11T01:12:49Z",
+  "duration_ms": 1726,
+  "result": "PASS",
+  "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
+  "actual": "installed plan/20261211T011247/home/.local/share/InkBridge/inkbridge",
+  "failure_reason": "",
+  "evidence": [
+    "plan/20261211T011247/install.log",
+    "plan/20261211T011247/TC-001.png",
+    "plan/20261211T011247/TC-001",
+    "plan/20261211T011247/environment.txt"
+  ],
+  "suggested_fix": ""
+}

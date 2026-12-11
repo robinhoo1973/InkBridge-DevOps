@@ -3,7 +3,7 @@
 - Verdict: **PASS**
 - Product ref: `main`
 - Suite: `macos-smoke`
-- Finished: 2026-12-10T11:54:50Z
+- Finished: 2026-12-11T01:18:13Z
 
 ## Phases
 
@@ -18,6 +18,7 @@
 |---|---|---|
 | desktop | PASS |  |
 | install | PASS | one-liner 0.1.0-r8; patched OpenGL build |
+| registration | SKIP | N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration |
 | launch | PASS |  |
 | kindle | PASS |  |
 | fixture | PASS |  |
@@ -46,6 +47,10 @@
 ### launch-PASS.png
 
 ![launch-PASS.png](screenshots/launch-PASS.png)
+
+### registration-SKIP.png
+
+![registration-SKIP.png](screenshots/registration-SKIP.png)
 
 ### restart-PASS.png
 

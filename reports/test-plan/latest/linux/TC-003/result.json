@@ -1,0 +1,22 @@
+{
+  "test_id": "TC-003",
+  "test_name": "未登录状态与二维码显示",
+  "phase": 2,
+  "priority": "P0",
+  "automation": "GUI-AUTO",
+  "depends": [
+    "TC-001",
+    "TC-002"
+  ],
+  "execution_time": "2026-12-11T01:12:47Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
+  "actual": "case not executed",
+  "failure_reason": "GUI login QR automation has no stable product test hook",
+  "evidence": [
+    "plan/20261211T011246/TC-003",
+    "plan/20261211T011246/environment.txt"
+  ],
+  "suggested_fix": "Expose a login/QR test hook or add platform Accessibility selectors."
+}

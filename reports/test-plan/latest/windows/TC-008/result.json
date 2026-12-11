@@ -1,0 +1,21 @@
+{
+  "test_id": "TC-008",
+  "test_name": "Kindle 云端登录页面跳转",
+  "phase": 4,
+  "priority": "P1",
+  "automation": "CLOUD-ENTRY",
+  "depends": [
+    "TC-001"
+  ],
+  "execution_time": "2026-12-11T01:13:16Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
+  "actual": "case not executed",
+  "failure_reason": "Cloud login entry requires browser/window automation and a real Amazon page",
+  "evidence": [
+    "plan\\20261211T011259\\TC-008",
+    "plan\\20261211T011259\\environment.txt"
+  ],
+  "suggested_fix": "Expose the auth URL via a test hook or monitor the spawned browser URL."
+}

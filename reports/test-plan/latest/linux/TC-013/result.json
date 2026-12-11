@@ -1,0 +1,18 @@
+{
+  "test_id": "TC-013",
+  "test_name": "详情页面边界位置",
+  "phase": 7,
+  "priority": "P1",
+  "automation": "GUI-AUTO",
+  "depends": [
+    "TC-012"
+  ],
+  "execution_time": "2026-12-11T01:12:47Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
+  "actual": "case not executed",
+  "failure_reason": "dependency TC-012 did not PASS",
+  "evidence": [],
+  "suggested_fix": "Fix the dependency first, then rerun this case."
+}

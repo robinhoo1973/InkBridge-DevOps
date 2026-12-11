@@ -1,0 +1,18 @@
+{
+  "test_id": "TC-020",
+  "test_name": "同步稳定性与异常恢复",
+  "phase": 9,
+  "priority": "P0",
+  "automation": "ACCOUNT",
+  "depends": [
+    "TC-015"
+  ],
+  "execution_time": "2026-12-11T01:12:49Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复",
+  "actual": "case not executed",
+  "failure_reason": "dependency TC-015 did not PASS",
+  "evidence": [],
+  "suggested_fix": "Fix the dependency first, then rerun this case."
+}

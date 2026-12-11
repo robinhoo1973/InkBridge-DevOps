@@ -9,6 +9,7 @@ no sidecar files are required.
 Cases:
   desktop      PASS  
   install      PASS  official install 0.1.0
+  registration SKIP  N/A: one-liner portable install has no Start Menu registration
   launch       PASS  
   kindle       PASS  root=E:\ label=KINDLE
   fixture      PASS  clippings=93 sdr=True krds=34

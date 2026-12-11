@@ -3,7 +3,7 @@
 - Verdict: **PASS**
 - Product ref: `main`
 - Suite: `windows-smoke`
-- Finished: 2026-12-10T11:53:49Z
+- Finished: 2026-12-11T01:17:22Z
 
 ## Phases
 
@@ -19,6 +19,7 @@
 |---|---|---|
 | desktop | PASS |  |
 | install | PASS | official install 0.1.0 |
+| registration | SKIP | N/A: one-liner portable install has no Start Menu registration |
 | launch | PASS |  |
 | kindle | PASS | root=E:\ label=KINDLE |
 | fixture | PASS | clippings=93 sdr=True krds=34 |
@@ -51,6 +52,10 @@
 ### launch-PASS.png
 
 ![launch-PASS.png](screenshots/launch-PASS.png)
+
+### registration-SKIP.png
+
+![registration-SKIP.png](screenshots/registration-SKIP.png)
 
 ### restart-PASS.png
 

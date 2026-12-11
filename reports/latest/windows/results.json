@@ -2,24 +2,24 @@
   "os": "windows",
   "product_ref": "main",
   "suite": "windows-smoke",
-  "finished": "2026-12-10T11:53:49Z",
+  "finished": "2026-12-11T01:17:22Z",
   "verdict": "PASS",
   "reason": "",
   "phases": [
     {
-      "time": "2026-12-10T11:52:58Z",
+      "time": "2026-12-11T01:16:31Z",
       "name": "test",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:53:14Z",
+      "time": "2026-12-11T01:16:51Z",
       "name": "desktop",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:53:30Z",
+      "time": "2026-12-11T01:17:06Z",
       "name": "suite",
       "status": "PASS",
       "detail": "all cases completed"
@@ -27,49 +27,55 @@
   ],
   "cases": [
     {
-      "time": "2026-12-10T11:53:15Z",
+      "time": "2026-12-11T01:16:52Z",
       "name": "desktop",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:53:17Z",
+      "time": "2026-12-11T01:16:54Z",
       "name": "install",
       "status": "PASS",
       "detail": "official install 0.1.0"
     },
     {
-      "time": "2026-12-10T11:53:22Z",
+      "time": "2026-12-11T01:16:54Z",
+      "name": "registration",
+      "status": "SKIP",
+      "detail": "N/A: one-liner portable install has no Start Menu registration"
+    },
+    {
+      "time": "2026-12-11T01:16:59Z",
       "name": "launch",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:53:24Z",
+      "time": "2026-12-11T01:17:01Z",
       "name": "kindle",
       "status": "PASS",
       "detail": "root=E:\\ label=KINDLE"
     },
     {
-      "time": "2026-12-10T11:53:25Z",
+      "time": "2026-12-11T01:17:01Z",
       "name": "fixture",
       "status": "PASS",
       "detail": "clippings=93 sdr=True krds=34"
     },
     {
-      "time": "2026-12-10T11:53:26Z",
+      "time": "2026-12-11T01:17:02Z",
       "name": "write",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:53:28Z",
+      "time": "2026-12-11T01:17:04Z",
       "name": "restart",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-10T11:53:29Z",
+      "time": "2026-12-11T01:17:05Z",
       "name": "session",
       "status": "SKIP",
       "detail": "online=false"
@@ -82,10 +88,11 @@
     "screenshots/install-PASS.png",
     "screenshots/kindle-PASS.png",
     "screenshots/launch-PASS.png",
+    "screenshots/registration-SKIP.png",
     "screenshots/restart-PASS.png",
     "screenshots/session-SKIP.png",
     "screenshots/write-PASS.png"
   ],
   "run_url": "",
-  "run_id": "48539677944"
+  "run_id": "48688567661"
 }

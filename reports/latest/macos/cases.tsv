@@ -1,8 +1,9 @@
-2026-12-10T11:53:43Z	desktop	PASS	
-2026-12-10T11:53:45Z	install	PASS	one-liner 0.1.0-r8; patched OpenGL build
-2026-12-10T11:53:49Z	launch	PASS	
-2026-12-10T11:53:53Z	kindle	PASS	
-2026-12-10T11:53:55Z	fixture	PASS	
-2026-12-10T11:53:57Z	write	PASS	
-2026-12-10T11:54:04Z	restart	PASS	
-2026-12-10T11:54:06Z	session	SKIP	not applicable
+2026-12-11T01:16:57Z	desktop	PASS	
+2026-12-11T01:16:59Z	install	PASS	one-liner 0.1.0-r8; patched OpenGL build
+2026-12-11T01:16:59Z	registration	SKIP	N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration
+2026-12-11T01:17:03Z	launch	PASS	
+2026-12-11T01:17:07Z	kindle	PASS	
+2026-12-11T01:17:08Z	fixture	PASS	
+2026-12-11T01:17:09Z	write	PASS	
+2026-12-11T01:17:17Z	restart	PASS	
+2026-12-11T01:17:18Z	session	SKIP	not applicable

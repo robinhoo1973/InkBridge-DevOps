@@ -1,0 +1,19 @@
+{
+  "test_id": "TC-010",
+  "test_name": "窗口控制按钮",
+  "phase": 5,
+  "priority": "P1",
+  "automation": "GUI-AUTO",
+  "depends": [
+    "TC-001",
+    "TC-002"
+  ],
+  "execution_time": "2026-12-11T01:13:16Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
+  "actual": "case not executed",
+  "failure_reason": "dependency TC-002 did not PASS",
+  "evidence": [],
+  "suggested_fix": "Fix the dependency first, then rerun this case."
+}

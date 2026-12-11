@@ -1,0 +1,18 @@
+{
+  "test_id": "TC-018",
+  "test_name": "笔记删除同步",
+  "phase": 9,
+  "priority": "P0",
+  "automation": "ACCOUNT",
+  "depends": [
+    "TC-015"
+  ],
+  "execution_time": "2026-12-11T01:12:47Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "删除状态传播；tombstone 生效；后续同步不复活",
+  "actual": "case not executed",
+  "failure_reason": "dependency TC-015 did not PASS",
+  "evidence": [],
+  "suggested_fix": "Fix the dependency first, then rerun this case."
+}

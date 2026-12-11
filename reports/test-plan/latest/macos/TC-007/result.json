@@ -1,0 +1,18 @@
+{
+  "test_id": "TC-007",
+  "test_name": "Kindle USB 分区详情",
+  "phase": 3,
+  "priority": "P0",
+  "automation": "GUI-AUTO",
+  "depends": [
+    "TC-006"
+  ],
+  "execution_time": "2026-12-11T01:12:49Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
+  "actual": "case not executed",
+  "failure_reason": "dependency TC-006 did not PASS",
+  "evidence": [],
+  "suggested_fix": "Fix the dependency first, then rerun this case."
+}

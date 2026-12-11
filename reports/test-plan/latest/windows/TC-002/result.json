@@ -1,0 +1,21 @@
+{
+  "test_id": "TC-002",
+  "test_name": "GUI 应用注册验证",
+  "phase": 1,
+  "priority": "P0",
+  "automation": "AUTO",
+  "depends": [
+    "TC-001"
+  ],
+  "execution_time": "2026-12-11T01:13:16Z",
+  "duration_ms": 0,
+  "result": "BLOCKED",
+  "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
+  "actual": "portable one-liner has no GUI registration",
+  "failure_reason": "Windows/macOS one-liner installs a binary, not a Start Menu/.app registration",
+  "evidence": [
+    "plan\\20261211T011259\\TC-002",
+    "plan\\20261211T011259\\environment.txt"
+  ],
+  "suggested_fix": "Test the .pkg/.dmg/installer package separately; keep this case N/A for the one-liner."
+}
