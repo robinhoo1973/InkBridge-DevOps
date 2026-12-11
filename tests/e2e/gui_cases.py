@@ -81,16 +81,12 @@ def _stop(gui, case_dir):
 def _click_named(gui, name, rx, ry, clicks=1):
     """Prefer snapshot widget bounds; label the coordinate fallback.
 
-    Wait for the startup job queue to drain before clicking.  The product
-    rejects account/cloud actions while jobs are busy; a click fired as soon
-    as widget bounds exist is silently discarded.
+    Wait for the startup job queue to drain and for the widget bounds to stop
+    moving before clicking.  The product rejects account/cloud actions while
+    jobs are busy, and the first snapshots precede the final titlebar layout.
     """
     if gui.e2e:
-        snap = gui.wait_snapshot(
-            lambda s: s.get("shown") is True and s.get("jobs_busy") is False
-            and widget_ready(s, name),
-            timeout=15,
-        )
+        snap = gui.wait_widget_stable(name, timeout=15)
         if snap and gui.click_widget(name, clicks=clicks):
             return "widget:%s" % name
     gui.click_rel(rx, ry, clicks=clicks)
@@ -193,8 +189,9 @@ def tc007(env, case):
     if not win:
         return _no_window(case, env, gui)
     if gui.e2e:
-        pre = gui.wait_snapshot(
-            lambda s: widget_ready(s, "kindle_chip") and not s.get("dialog_open"),
+        pre = gui.wait_widget_stable(
+            "kindle_chip",
+            predicate=lambda s: not s.get("dialog_open"),
             timeout=30,
         )
         if not pre:
@@ -341,7 +338,7 @@ def tc012(env, case):
     if not win:
         return _no_window(case, env, gui)
     if gui.e2e:
-        pre = gui.wait_snapshot(lambda s: widget_ready(s, "first_card"), timeout=45)
+        pre = gui.wait_widget_stable("first_card", timeout=45)
         if not pre or not gui.click_widget("first_card"):
             _stop(gui, env.run_dir)
             return _res(case, "BLOCKED", "first card bounds unavailable", "snapshot has no visible first_card", [str(gui.snapshot_path)], "Wait for the catalog to render, then rerun.")
@@ -369,10 +366,8 @@ def tc013(env, case):
     if not win:
         return _no_window(case, env, gui)
     if gui.e2e:
-        pre = gui.wait_snapshot(
-            lambda s: widget_ready(s, "last_card") or widget_ready(s, "first_card"),
-            timeout=45,
-        )
+        pre = (gui.wait_widget_stable("last_card", timeout=30)
+               or gui.wait_widget_stable("first_card", timeout=15))
         target = "last_card" if widget_ready(pre or {}, "last_card") else "first_card"
         if not pre or not widget_ready(pre, target) or not gui.click_widget(target):
             _stop(gui, env.run_dir)

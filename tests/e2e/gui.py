@@ -107,6 +107,35 @@ class GUI:
             time.sleep(0.2)
         return None
 
+    def wait_widget_stable(self, name, predicate=None, timeout=30):
+        """Wait for a clickable widget whose bounds survived two samples.
+
+        The first snapshots are written before the client-side titlebar and
+        catalog complete layout; clicking those bounds can land on an old
+        position. Require shown, an idle job queue, and unchanged bounds.
+        """
+        deadline = time.time() + timeout
+        last = None
+        while time.time() < deadline:
+            if self.proc and self.proc.poll() is not None:
+                return None
+            snap = self.snapshot()
+            if (snap and snap.get("shown") is True
+                    and snap.get("jobs_busy") is False
+                    and widget_ready(snap, name)
+                    and (predicate is None or predicate(snap))):
+                b = (snap.get("widgets") or {}).get(name) or {}
+                win = snap.get("window") or {}
+                key = (b.get("x"), b.get("y"), b.get("width"), b.get("height"),
+                       win.get("width"), win.get("height"))
+                if key == last:
+                    return snap
+                last = key
+            else:
+                last = None
+            time.sleep(0.2)
+        return None
+
     def widget_bounds(self, name):
         snap = self.snapshot()
         if not snap or not self.window:
