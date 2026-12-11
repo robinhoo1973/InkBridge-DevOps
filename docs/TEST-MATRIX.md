@@ -1,6 +1,7 @@
 # E2E coverage matrix
 
 Detailed, executable test plan: [TEST-PLAN.md](TEST-PLAN.md).
+Gap analysis and v2 assertions: [TEST-GAP-ANALYSIS.md](TEST-GAP-ANALYSIS.md).
 The current native suites remain smoke-level; `FULL` below is owned by the
 product repository E2E suite and must not be reported as PASS until wired.
 

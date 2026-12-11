@@ -1,7 +1,8 @@
 # InkBridge 三平台测试计划
 
 版本：2026-12-11  
-范围：Windows / macOS / Linux 的安装、GUI、Kindle、微信读书、下载、笔记同步。
+范围：Windows / macOS / Linux 的安装、GUI、Kindle、微信读书、下载、笔记同步。  
+增量审查：最近两轮 simplify/code-review 的测试补充见 [TEST-GAP-ANALYSIS.md](TEST-GAP-ANALYSIS.md)。
 
 ## 1. 结论先行
 
