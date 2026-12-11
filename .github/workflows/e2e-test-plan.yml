@@ -47,6 +47,8 @@ jobs:
         run: |
           tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
           echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Run adjudication unit tests
+        run: python -m unittest discover -s tests/e2e -p "test_*.py"
       - name: Run test plan
         shell: bash
         run: |
