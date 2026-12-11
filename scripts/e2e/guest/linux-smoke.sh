@@ -81,8 +81,7 @@ stop_app() {
 }
 
 case_install() {
-  # Exact README one-liner; install into a disposable HOME and use the
-  # released artifact as the app under test.
+  # Exact README one-liner; install into a disposable HOME.
   local ok=0
   : >/tmp/ib-e2e-install.log
   for attempt in 1 2 3; do
@@ -104,8 +103,11 @@ case_install() {
 
 case_registration() {
   local desktop=/tmp/ib-online-home/.local/share/applications/inkbridge.desktop
-  [ -f "$desktop" ] || return 1
-  grep -q "Exec="$APP_BIN"" "$desktop" || return 1
+  if [ ! -f "$desktop" ]; then
+    find /tmp/ib-online-home -maxdepth 6 -type f -name '*.desktop' -print 2>/dev/null
+    return 1
+  fi
+  grep -q "Exec=\"$APP_BIN\"" "$desktop" || { cat "$desktop"; return 1; }
 }
 
 case_launch() {
