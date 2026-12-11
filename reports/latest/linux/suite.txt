@@ -1,1 +1,1 @@
-linux-smoke.sh
+linux-smoke

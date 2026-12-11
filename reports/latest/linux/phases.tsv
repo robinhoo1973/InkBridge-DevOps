@@ -1,16 +1,8 @@
-2026-12-11T01:22:53Z	preflight	START	
-2026-12-11T01:22:53Z	preflight	PASS	KVM=yes free=870GB
-2026-12-11T01:23:13Z	cache	START	
-2026-12-11T01:23:13Z	cache	PASS	golden qcow2 cached
-2026-12-11T01:23:38Z	boot	START	
-2026-12-11T01:23:46Z	boot	PASS	guest reachable
-2026-12-11T01:24:09Z	kindle	START	
-2026-12-11T01:24:11Z	kindle	PASS	virtual Kindle attached
-2026-12-11T01:24:37Z	tests	START	
-2026-12-11T01:24:40Z	build	PASS	
-2026-12-11T01:24:44Z	bundle	PASS	product and suite copied
-2026-12-11T01:25:13Z	tests	PASS	6 cases
-2026-12-11T01:25:32Z	cleanup	START	
-2026-12-11T01:25:33Z	cleanup	PASS	QEMU stopped; overlay removed
-2026-12-11T01:25:58Z	report	START	
-2026-12-11T01:25:58Z	report	PASS	
+2026-12-11T06:26:42Z	tests	START	
+2026-12-11T06:26:53Z	build	PASS	
+2026-12-11T06:27:04Z	bundle	PASS	product and suite copied
+2026-12-11T06:27:41Z	tests	PASS	6 cases
+2026-12-11T06:28:08Z	cleanup	START	
+2026-12-11T06:28:09Z	cleanup	PASS	QEMU stopped; overlay removed
+2026-12-11T06:29:07Z	report	START	
+2026-12-11T06:29:07Z	report	PASS	

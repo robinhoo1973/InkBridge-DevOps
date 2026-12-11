@@ -1,9 +1,9 @@
-2026-12-11T01:16:52Z	desktop	PASS	
-2026-12-11T01:16:54Z	install	PASS	official install 0.1.0
-2026-12-11T01:16:54Z	registration	SKIP	N/A: one-liner portable install has no Start Menu registration
-2026-12-11T01:16:59Z	launch	PASS	
-2026-12-11T01:17:01Z	kindle	PASS	root=E:\ label=KINDLE
-2026-12-11T01:17:01Z	fixture	PASS	clippings=93 sdr=True krds=34
-2026-12-11T01:17:02Z	write	PASS	
-2026-12-11T01:17:04Z	restart	PASS	
-2026-12-11T01:17:05Z	session	SKIP	online=false
+2026-12-11T06:25:33Z	desktop	PASS	desktop interactive
+2026-12-11T06:25:35Z	install	PASS	installed 0.1.0
+2026-12-11T06:25:35Z	registration	SKIP	N/A: one-liner portable install has no Start Menu registration
+2026-12-11T06:25:40Z	launch	PASS	window visible
+2026-12-11T06:25:42Z	kindle	PASS	Kindle mounted at E:\
+2026-12-11T06:25:43Z	fixture	PASS	clippings=93 sdr=True krds=34
+2026-12-11T06:25:44Z	write	PASS	write-probe verified
+2026-12-11T06:25:46Z	restart	PASS	restart state preserved
+2026-12-11T06:25:47Z	session	SKIP	online=false

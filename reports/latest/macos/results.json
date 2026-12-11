@@ -1,19 +1,28 @@
 {
+  "version": 2,
   "os": "macos",
   "product_ref": "main",
+  "release_tag": "v0.1.0-r10",
   "suite": "macos-smoke",
-  "finished": "2026-12-11T01:18:13Z",
+  "finished": "2026-12-11T06:26:41Z",
   "verdict": "PASS",
   "reason": "",
+  "counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 2
+  },
   "phases": [
     {
-      "time": "2026-12-11T01:16:57Z",
+      "time": "2026-12-11T06:25:54Z",
       "name": "suite",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T01:17:20Z",
+      "time": "2026-12-11T06:26:11Z",
       "name": "suite",
       "status": "PASS",
       "detail": "all cases completed"
@@ -21,58 +30,274 @@
   ],
   "cases": [
     {
-      "time": "2026-12-11T01:16:57Z",
+      "time": "2026-12-11T06:25:54Z",
       "name": "desktop",
       "status": "PASS",
-      "detail": ""
+      "detail": "desktop active",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "gui",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/desktop-PASS.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:16:59Z",
+      "time": "2026-12-11T06:25:56Z",
       "name": "install",
       "status": "PASS",
-      "detail": "one-liner 0.1.0-r8; patched OpenGL build"
+      "detail": "installed 0.1.0-r10; patched OpenGL build",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "install-macos-install.log",
+          "source": "file",
+          "detector": "file_contains",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence elements ok in macos-install.log",
+          "evidence": [
+            "logs/macos-install.log"
+          ]
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/install-PASS.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:16:59Z",
+      "time": "2026-12-11T06:25:56Z",
       "name": "registration",
       "status": "SKIP",
-      "detail": "N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration"
+      "detail": "N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration",
+      "verdict": "SKIPPED",
+      "reason": "N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration",
+      "level": "service",
+      "assertions": []
     },
     {
-      "time": "2026-12-11T01:17:03Z",
+      "time": "2026-12-11T06:25:59Z",
       "name": "launch",
       "status": "PASS",
-      "detail": ""
+      "detail": "window visible",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "gui",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "launch-macos-app.log",
+          "source": "file",
+          "detector": "file_contains",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence elements ok in macos-app.log",
+          "evidence": [
+            "logs/macos-app.log"
+          ]
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/launch-PASS.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:17:07Z",
+      "time": "2026-12-11T06:26:00Z",
       "name": "kindle",
       "status": "PASS",
-      "detail": ""
+      "detail": "Kindle mounted at /Volumes/Kindle",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/kindle-PASS.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:17:08Z",
+      "time": "2026-12-11T06:26:02Z",
       "name": "fixture",
       "status": "PASS",
-      "detail": ""
+      "detail": "clippings=5 sdr=True krds=True",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/fixture-PASS.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:17:09Z",
+      "time": "2026-12-11T06:26:03Z",
       "name": "write",
       "status": "PASS",
-      "detail": ""
+      "detail": "write-probe verified",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/write-PASS.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:17:17Z",
+      "time": "2026-12-11T06:26:08Z",
       "name": "restart",
       "status": "PASS",
-      "detail": ""
+      "detail": "restart state preserved",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "restart-macos-app.log",
+          "source": "file",
+          "detector": "file_contains",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence elements ok in macos-app.log",
+          "evidence": [
+            "logs/macos-app.log"
+          ]
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/restart-PASS.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:17:18Z",
+      "time": "2026-12-11T06:26:09Z",
       "name": "session",
       "status": "SKIP",
-      "detail": "not applicable"
+      "detail": "not applicable",
+      "verdict": "SKIPPED",
+      "reason": "not applicable",
+      "level": "live",
+      "assertions": []
     }
   ],
   "screenshots": [
@@ -87,5 +312,5 @@
     "screenshots/write-PASS.png"
   ],
   "run_url": "",
-  "run_id": "48688575492"
+  "run_id": "48728005447"
 }

@@ -1,97 +1,58 @@
 {
+  "version": 2,
   "os": "linux",
   "product_ref": "main",
-  "suite": "linux-smoke.sh",
-  "finished": "2026-12-11T01:25:58Z",
+  "release_tag": "v0.1.0-r10",
+  "suite": "linux-smoke",
+  "finished": "2026-12-11T06:29:07Z",
   "verdict": "PASS",
   "reason": "",
+  "counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIPPED": 1
+  },
   "phases": [
     {
-      "time": "2026-12-11T01:22:53Z",
-      "name": "preflight",
-      "status": "START",
-      "detail": ""
-    },
-    {
-      "time": "2026-12-11T01:22:53Z",
-      "name": "preflight",
-      "status": "PASS",
-      "detail": "KVM=yes free=870GB"
-    },
-    {
-      "time": "2026-12-11T01:23:13Z",
-      "name": "cache",
-      "status": "START",
-      "detail": ""
-    },
-    {
-      "time": "2026-12-11T01:23:13Z",
-      "name": "cache",
-      "status": "PASS",
-      "detail": "golden qcow2 cached"
-    },
-    {
-      "time": "2026-12-11T01:23:38Z",
-      "name": "boot",
-      "status": "START",
-      "detail": ""
-    },
-    {
-      "time": "2026-12-11T01:23:46Z",
-      "name": "boot",
-      "status": "PASS",
-      "detail": "guest reachable"
-    },
-    {
-      "time": "2026-12-11T01:24:09Z",
-      "name": "kindle",
-      "status": "START",
-      "detail": ""
-    },
-    {
-      "time": "2026-12-11T01:24:11Z",
-      "name": "kindle",
-      "status": "PASS",
-      "detail": "virtual Kindle attached"
-    },
-    {
-      "time": "2026-12-11T01:24:37Z",
+      "time": "2026-12-11T06:26:42Z",
       "name": "tests",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T01:24:40Z",
+      "time": "2026-12-11T06:26:53Z",
       "name": "build",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-11T01:24:44Z",
+      "time": "2026-12-11T06:27:04Z",
       "name": "bundle",
       "status": "PASS",
       "detail": "product and suite copied"
     },
     {
-      "time": "2026-12-11T01:25:13Z",
+      "time": "2026-12-11T06:27:41Z",
       "name": "tests",
       "status": "PASS",
       "detail": "6 cases"
     },
     {
-      "time": "2026-12-11T01:25:32Z",
+      "time": "2026-12-11T06:28:08Z",
       "name": "cleanup",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T01:25:33Z",
+      "time": "2026-12-11T06:28:09Z",
       "name": "cleanup",
       "status": "PASS",
       "detail": "QEMU stopped; overlay removed"
     },
     {
-      "time": "2026-12-11T01:25:58Z",
+      "time": "2026-12-11T06:29:07Z",
       "name": "report",
       "status": "START",
       "detail": ""
@@ -99,50 +60,212 @@
   ],
   "cases": [
     {
-      "time": "2026-12-11T01:25:06Z",
+      "time": "2026-12-11T06:27:33Z",
       "name": "install",
       "status": "PASS",
-      "detail": "one-liner 0.1.0-r8"
+      "detail": "installed 0.1.0-r10",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "install-linux-install.log",
+          "source": "file",
+          "detector": "file_contains",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence elements ok in linux-install.log",
+          "evidence": [
+            "logs/linux-install.log"
+          ]
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/linux-install-PASS-20261211T062733Z.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:25:06Z",
+      "time": "2026-12-11T06:27:33Z",
       "name": "registration",
       "status": "PASS",
-      "detail": ""
+      "detail": "desktop entry Exec=/tmp/ib-online-home/.local/share/InkBridge/inkbridge",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/linux-registration-PASS-20261211T062733Z.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:25:07Z",
+      "time": "2026-12-11T06:27:35Z",
       "name": "launch",
       "status": "PASS",
-      "detail": ""
+      "detail": "window visible",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "gui",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "launch-linux-app.log",
+          "source": "file",
+          "detector": "file_contains",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence elements ok in linux-app.log",
+          "evidence": [
+            "logs/linux-app.log"
+          ]
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/linux-launch-PASS-20261211T062735Z.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:25:12Z",
+      "time": "2026-12-11T06:27:39Z",
       "name": "kindle",
       "status": "PASS",
-      "detail": ""
+      "detail": "Kindle mounted at /media/runner/Kindle",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/linux-kindle-PASS-20261211T062739Z.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:25:13Z",
+      "time": "2026-12-11T06:27:40Z",
       "name": "restart",
       "status": "PASS",
-      "detail": ""
+      "detail": "restart state preserved",
+      "verdict": "PASS",
+      "reason": "",
+      "level": "service",
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "detector": "",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok",
+          "evidence": []
+        },
+        {
+          "id": "restart-linux-app.log",
+          "source": "file",
+          "detector": "file_contains",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence elements ok in linux-app.log",
+          "evidence": [
+            "logs/linux-app.log"
+          ]
+        },
+        {
+          "id": "screenshot",
+          "source": "screenshot",
+          "detector": "screenshot_nonblank",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok",
+          "evidence": [
+            "screenshots/linux-restart-PASS-20261211T062741Z.png"
+          ]
+        }
+      ]
     },
     {
-      "time": "2026-12-11T01:25:13Z",
+      "time": "2026-12-11T06:27:41Z",
       "name": "session",
       "status": "SKIP",
-      "detail": "not applicable"
+      "detail": "not applicable",
+      "verdict": "SKIPPED",
+      "reason": "not applicable",
+      "level": "live",
+      "assertions": []
     }
   ],
   "screenshots": [
-    "screenshots/linux-install-PASS-20261211T012506Z.png",
-    "screenshots/linux-kindle-PASS-20261211T012512Z.png",
-    "screenshots/linux-launch-PASS-20261211T012507Z.png",
-    "screenshots/linux-registration-PASS-20261211T012506Z.png",
-    "screenshots/linux-restart-PASS-20261211T012513Z.png",
-    "screenshots/linux-session-SKIP-20261211T012513Z.png"
+    "screenshots/linux-install-PASS-20261211T062733Z.png",
+    "screenshots/linux-kindle-PASS-20261211T062739Z.png",
+    "screenshots/linux-launch-PASS-20261211T062735Z.png",
+    "screenshots/linux-registration-PASS-20261211T062733Z.png",
+    "screenshots/linux-restart-PASS-20261211T062741Z.png",
+    "screenshots/linux-session-SKIP-20261211T062741Z.png"
   ],
   "run_url": "",
-  "run_id": "48689632934"
+  "run_id": "48728011535"
 }

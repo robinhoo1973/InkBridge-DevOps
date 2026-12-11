@@ -1,26 +1,47 @@
 <!doctype html><html><head><meta charset='utf-8'><title>InkBridge E2E windows</title>
 <style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;line-height:1.45}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}pre{background:#f4f4f4;padding:.75rem;overflow:auto}img{max-width:100%;border:1px solid #ccc}</style></head><body>
 <h1>InkBridge E2E report: windows</h1>
-<p><strong>Verdict: PASS</strong><br><br>Product ref: <code>main</code><br>2026-12-11T01:17:22Z</p>
+<p><strong>Verdict: PASS</strong><br><br>Product ref: <code>main</code><br>Release tag: <code>v0.1.0-r10</code><br>2026-12-11T06:26:00Z</p>
 <h2>Phases</h2><table><tr><th>Phase</th><th>Status</th><th>Detail</th></tr>
 <tr><td>test</td><td>START</td><td><pre></pre></td></tr>
 <tr><td>desktop</td><td>START</td><td><pre></pre></td></tr>
 <tr><td>suite</td><td>PASS</td><td><pre>all cases completed</pre></td></tr>
 </table><h2>Cases</h2>
-<table><tr><th>Case</th><th>Status</th><th>Detail</th></tr>
-<tr><td>desktop</td><td>PASS</td><td><pre></pre></td></tr>
-<tr><td>install</td><td>PASS</td><td><pre>official install 0.1.0</pre></td></tr>
-<tr><td>registration</td><td>SKIP</td><td><pre>N/A: one-liner portable install has no Start Menu registration</pre></td></tr>
-<tr><td>launch</td><td>PASS</td><td><pre></pre></td></tr>
-<tr><td>kindle</td><td>PASS</td><td><pre>root=E:\ label=KINDLE</pre></td></tr>
-<tr><td>fixture</td><td>PASS</td><td><pre>clippings=93 sdr=True krds=34</pre></td></tr>
-<tr><td>write</td><td>PASS</td><td><pre></pre></td></tr>
-<tr><td>restart</td><td>PASS</td><td><pre></pre></td></tr>
-<tr><td>session</td><td>SKIP</td><td><pre>online=false</pre></td></tr>
+<table><tr><th>Case</th><th>Verdict</th><th>Suite status</th><th>Level</th><th>Detail</th></tr>
+<tr><td>desktop</td><td>PASS</td><td>PASS</td><td>gui</td><td><pre>desktop interactive</pre></td></tr>
+<tr><td>install</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>installed 0.1.0</pre></td></tr>
+<tr><td>registration</td><td>SKIPPED</td><td>SKIP</td><td>service</td><td><pre>N/A: one-liner portable install has no Start Menu registration</pre></td></tr>
+<tr><td>launch</td><td>PASS</td><td>PASS</td><td>gui</td><td><pre>window visible</pre></td></tr>
+<tr><td>kindle</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>Kindle mounted at E:\</pre></td></tr>
+<tr><td>fixture</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>clippings=93 sdr=True krds=34</pre></td></tr>
+<tr><td>write</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>write-probe verified</pre></td></tr>
+<tr><td>restart</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>restart state preserved</pre></td></tr>
+<tr><td>session</td><td>SKIPPED</td><td>SKIP</td><td>live</td><td><pre>online=false</pre></td></tr>
+</table>
+<h2>Assertions</h2>
+<table><tr><th>Case</th><th>Assertion</th><th>Source</th><th>Status</th><th>Evidence</th><th>Detail</th></tr>
+<tr><td>desktop</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>desktop</td><td>screenshot</td><td>screenshot</td><td>PASS</td><td>screenshots/desktop-PASS.png</td><td>screenshot elements ok</td></tr>
+<tr><td>install</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>install</td><td>install-windows-install.log</td><td>file</td><td>PASS</td><td>logs/windows-install.log</td><td>evidence elements ok in windows-install.log</td></tr>
+<tr><td>install</td><td>screenshot</td><td>screenshot</td><td>PASS</td><td>screenshots/install-PASS.png</td><td>screenshot elements ok</td></tr>
+<tr><td>launch</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>launch</td><td>launch-windows-app.log</td><td>file</td><td>PASS</td><td>logs/windows-app.log</td><td>evidence elements ok in windows-app.log</td></tr>
+<tr><td>launch</td><td>screenshot</td><td>screenshot</td><td>PASS</td><td>screenshots/launch-PASS.png</td><td>screenshot elements ok</td></tr>
+<tr><td>launch</td><td>windows-err.log</td><td>file</td><td>PASS</td><td>logs/windows-app.err.log</td><td>evidence elements ok in windows-app.err.log</td></tr>
+<tr><td>kindle</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>kindle</td><td>screenshot</td><td>screenshot</td><td>PASS</td><td>screenshots/kindle-PASS.png</td><td>screenshot elements ok</td></tr>
+<tr><td>fixture</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>fixture</td><td>screenshot</td><td>screenshot</td><td>PASS</td><td>screenshots/fixture-PASS.png</td><td>screenshot elements ok</td></tr>
+<tr><td>write</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>write</td><td>screenshot</td><td>screenshot</td><td>PASS</td><td>screenshots/write-PASS.png</td><td>screenshot elements ok</td></tr>
+<tr><td>restart</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>restart</td><td>restart-windows-app.log</td><td>file</td><td>PASS</td><td>logs/windows-app.log</td><td>evidence elements ok in windows-app.log</td></tr>
+<tr><td>restart</td><td>screenshot</td><td>screenshot</td><td>PASS</td><td>screenshots/restart-PASS.png</td><td>screenshot elements ok</td></tr>
+<tr><td>restart</td><td>windows-err.log</td><td>file</td><td>PASS</td><td>logs/windows-app.err.log</td><td>evidence elements ok in windows-app.err.log</td></tr>
 </table>
 <h2>Screenshots</h2>
 <figure><img src='screenshots/desktop-PASS.png'><figcaption>desktop-PASS.png</figcaption></figure>
-<figure><img src='screenshots/desktop-probe.png'><figcaption>desktop-probe.png</figcaption></figure>
 <figure><img src='screenshots/fixture-PASS.png'><figcaption>fixture-PASS.png</figcaption></figure>
 <figure><img src='screenshots/install-PASS.png'><figcaption>install-PASS.png</figcaption></figure>
 <figure><img src='screenshots/kindle-PASS.png'><figcaption>kindle-PASS.png</figcaption></figure>

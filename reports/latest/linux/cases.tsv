@@ -1,6 +1,6 @@
-2026-12-11T01:25:06Z	install	PASS	one-liner 0.1.0-r8
-2026-12-11T01:25:06Z	registration	PASS	
-2026-12-11T01:25:07Z	launch	PASS	
-2026-12-11T01:25:12Z	kindle	PASS	
-2026-12-11T01:25:13Z	restart	PASS	
-2026-12-11T01:25:13Z	session	SKIP	not applicable
+2026-12-11T06:27:33Z	install	PASS	installed 0.1.0-r10
+2026-12-11T06:27:33Z	registration	PASS	desktop entry Exec=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
+2026-12-11T06:27:35Z	launch	PASS	window visible
+2026-12-11T06:27:39Z	kindle	PASS	Kindle mounted at /media/runner/Kindle
+2026-12-11T06:27:40Z	restart	PASS	restart state preserved
+2026-12-11T06:27:41Z	session	SKIP	not applicable
