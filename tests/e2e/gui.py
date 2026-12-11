@@ -223,11 +223,22 @@ class GUI:
                 w.top = int(vals.get("Y", 0))
                 w.width = int(vals.get("WIDTH", 0))
                 w.height = int(vals.get("HEIGHT", 0))
-                w.activate = lambda wid=wid: subprocess.call(["xdotool", "windowactivate", wid], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                w.activate = lambda wid=wid: self._activate_x11(wid)
                 return w
             except Exception:
                 continue
         return None
+
+    def _activate_x11(self, wid):
+        # Openbox under hosted X11 can ignore a bare windowactivate; EWMH
+        # activation via wmctrl followed by a synchronous xdotool activate
+        # makes the first synthesized click land on the app.
+        for cmd in (["wmctrl", "-i", "-a", str(wid)],
+                    ["xdotool", "windowactivate", "--sync", str(wid)]):
+            try:
+                subprocess.call(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            except Exception:
+                pass
 
     def _window_pid(self, window):
         if not IS_WIN:
