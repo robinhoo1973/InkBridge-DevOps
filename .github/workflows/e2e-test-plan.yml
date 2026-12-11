@@ -44,7 +44,7 @@ jobs:
           python -m pip install --quiet pyautogui pygetwindow pyzbar pillow
           if [ "${{ matrix.name }}" = "linux" ]; then
             sudo apt-get update -qq
-            sudo apt-get install -y -qq xvfb x11-apps imagemagick scrot xdotool wmctrl libzbar0 openbox gnome-screenshot libgl1-mesa-dri libglx-mesa0 libegl-mesa0
+            sudo apt-get install -y -qq xvfb x11-apps imagemagick scrot xdotool wmctrl libzbar0 openbox gnome-screenshot libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev
           fi
           if [ "${{ matrix.name }}" = "macos" ]; then
             brew install zbar >/dev/null 2>&1 || true
@@ -61,6 +61,25 @@ jobs:
           openbox >/tmp/openbox.log 2>&1 &
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
           echo "XAUTHORITY=$XAUTHORITY" >> "$GITHUB_ENV"
+      - name: Checkout product for e2e GUI
+        uses: actions/checkout@v4
+        with:
+          repository: robinhoo1973/InkBridge
+          ref: ${{ inputs.product_ref || 'main' }}
+          path: product
+          token: ${{ secrets.PRODUCT_TOKEN || github.token }}
+      - uses: actions/setup-go@v5
+        if: matrix.name == 'linux'
+        with:
+          go-version: "1.24.4"
+          cache-dependency-path: product/go/go.sum
+      - name: Build e2e GUI observer
+        if: matrix.name == 'linux'
+        shell: bash
+        run: |
+          mkdir -p e2e-bin
+          (cd product/go && CGO_ENABLED=1 go build -tags e2e -trimpath -o "$GITHUB_WORKSPACE/e2e-bin/inkbridge-e2e-gui" ./cmd/inkbridge-e2e-gui)
+          echo "INKBRIDGE_E2E_GUI_BIN=$GITHUB_WORKSPACE/e2e-bin/inkbridge-e2e-gui" >> "$GITHUB_ENV"
       - name: Resolve InkBridge release tag
         shell: bash
         env:
@@ -96,8 +115,20 @@ jobs:
           retention-days: 30
 
   product-api:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux
+          - os: windows-latest
+            name: windows
+          - os: macos-latest
+            name: macos
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    env:
+      E2E_GUI: ${{ matrix.name == 'linux' && 'auto' || 'false' }}
     steps:
       - uses: actions/checkout@v4
       - name: Checkout product
@@ -112,6 +143,7 @@ jobs:
           go-version: "1.24.4"
           cache-dependency-path: product/go/go.sum
       - name: Install GUI build dependencies
+        if: matrix.name == 'linux'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dri libglx-mesa0 libegl-mesa0 xvfb
@@ -123,7 +155,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-product-api
+          name: e2e-product-api-${{ matrix.name }}
           path: product-api/
           if-no-files-found: warn
           retention-days: 14

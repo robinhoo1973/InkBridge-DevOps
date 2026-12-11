@@ -48,6 +48,7 @@ class GUI:
         self.env = env
         self.proc = None
         self.window = None
+        self.start_error = ""
         self.e2e_bin = os.environ.get("INKBRIDGE_E2E_GUI_BIN", "")
         self.e2e = bool(self.e2e_bin)
         # One snapshot file per GUI instance (case), so later cases cannot
