@@ -237,6 +237,23 @@ Hover 用固定尺寸窗口、固定主题、固定书籍集；比较封面区�
 
 实现：`tests/e2e/decision.py` 的 `adjudicate()` 是唯一最终判定入口；handler 只能提出建议状态。
 
+## 9. 用例脚本映射
+
+| 用例 | 脚本实现 | 当前证据 |
+|---|---|---|
+| TC-003 | `tests/e2e/gui_cases.py:tc003` 点击账号入口、截图、pyzbar 解码 | Linux PASS；Windows/macOS BLOCKED（hosted OpenGL） |
+| TC-004 | `tc004` 注入 credentials、启动、状态库目录计数 | 需 `WEREAD_CREDENTIALS_B64` |
+| TC-005 | `tc005` 账号面板重置前置检查 | 需账号 + logout UI hook |
+| TC-006 | `runner.py:case_tc006` 卷标/挂载/fixture | 需 `--kindle-root` |
+| TC-007 | `gui_cases.py:tc007` Kindle chip + 截图差异 | 需 Kindle + GUI |
+| TC-008 | `tc008` fake `INKBRIDGE_BROWSER` 捕获 `--app=` URL | Linux PASS；入口 URL 断言 |
+| TC-009/010 | `tc009`/`tc010` 窗口几何、双击、按钮 | 需 EWMH 窗口管理器；当前 Linux WM 下 BLOCKED |
+| TC-011/012/013 | `tc011`–`tc013` 封面坐标、截图差异 | 需账号 + 固定书目 |
+| TC-014 | `tc014` 下载 fixture 前置校验 | 需账号、测试书、文件状态 |
+| TC-015–020 | `tc015`–`tc020` 同步按钮 + SQLite annotation/tombstone 计数 | 需 `WEREAD_TEST_BOOK_ID` 与可回滚云端 fixture |
+
+所有 handler 只提出状态；最终由 `decision.py:adjudicate()` 复核，缺证据/缺前置/依赖失败自动降级为 ERROR 或 BLOCKED。
+
 ## 9. 自动化入口
 
 - 用例注册表：`tests/e2e/plan.json`
