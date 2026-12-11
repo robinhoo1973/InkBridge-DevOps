@@ -163,6 +163,7 @@ class Result:
         self.reason = reason
         self.evidence = evidence or []
         self.fix = fix
+        self.assertions = []
         self.started = now()
         self.duration_ms = 0
 
@@ -173,6 +174,7 @@ class Result:
             "phase": self.case["phase"],
             "priority": self.case["priority"],
             "automation": self.case["automation"],
+            "level": self.case.get("level", "service"),
             "depends": self.case.get("depends", []),
             "execution_time": self.started,
             "duration_ms": self.duration_ms,
@@ -181,6 +183,7 @@ class Result:
             "actual": self.actual,
             "failure_reason": self.reason,
             "evidence": self.evidence,
+            "assertions": self.assertions,
             "suggested_fix": self.fix,
         }
 
@@ -356,9 +359,7 @@ def main():
             res.evidence.append(str(env.app_bin))
         res.evidence.append(str(case_dir))
         res.evidence.append(str(env.diagnostics))
-        res.status, res.actual, res.reason, res.fix = adjudicate(
-            case, res.status, res.actual, res.reason, res.evidence, res.fix
-        )
+        res.status, res.reason, res.assertions = adjudicate(case, res)
         res.duration_ms = int((time.time() - started) * 1000)
         result_by_id[cid] = res
         results.append(res.as_dict())

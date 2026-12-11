@@ -1,9 +1,11 @@
-"""Adjudication rules for the E2E test plan.
+"""Deterministic adjudication for the E2E test plan.
 
-Handlers propose a result; this module owns the final decision. A handler may
-not turn missing evidence, a missing dependency or a missing fixture into PASS.
+Handlers collect observations and evidence; this module is the only place that
+decides PASS/FAIL/ERROR/BLOCKED/SKIPPED. It never trusts a handler-provided
+status and never calls an agent or an LLM.
 """
 import os
+import re
 
 PASS = "PASS"
 FAIL = "FAIL"
@@ -11,10 +13,7 @@ ERROR = "ERROR"
 BLOCKED = "BLOCKED"
 SKIPPED = "SKIPPED"
 
-# Cases whose evidence must include a real screen capture. Others may PASS with
-# state/file/API evidence only.
-SCREENSHOT_REQUIRED = {"TC-003", "TC-007", "TC-009", "TC-010", "TC-011", "TC-012", "TC-013"}
-GUI_PHASES = {2, 5, 6, 7}
+SCREENSHOT_SUFFIXES = (".png", ".jpg", ".jpeg")
 
 
 def _exists(path):
@@ -24,39 +23,122 @@ def _exists(path):
         return False
 
 
-def _screenshot_ok(evidence):
-    for item in evidence:
+def _files(evidence):
+    out = []
+    for item in evidence or []:
         p = str(item)
-        if p.lower().endswith((".png", ".jpg", ".jpeg")) and _exists(p):
+        if _exists(p) and os.path.isfile(p):
+            out.append(p)
+    return out
+
+
+def _screenshot_ok(evidence, min_bytes=1024):
+    for path in _files(evidence):
+        if not path.lower().endswith(SCREENSHOT_SUFFIXES):
+            continue
+        try:
+            if os.path.getsize(path) < min_bytes:
+                continue
+            # Optional decode check; P1/JPEG remains valid without PIL.
             try:
-                if os.path.getsize(p) > 1024:
-                    return True
-            except OSError:
+                from PIL import Image
+                with Image.open(path) as image:
+                    image.verify()
+                    if image.size[0] < 32 or image.size[1] < 32:
+                        continue
+            except ImportError:
                 pass
+            return True
+        except OSError:
+            continue
     return False
 
 
-def adjudicate(case, proposed, actual, reason="", evidence=None, fix=""):
-    """Return the final status and the reason that forced any downgrade.
+def _named_files(evidence, names):
+    wanted = {str(n) for n in names or []}
+    return [p for p in _files(evidence) if os.path.basename(p) in wanted or p in wanted]
 
-    Rules:
-    - PASS requires non-empty actual result and at least one existing evidence
-      item; GUI cases require a non-trivial screenshot.
-    - BLOCKED/FAIL/ERROR require a reason.
-    - A handler cannot return PASS when its own required artifact is absent.
-    - Unknown status is ERROR, never PASS.
+
+def _text_has(pattern, text):
+    try:
+        return re.search(pattern, text or "", re.IGNORECASE | re.MULTILINE) is not None
+    except re.error:
+        return False
+
+
+def _check_actual(assertion, actual):
+    for pattern in assertion.get("present", []):
+        if not _text_has(pattern, actual):
+            return False, "missing expected output element /%s/" % pattern
+    for pattern in assertion.get("absent", []):
+        if _text_has(pattern, actual):
+            return False, "forbidden output element /%s/ present" % pattern
+    return True, "output elements ok"
+
+
+def _check_evidence(assertion, evidence):
+    detector = assertion.get("detector", "file_nonempty")
+    if detector == "screenshot":
+        ok = _screenshot_ok(evidence)
+        return ok, "screenshot %s" % ("present" if ok else "missing or too small")
+    if detector == "file_nonempty":
+        paths = _named_files(evidence, assertion.get("names", []))
+        if not paths:
+            paths = _files(evidence)
+        ok = any(os.path.getsize(p) > 0 for p in paths)
+        return ok, "evidence file %s" % ("present" if ok else "missing/empty")
+    if detector == "file_contains":
+        patterns = assertion.get("present", [])
+        absent = assertion.get("absent", [])
+        paths = _named_files(evidence, assertion.get("names", [])) or _files(evidence)
+        for path in paths:
+            try:
+                text = open(path, encoding="utf-8", errors="replace").read()
+            except OSError:
+                continue
+            if all(_text_has(p, text) for p in patterns) and not any(_text_has(p, text) for p in absent):
+                return True, "evidence %s matched" % os.path.basename(path)
+        return False, "required evidence elements absent"
+    return False, "unknown detector %r" % detector
+
+
+def evaluate_assertions(case, result):
+    """Return assertion checks and the first failure, if any."""
+    checks = []
+    for assertion in case.get("assertions", []):
+        source = assertion.get("source", "actual")
+        if source == "actual":
+            ok, detail = _check_actual(assertion, getattr(result, "actual", ""))
+        elif source == "evidence":
+            ok, detail = _check_evidence(assertion, getattr(result, "evidence", []))
+        else:
+            ok, detail = False, "unknown assertion source %r" % source
+        checks.append({"id": assertion.get("id", "assertion"), "source": source, "ok": ok, "detail": detail})
+        if not ok:
+            return checks, checks[-1]["detail"]
+    return checks, ""
+
+
+def adjudicate(case, result):
+    """Return (status, reason, assertion_checks).
+
+    result is a runner.Result-like object with status/actual/reason/evidence/fix.
+    A handler's PASS is never accepted without declared, passing assertions.
     """
-    evidence = list(evidence or [])
+    proposed = getattr(result, "status", "")
+    reason = (getattr(result, "reason", "") or "").strip()
     if proposed not in (PASS, FAIL, ERROR, BLOCKED, SKIPPED):
-        return ERROR, actual, "invalid status %r" % proposed, fix
-    if proposed == PASS:
-        if not actual.strip():
-            return ERROR, actual, "PASS without an actual result", fix
-        if not any(_exists(x) for x in evidence):
-            return ERROR, actual, "PASS without existing evidence", fix
-        if (case["id"] in SCREENSHOT_REQUIRED or case["phase"] in GUI_PHASES) and not _screenshot_ok(evidence):
-            return ERROR, actual, "PASS without a valid screenshot", fix
-        return PASS, actual, reason, fix
-    if proposed in (FAIL, ERROR, BLOCKED) and not reason.strip():
-        return ERROR, actual, "status %s without a reason" % proposed, fix
-    return proposed, actual, reason, fix
+        return ERROR, "invalid status %r" % proposed, []
+    if proposed != PASS:
+        if proposed in (FAIL, ERROR, BLOCKED) and not reason:
+            return ERROR, "status %s without a reason" % proposed, []
+        return proposed, reason, []
+    assertions = case.get("assertions", [])
+    if not assertions:
+        return ERROR, "PASS without declared assertions", []
+    checks, failure = evaluate_assertions(case, result)
+    if failure:
+        return FAIL, failure, checks
+    if not str(getattr(result, "actual", "")).strip():
+        return ERROR, "PASS without an actual result", checks
+    return PASS, "", checks
