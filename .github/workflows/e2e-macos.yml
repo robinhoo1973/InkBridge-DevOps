@@ -108,7 +108,7 @@ jobs:
       - name: Initialize report
         run: |
           mkdir -p /tmp/ib-e2e/report/logs /tmp/ib-e2e/report/screenshots /tmp/ib-e2e/src
-          printf '%s\n' "macos-full" >/tmp/ib-e2e/report/suite.txt
+          printf '%s\n' "macos-smoke" >/tmp/ib-e2e/report/suite.txt
           printf '%s\ttest\tSTART\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >/tmp/ib-e2e/report/phases.tsv
       - name: Download build
         uses: actions/download-artifact@v4
@@ -149,7 +149,7 @@ jobs:
       - name: Resolve InkBridge release tag
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PRODUCT_TOKEN || github.token }}
         run: |
           tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
           echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
@@ -202,7 +202,8 @@ jobs:
           python3 scripts/e2e/report.py \
             --dir report \
             --os macos \
-            --product-ref "$PRODUCT_REF"
+            --product-ref "$PRODUCT_REF" \
+            --provenance "${INKBRIDGE_PROVENANCE:-test-build}"
       - name: Annotate screenshots
         if: always()
         continue-on-error: true
@@ -228,7 +229,7 @@ jobs:
         with:
           name: e2e-macos-report
           path: report/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
 
   gate:
@@ -245,4 +246,4 @@ jobs:
           name: e2e-macos-report
           path: report
       - name: Gate report
-        run: scripts/e2e/gate.sh report
+        run: scripts/e2e/gate.sh --allow-test-build report

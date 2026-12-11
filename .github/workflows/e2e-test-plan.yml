@@ -65,7 +65,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: robinhoo1973/InkBridge
-          ref: ${{ inputs.product_ref || 'main' }}
+          ref: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
           path: product
           token: ${{ secrets.PRODUCT_TOKEN || github.token }}
       - uses: actions/setup-go@v5
@@ -83,7 +83,7 @@ jobs:
       - name: Resolve InkBridge release tag
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PRODUCT_TOKEN || github.token }}
         run: |
           tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
           echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
@@ -105,6 +105,21 @@ jobs:
         if: always()
         shell: bash
         run: python tests/e2e/check_results.py --dir plan
+      - name: Verify plan HTML report
+        if: always()
+        shell: bash
+        run: |
+          shopt -s nullglob
+          verdicts=(plan/*/verdict)
+          if [ "${#verdicts[@]}" -eq 0 ]; then
+            echo "no plan verdict under plan/" >&2
+            exit 1
+          fi
+          latest=$(printf '%s\n' "${verdicts[@]}" | sort | tail -n1)
+          dir=${latest%/verdict}
+          for f in "$dir/index.html" "$dir/report.html" "$dir/results.json" "$latest" "$dir/README.txt"; do
+            [ -s "$f" ] || { echo "missing plan report file: $f" >&2; exit 1; }
+          done
       - name: Upload plan report
         if: always()
         uses: actions/upload-artifact@v4
@@ -142,22 +157,27 @@ jobs:
         with:
           go-version: "1.24.4"
           cache-dependency-path: product/go/go.sum
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install GUI build dependencies
         if: matrix.name == 'linux'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dri libglx-mesa0 libegl-mesa0 xvfb
+          sudo apt-get install -y -qq libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev libgl1-mesa-dri libglx-mesa0 libegl-mesa0 xvfb xdotool
       - name: Run product test-build APIs
         shell: bash
         run: |
           chmod +x scripts/e2e/run-product-api.sh
           PRODUCT_REPO="$GITHUB_WORKSPACE/product" scripts/e2e/run-product-api.sh "$GITHUB_WORKSPACE/product-api"
-      - name: Render product API report
+      - name: Remove test-build binaries
         if: always()
         shell: bash
-        run: |
-          python scripts/e2e/product_api_report.py --dir product-api || true
-          rm -f product-api/inkbridge-e2e product-api/inkbridge-e2e-gui
+        run: rm -f product-api/inkbridge-e2e product-api/inkbridge-e2e-gui
+      - name: Validate product API report
+        if: always()
+        shell: bash
+        run: scripts/e2e/check_report.sh product-api/report
       - name: Upload product test-build observations
         if: always()
         uses: actions/upload-artifact@v4

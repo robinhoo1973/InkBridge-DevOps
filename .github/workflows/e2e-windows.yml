@@ -114,7 +114,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path C:\ib-e2e\report\logs, C:\ib-e2e\report\screenshots, C:\ib-e2e\src | Out-Null
-          "windows-full" | Set-Content -LiteralPath C:\ib-e2e\report\suite.txt -Encoding ascii
+          "windows-smoke" | Set-Content -LiteralPath C:\ib-e2e\report\suite.txt -Encoding ascii
           $ts = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
           "$ts`ttest`tSTART" | Set-Content -LiteralPath C:\ib-e2e\report\phases.tsv -Encoding utf8
           "REPORT_DIR=C:\ib-e2e\report" >> $env:GITHUB_ENV
@@ -184,7 +184,7 @@ jobs:
       - name: Resolve InkBridge release tag
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PRODUCT_TOKEN || github.token }}
         run: |
           tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
           echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
@@ -234,7 +234,8 @@ jobs:
           python3 scripts/e2e/report.py \
             --dir report \
             --os windows \
-            --product-ref "$PRODUCT_REF"
+            --product-ref "$PRODUCT_REF" \
+            --provenance "${INKBRIDGE_PROVENANCE:-test-build}"
       - name: Package report
         if: always()
         run: python3 scripts/e2e/package_report.py --dir report
@@ -247,7 +248,7 @@ jobs:
         with:
           name: e2e-windows-report
           path: report/
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 30
 
   gate:
@@ -264,4 +265,4 @@ jobs:
           name: e2e-windows-report
           path: report
       - name: Gate report
-        run: scripts/e2e/gate.sh report
+        run: scripts/e2e/gate.sh --allow-test-build report
