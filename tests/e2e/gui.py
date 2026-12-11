@@ -288,6 +288,20 @@ class GUI:
         w = self.window
         if not w:
             return None
+        # Maximize/restore moves and resizes the X11 client window; the object
+        # returned by wait_window keeps the startup geometry.
+        if IS_LINUX and getattr(w, "id", None):
+            try:
+                out = subprocess.check_output(
+                    ["xdotool", "getwindowgeometry", "--shell", str(w.id)],
+                    text=True, stderr=subprocess.DEVNULL)
+                vals = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
+                w.left = int(vals.get("X", w.left))
+                w.top = int(vals.get("Y", w.top))
+                w.width = int(vals.get("WIDTH", w.width))
+                w.height = int(vals.get("HEIGHT", w.height))
+            except Exception:
+                pass
         return {"left": int(w.left), "top": int(w.top), "width": int(w.width), "height": int(w.height)}
 
     def click_rel(self, rx, ry, clicks=1):

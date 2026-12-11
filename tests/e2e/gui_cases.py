@@ -18,6 +18,7 @@ from gui import GUI, GUIUnavailable, decode_qr, widget_ready
 
 IS_WIN = platform.system() == "Windows"
 IS_MAC = platform.system() == "Darwin"
+IS_LINUX = platform.system() == "Linux"
 
 
 def _res(case, status, actual, reason="", evidence=None, fix=""):
@@ -76,6 +77,16 @@ def _stop(gui, case_dir):
         gui.close()
     except Exception:
         pass
+
+
+def _x11_visible(pid):
+    try:
+        out = subprocess.check_output(
+            ["xdotool", "search", "--onlyvisible", "--pid", str(pid)],
+            text=True, stderr=subprocess.DEVNULL)
+        return bool(out.strip())
+    except Exception:
+        return False
 
 
 def _click_named(gui, name, rx, ry, clicks=1):
@@ -257,6 +268,31 @@ def tc009(env, case):
     win = gui.start(local_only=True)
     if not win:
         return _no_window(case, env, gui)
+    if gui.e2e:
+        if not IS_LINUX:
+            _stop(gui, env.run_dir)
+            return _blocked(case, "e2e window controls are bound to X11 only",
+                            "Add a Quartz/Win32 control adapter, or run the e2e lane on Linux.")
+        if not gui.wait_widget_stable("window_maximize", timeout=30):
+            shot = gui.screenshot(env.run_dir / "TC-009-window.png")
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "window_maximize bounds unavailable",
+                        "snapshot has no stable window_maximize", [str(shot)],
+                        "Wait for the custom titlebar to lay out.")
+        gui.click_widget("window_maximize")
+        maxed = gui.wait_snapshot(lambda s: s.get("maximized") is True, timeout=10)
+        gui.wait_widget_stable("window_maximize", timeout=10)
+        gui.click_widget("window_maximize")
+        restored = gui.wait_snapshot(lambda s: s.get("maximized") is False, timeout=10)
+        shot = gui.screenshot(env.run_dir / "TC-009-window.png")
+        _stop(gui, env.run_dir)
+        if maxed and restored:
+            return _res(case, "PASS", "maximize/restore toggled snapshot.maximized via window_maximize",
+                        "", [str(gui.snapshot_path), str(shot)], "")
+        return _res(case, "FAIL", "window_maximize did not toggle maximize/restore",
+                    "maxed=%s restored=%s" % (bool(maxed), bool(restored)),
+                    [str(gui.snapshot_path), str(shot)],
+                    "Verify the titlebar control and snapshot.maximized.")
     before = gui.rect()
     gui.double_click_title()
     time.sleep(1)
@@ -274,7 +310,6 @@ def tc009(env, case):
         return _res(case, "PASS", "maximize/restore geometry changed and restored (coordinate-fallback:titlebar)", "", [str(shot)], "")
     return _res(case, "BLOCKED", "window manager did not apply maximize/restore", "before=%s maxed=%s restored=%s" % (before, maxed, restored), [str(shot)], "Use a window manager with EWMH support or add a geometry test hook.")
 
-
 def tc010(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
@@ -282,6 +317,63 @@ def tc010(env, case):
     win = gui.start(local_only=True)
     if not win:
         return _no_window(case, env, gui)
+    if gui.e2e:
+        if not IS_LINUX:
+            _stop(gui, env.run_dir)
+            return _blocked(case, "e2e window controls are bound to X11 only",
+                            "Add a Quartz/Win32 control adapter, or run the e2e lane on Linux.")
+        wid = getattr(gui.window, "id", None)
+        pid = gui.proc.pid if gui.proc else 0
+        if not wid or not gui.wait_widget_stable("window_minimize", timeout=30):
+            shot = gui.screenshot(env.run_dir / "TC-010-buttons.png")
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "window_minimize bounds/window id unavailable",
+                        "wid=%r snapshot has no stable window_minimize" % (wid,),
+                        [str(shot)], "Wait for the custom titlebar to lay out.")
+        gui.click_widget("window_minimize")
+        minimized = bool(gui.wait_snapshot(lambda s: s.get("minimized") is True, timeout=10))
+        deadline = time.time() + 5
+        gone = False
+        while time.time() < deadline:
+            if not _x11_visible(pid):
+                gone = True
+                break
+            time.sleep(0.1)
+        subprocess.call(["wmctrl", "-i", "-a", str(wid)],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        visible = False
+        deadline = time.time() + 10
+        while time.time() < deadline:
+            if _x11_visible(pid):
+                visible = True
+                break
+            time.sleep(0.1)
+        maxed = restored = None
+        if visible and gui.wait_widget_stable("window_maximize", timeout=10):
+            gui.click_widget("window_maximize")
+            maxed = gui.wait_snapshot(lambda s: s.get("maximized") is True, timeout=10)
+            gui.wait_widget_stable("window_maximize", timeout=10)
+            gui.click_widget("window_maximize")
+            restored = gui.wait_snapshot(lambda s: s.get("maximized") is False, timeout=10)
+        shot = gui.screenshot(env.run_dir / "TC-010-buttons.png")
+        closed = False
+        if gui.wait_widget_stable("window_close", timeout=10):
+            gui.click_widget("window_close")
+            deadline = time.time() + 10
+            while time.time() < deadline:
+                if gui.proc and gui.proc.poll() is not None:
+                    closed = True
+                    break
+                time.sleep(0.1)
+        _stop(gui, env.run_dir)
+        if minimized and gone and visible and maxed and restored and closed:
+            return _res(case, "PASS", "minimize/maximize/restore/close controls reacted via snapshot widgets",
+                        "", [str(gui.snapshot_path), str(shot)], "")
+        return _res(case, "FAIL", "window controls did not reach expected states",
+                    "minimized=%s gone=%s visible=%s maxed=%s restored=%s closed=%s" % (
+                        minimized, gone, visible, bool(maxed), bool(restored), closed),
+                    [str(gui.snapshot_path), str(shot)],
+                    "Verify the titlebar controls and snapshot lifecycle fields.")
     before = gui.rect()
     if not before:
         return _res(case, "BLOCKED", "window geometry unavailable", "pygetwindow returned no rect", [], "Use platform window APIs.")
@@ -311,6 +403,7 @@ def tc010(env, case):
     if closed and maxed_changed and restored_ok:
         return _res(case, "PASS", "minimize/maximize/restore/close controls reacted; minimized=%s (coordinate-fallback:titlebar)" % minimized, "", [str(shot)])
     return _res(case, "BLOCKED", "window controls did not reach expected states in this environment", "minimized=%s before=%s maxed=%s restored=%s closed=%s" % (minimized, before, maxed, restored, closed), [str(shot)], "Use a supported window manager or add stable window-control test hooks.")
+
 
 def tc011(env, case):
     if _books(env) <= 0:
