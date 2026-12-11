@@ -21,5 +21,12 @@ if [ -z "$python" ]; then
     exit 1
   fi
 fi
-"$python" "$here/validate_report.py" --dir "$dir"
+validator="$here/validate_report.py"
+report_dir="$dir"
+if command -v cygpath >/dev/null 2>&1; then
+  # Windows Python cannot open MSYS /d/... paths.
+  validator=$(cygpath -w "$validator")
+  report_dir=$(cygpath -w "$report_dir")
+fi
+"$python" "$validator" --dir "$report_dir"
 echo "report package ok: $dir"
