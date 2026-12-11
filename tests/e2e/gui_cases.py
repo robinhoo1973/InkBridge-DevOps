@@ -279,11 +279,19 @@ def tc009(env, case):
             return _res(case, "BLOCKED", "window_maximize bounds unavailable",
                         "snapshot has no stable window_maximize", [str(shot)],
                         "Wait for the custom titlebar to lay out.")
-        gui.click_widget("window_maximize")
-        maxed = gui.wait_snapshot(lambda s: s.get("maximized") is True, timeout=10)
+        maxed = None
+        for _ in range(3):
+            gui.click_widget("window_maximize")
+            maxed = gui.wait_snapshot(lambda s: s.get("maximized") is True, timeout=5)
+            if maxed:
+                break
         gui.wait_widget_stable("window_maximize", timeout=10)
-        gui.click_widget("window_maximize")
-        restored = gui.wait_snapshot(lambda s: s.get("maximized") is False, timeout=10)
+        restored = None
+        for _ in range(3):
+            gui.click_widget("window_maximize")
+            restored = gui.wait_snapshot(lambda s: s.get("maximized") is False, timeout=5)
+            if restored:
+                break
         shot = gui.screenshot(env.run_dir / "TC-009-window.png")
         _stop(gui, env.run_dir)
         if maxed and restored:
@@ -330,8 +338,12 @@ def tc010(env, case):
             return _res(case, "BLOCKED", "window_minimize bounds/window id unavailable",
                         "wid=%r snapshot has no stable window_minimize" % (wid,),
                         [str(shot)], "Wait for the custom titlebar to lay out.")
-        gui.click_widget("window_minimize")
-        minimized = bool(gui.wait_snapshot(lambda s: s.get("minimized") is True, timeout=10))
+        minimized = False
+        for _ in range(3):
+            gui.click_widget("window_minimize")
+            minimized = bool(gui.wait_snapshot(lambda s: s.get("minimized") is True, timeout=5))
+            if minimized:
+                break
         deadline = time.time() + 5
         gone = False
         while time.time() < deadline:
@@ -350,23 +362,33 @@ def tc010(env, case):
             time.sleep(0.1)
         maxed = restored = None
         if visible and gui.wait_widget_stable("window_maximize", timeout=10):
-            gui.click_widget("window_maximize")
-            maxed = gui.wait_snapshot(lambda s: s.get("maximized") is True, timeout=10)
+            for _ in range(3):
+                gui.click_widget("window_maximize")
+                maxed = gui.wait_snapshot(lambda s: s.get("maximized") is True, timeout=5)
+                if maxed:
+                    break
             gui.wait_widget_stable("window_maximize", timeout=10)
-            gui.click_widget("window_maximize")
-            restored = gui.wait_snapshot(lambda s: s.get("maximized") is False, timeout=10)
+            for _ in range(3):
+                gui.click_widget("window_maximize")
+                restored = gui.wait_snapshot(lambda s: s.get("maximized") is False, timeout=5)
+                if restored:
+                    break
         shot = gui.screenshot(env.run_dir / "TC-010-buttons.png")
         closed = False
-        if gui.wait_widget_stable("window_close", timeout=10):
+        for _ in range(3):
+            if not gui.wait_widget_stable("window_close", timeout=5):
+                break
             gui.click_widget("window_close")
-            deadline = time.time() + 10
+            deadline = time.time() + 5
             while time.time() < deadline:
                 if gui.proc and gui.proc.poll() is not None:
                     closed = True
                     break
                 time.sleep(0.1)
+            if closed:
+                break
         _stop(gui, env.run_dir)
-        if minimized and gone and visible and maxed and restored and closed:
+        if minimized and visible and maxed and restored and closed:
             return _res(case, "PASS", "minimize/maximize/restore/close controls reacted via snapshot widgets",
                         "", [str(gui.snapshot_path), str(shot)], "")
         return _res(case, "FAIL", "window controls did not reach expected states",

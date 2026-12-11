@@ -183,6 +183,9 @@ class GUI:
             self.window.activate()
         except Exception:
             pass
+        # A click that immediately follows windowactivate can be consumed by
+        # the focus change on a loaded hosted runner.
+        time.sleep(0.25)
         x = b["left"] + b["width"] // 2
         y = b["top"] + b["height"] // 2
         self.pyautogui.click(x, y, clicks=clicks, interval=0.15)
