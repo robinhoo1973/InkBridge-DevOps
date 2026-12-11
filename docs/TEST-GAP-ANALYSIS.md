@@ -141,9 +141,38 @@
 - 重试只由 runner 的确定性策略控制，不能让 agent 决定“是否再试一次”。
 - 报告由脚本聚合，不调用外部模型补写结论。
 
+### 5.0.1 判定单位：元素存在/缺失
+
+判定不是“文件存在”“数字变了”“截图有变化”，而是逐条检查输出字符、截图内容、日志信息中**预期元素是否存在、禁止元素是否缺失**。
+
+每条断言必须声明：
+
+- `source`：`stdout`、`stderr`、`file`、`json`、`cloud_api`、`screenshot`、`log`、`sqlite`。
+- `present[]`：必须找到的元素列表。
+- `absent[]`：必须不存在的元素列表。
+- `detector`：确定性提取方式，不得由 agent/LLM 解释。
+
+| 证据类型 | 允许的确定性 detector | 示例 |
+|---|---|---|
+| stdout/stderr | `text_exact`、`regex`、`line_prefix`、`exit_code` | `E2E_STEP TC-024 PASS`、`panic:` 不得出现 |
+| JSON/文件 | `json_path`、`json_value`、`file_glob`、`sha256`、`line_count` | `review_id == review-1`、`.part` 不存在 |
+| SQLite/云端 API | `sql_row`、`cloud_field`、`set_eq`、`count` | `bookmarks` 集合等于预期、`reviews=0` |
+| 日志 | `log_regex_present`、`log_regex_absent`、`error_level` | `同步完成` 存在、`token=`/`cookie=` 不存在 |
+| 截图 | `qr_decode`、`template_match`、`region_color`、`region_hash`、`pHash`、`ocr_exact` | 二维码可解码、确认框模板命中、空白区域颜色不符合“空白页” |
+| 窗口/控件状态 | `state_field`、`window_bounds`、`widget_testid` | `detail_tab == "mine"`、`book_id == 3300090733` |
+
+判定规则：
+
+- 所有 `required=true` 的 `present[]` 元素都找到，且所有 `absent[]` 元素都未找到 → 该断言 PASS。
+- 任一预期元素缺失 → 断言 FAIL；任一禁止元素出现 → 断言 FAIL。不是 ERROR，也不是 BLOCKED。
+- 证据文件缺失、损坏、无法解码、证据过期 → ERROR（无法执行判定），不是 PASS。
+- 只允许在断言明确要求时使用 `count`；不能用“文件非空”“目录存在”替代内容元素。
+- 截图判定优先用模板/区域/二维码/OCR 等脚本 detector；不得用“看起来正常”作为 PASS 依据。
+- 日志判定同时检查必须出现的成功标记和必须缺席的 `panic`、`fatal`、`traceback`、`token=`、`cookie=` 等模式。
+
 ### 5.1 结果结构
 
-handler 返回观测记录；`expected/required` 由 plan 提供，`actual/evidence` 由 handler 填写：
+handler 返回观测记录；`expected/required/present/absent` 由 plan 提供，`actual/evidence` 只作诊断，最终 PASS/FAIL 由 decision 从证据内容重新提取元素判定：
 
 ```json
 {
@@ -177,7 +206,7 @@ handler 返回观测记录；`expected/required` 由 plan 提供，`actual/evide
 
 `kind` 至少包含：`state`、`file`、`cloud`、`api`、`ui`、`log`、`performance`。
 `level` 包含：`unit`、`service`、`gui`、`live`。
-`expected.op` 支持：`eq`、`ne`、`contains`、`not_contains`、`set_eq`、`count`、`regex`、`sha256`、`within`、`gt`。
+`expected.op` 支持：`eq`、`ne`、`contains`、`not_contains`、`set_eq`、`count`、`regex`、`sha256`、`within`、`gt`。断言必须至少包含一个 `present[]` 元素；`actual` 不能单独决定 PASS。
 
 ### 5.2 判定顺序
 
@@ -186,8 +215,8 @@ handler 返回观测记录；`expected/required` 由 plan 提供，`actual/evide
 1. **结构校验**：plan 缺 assertion、观测缺 required 断言、handler 返回 status → `ERROR`。
 2. **依赖校验**：依赖 `FAIL/ERROR` → 当前 `BLOCKED`；依赖 `SKIPPED` 且当前仅因依赖而无法执行 → `SKIPPED`；依赖 `BLOCKED` → `BLOCKED`。
 3. **前置校验**：账号、fixture、挂载、GUI hook 缺失 → `BLOCKED`，不得先返回 PASS。
-4. **断言校验**：任一 required 断言 `executed=false` → `ERROR`；`actual` 与 expected 不符 → `FAIL`。
-5. **证据校验**：每个 required 断言至少一条匹配证据；文件存在、非空、mtime 不早于 case 开始、截图可解码且尺寸合理；否则 `ERROR`。
+4. **证据可用性**：每个 required 断言必须有匹配证据；文件存在、非空、mtime 不早于 case 开始、截图可解码且尺寸合理；否则 `ERROR`（无法判定，不能 PASS）。
+5. **元素校验**：按断言声明的 `present[]/absent[]` 与 detector 执行存在/缺失检查；预期元素缺失或禁止元素出现 → `FAIL`；全部命中 → 该断言 PASS。
 6. **级别校验**：`level=live` 的 case 不接受 `mock/static` 证据；mock 只能得到 `MOCK_PASS`，不计入 live PASS。
 7. **安全校验**：证据/日志/截图命中 token、cookie、账号、序列号模式 → `ERROR`。
 8. **重试/flake**：仅 transient 网络/GUI 用例允许最多 2 次重试；重试后必须连续 2 次通过；`flake=true` 必须记录，不得隐藏。
