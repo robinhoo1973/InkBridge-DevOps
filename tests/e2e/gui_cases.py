@@ -5,6 +5,7 @@ When a real account, catalog, Kindle mount or stable window backend is absent,
 the handler returns BLOCKED with the exact missing prerequisite.
 """
 import base64
+import hashlib
 import json
 import os
 import platform
@@ -13,7 +14,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from gui import GUI, GUIUnavailable, decode_qr
+from gui import GUI, GUIUnavailable, decode_qr, widget_ready
 
 IS_WIN = platform.system() == "Windows"
 IS_MAC = platform.system() == "Darwin"
@@ -21,7 +22,15 @@ IS_MAC = platform.system() == "Darwin"
 
 def _res(case, status, actual, reason="", evidence=None, fix=""):
     from runner import Result
-    return Result(case, status, actual, reason, evidence or [], fix)
+    evidence = list(evidence or [])
+    e2e_bin = os.environ.get("INKBRIDGE_E2E_GUI_BIN", "")
+    if e2e_bin:
+        # Mark test-build observations so they can never be mistaken for
+        # release-artifact evidence (see docs/TEST-GAP-ANALYSIS.md section 6.4).
+        actual = "[test-build] " + actual
+        if e2e_bin not in evidence:
+            evidence.append(e2e_bin)
+    return Result(case, status, actual, reason, evidence, fix)
 
 
 def _blocked(case, reason, fix):
@@ -71,6 +80,9 @@ def _stop(gui, case_dir):
 
 
 def _no_window(case, env, gui, actual="main window not created"):
+    start_error = gui.start_error
+    if start_error:
+        return _res(case, "BLOCKED", actual, start_error, [], "Build the test GUI binary or unset INKBRIDGE_E2E_GUI_BIN.")
     log = Path(env.run_dir) / "gui-app.log"
     text = log.read_text(errors="replace") if log.exists() else ""
     if gui.proc and gui.proc.poll() is not None:
@@ -154,6 +166,23 @@ def tc007(env, case):
     win = gui.start(local_only=True)
     if not win:
         return _no_window(case, env, gui)
+    if gui.e2e:
+        pre = gui.wait_snapshot(
+            lambda s: widget_ready(s, "kindle_chip") and not s.get("dialog_open"),
+            timeout=30,
+        )
+        if not pre:
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "Kindle chip not observable", "snapshot has no settled catalog/guide state with a clickable kindle_chip", [str(gui.snapshot_path)], "Wait for the catalog to render without an open dialog, then rerun.")
+        if not gui.click_widget("kindle_chip"):
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "Kindle chip bounds unavailable", "snapshot has no clickable kindle_chip", [str(gui.snapshot_path)], "Ensure the e2e GUI build is running with a visible Kindle chip.")
+        snap = gui.wait_snapshot(lambda s: s.get("dialog_open") is True, timeout=15)
+        shot = gui.screenshot(env.run_dir / "TC-007-e2e-detail.png")
+        _stop(gui, env.run_dir)
+        if snap and snap.get("dialog_open"):
+            return _res(case, "PASS", "Kindle panel opened for %s" % root, "", [str(gui.snapshot_path), str(shot), str(root)], "")
+        return _res(case, "FAIL", "Kindle chip click did not open a dialog", "snapshot=%s" % (snap,), [str(gui.snapshot_path), str(shot)], "Verify Kindle chip visibility and dialog state.")
     before = gui.screenshot(env.run_dir / "TC-007-before.png")
     gui.click_rel(0.851, 0.033)
     time.sleep(1)
@@ -297,14 +326,29 @@ def tc011(env, case):
         return _res(case, "PASS", "hover changed cover region (diff1=%.4f diff2=%.4f)" % (d1, d2), "", [str(base), str(hover), str(hover2)], "")
     return _res(case, "FAIL", "hover produced no measurable cover change", "diff1=%.4f diff2=%.4f" % (d1, d2), [str(base), str(hover), str(hover2)], "Add a hover-state hook or baseline images.")
 def tc012(env, case):
-    if _books(env) <= 0:
-        return _blocked(case, "catalog is empty; detail needs a live account and a fixed book", "Configure WEREAD_CREDENTIALS_B64 and a fixed test account.")
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
-    win = gui.start(local_only=False)
+    if not gui.e2e and _books(env) <= 0:
+        return _blocked(case, "catalog is empty; detail needs a live account and a fixed book", "Configure WEREAD_CREDENTIALS_B64 and a fixed test account.")
+    win = gui.start(local_only=(gui.e2e and not _credentials(env).exists()))
     if not win:
         return _no_window(case, env, gui)
+    if gui.e2e:
+        pre = gui.wait_snapshot(lambda s: widget_ready(s, "first_card"), timeout=45)
+        if not pre or not gui.click_widget("first_card"):
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "first card bounds unavailable", "snapshot has no visible first_card", [str(gui.snapshot_path)], "Wait for the catalog to render, then rerun.")
+        snap = gui.wait_snapshot(lambda s: s.get("detail_open") is True, timeout=15)
+        shot = gui.screenshot(env.run_dir / "TC-012-e2e-detail.png")
+        _stop(gui, env.run_dir)
+        if snap and snap.get("detail_open"):
+            expected = os.environ.get("WEREAD_TEST_BOOK_ID", "").strip()
+            expected_fp = hashlib.sha256(expected.encode()).hexdigest()[:16] if expected else ""
+            if expected_fp and snap.get("selected_book_fingerprint") != expected_fp:
+                return _res(case, "FAIL", "detail opened for a different book", "expected fingerprint %s, got %s" % (expected_fp, snap.get("selected_book_fingerprint")), [str(gui.snapshot_path), str(shot)], "Verify the fixture book and click target.")
+            return _res(case, "PASS", "detail opened; tab=%s fingerprint=%s" % (snap.get("detail_tab"), snap.get("selected_book_fingerprint", "")), "", [str(gui.snapshot_path), str(shot)], "")
+        return _res(case, "FAIL", "detail state did not open", "snapshot=%s" % (snap,), [str(gui.snapshot_path), str(shot)], "Verify first card click and detail state.")
     before = gui.screenshot(env.run_dir / "TC-012-list.png")
     gui.click_rel(0.15, 0.35)
     time.sleep(1)
@@ -316,14 +360,45 @@ def tc012(env, case):
         return _res(case, "PASS", "detail opened; screen diff=%.4f" % d, "", [str(before), str(after)], "")
     return _res(case, "FAIL", "detail did not visibly open", "alive=%s diff=%.4f" % (alive, d), [str(before), str(after)], "Add a detail-panel/book-ID test hook.")
 def tc013(env, case):
-    if _books(env) <= 0:
-        return _blocked(case, "catalog is empty; edge detail needs a live account", "Configure WEREAD_CREDENTIALS_B64 and a fixed test account.")
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
-    win = gui.start(local_only=False)
+    if not gui.e2e and _books(env) <= 0:
+        return _blocked(case, "catalog is empty; edge detail needs a live account", "Configure WEREAD_CREDENTIALS_B64 and a fixed test account.")
+    win = gui.start(local_only=(gui.e2e and not _credentials(env).exists()))
     if not win:
         return _no_window(case, env, gui)
+    if gui.e2e:
+        pre = gui.wait_snapshot(
+            lambda s: widget_ready(s, "last_card") or widget_ready(s, "first_card"),
+            timeout=45,
+        )
+        target = "last_card" if widget_ready(pre or {}, "last_card") else "first_card"
+        if not pre or not widget_ready(pre, target) or not gui.click_widget(target):
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "card bounds unavailable", "snapshot has no clickable %s" % target, [str(gui.snapshot_path)], "Wait for the catalog to render, then rerun.")
+        def sheet_inside(snap):
+            panel = (snap or {}).get("widgets", {}).get("detail_sheet") or {}
+            window = (snap or {}).get("window") or {}
+            return bool(
+                widget_ready(snap, "detail_sheet") and
+                panel.get("x", -1) >= 0 and
+                panel.get("y", -1) >= 0 and
+                panel.get("x", 0) + panel.get("width", 0) <= window.get("width", 0) + 1 and
+                panel.get("y", 0) + panel.get("height", 0) <= window.get("height", 0) + 1)
+        snap = gui.wait_snapshot(lambda s: s.get("detail_open") is True, timeout=15)
+        if snap and snap.get("detail_open"):
+            # detail_open flips before the 190ms slide finishes, so a snapshot
+            # taken mid-slide can report the sheet outside the window. Wait for
+            # a settled snapshot before judging the bounds.
+            snap = gui.wait_snapshot(
+                lambda s: s.get("detail_open") and sheet_inside(s), timeout=5) or snap
+        shot = gui.screenshot(env.run_dir / "TC-013-e2e-detail.png")
+        _stop(gui, env.run_dir)
+        inside = sheet_inside(snap)
+        if snap and snap.get("detail_open") and inside:
+            return _res(case, "PASS", "edge detail opened; sheet bounds=%s" % ((snap or {}).get("widgets", {}).get("detail_sheet")), "", [str(gui.snapshot_path), str(shot)], "")
+        return _res(case, "FAIL", "detail state/bounds invalid", "snapshot=%s" % (snap,), [str(gui.snapshot_path), str(shot)], "Verify card click and detail panel bounds.")
     before = gui.screenshot(env.run_dir / "TC-013-list.png")
     gui.click_rel(0.85, 0.35)
     time.sleep(1)

@@ -24,7 +24,7 @@ def read_tsv(path):
     rows = []
     if not os.path.exists(path):
         return rows
-    with open(path, encoding="utf-8", errors="replace") as f:
+    with open(path, encoding="utf-8-sig", errors="replace") as f:
         for line in f:
             line = line.rstrip("\n")
             if not line:
@@ -43,7 +43,7 @@ def read_tsv(path):
 
 def read_json(path):
     try:
-        with open(path, encoding="utf-8") as f:
+        with open(path, encoding="utf-8-sig") as f:
             return json.load(f), ""
     except (OSError, ValueError) as exc:
         return None, str(exc)
@@ -85,7 +85,49 @@ def load_manifest(report_dir, suite):
         entry = entry["cases"]
     if not isinstance(entry, dict):
         return {}, "invalid assertion manifest in %s" % source
+    problem = validate_manifest(entry)
+    if problem:
+        return {}, "invalid assertion manifest in %s: %s" % (source, problem)
     return entry, ""
+
+
+def validate_manifest(entry):
+    """Reject manifests that could self-certify with output text only."""
+    for name, spec in entry.items():
+        if not isinstance(spec, dict):
+            return "invalid assertion spec for case %r" % name
+        assertions = spec.get("assertions")
+        if not isinstance(assertions, list) or not assertions:
+            return "case %r has no assertions" % name
+        required = 0
+        evidence = 0
+        for assertion in assertions:
+            if not isinstance(assertion, dict):
+                return "case %r has a non-object assertion" % name
+            required_assertion = assertion.get("required", True) is not False
+            if required_assertion:
+                required += 1
+            source = assertion.get("source", "actual")
+            if required_assertion and source not in ("actual", "stdout"):
+                evidence += 1
+            patterns = []
+            for key in ("present", "absent"):
+                value = assertion.get(key, [])
+                if not isinstance(value, list):
+                    return "case %r %s must be a list" % (name, key)
+                patterns.extend(value)
+            detector = assertion.get("detector", "")
+            needs_patterns = detector not in ("file_nonempty", "screenshot", "screenshot_nonblank")
+            if not detector and source == "screenshot":
+                needs_patterns = False
+            if needs_patterns and not any(isinstance(p, str) and p.strip() for p in patterns):
+                return "case %r assertion %r has no element patterns" % (
+                    name, assertion.get("id", "assertion"))
+        if required == 0:
+            return "case %r has no required assertions" % name
+        if evidence == 0:
+            return "case %r has no file/log/screenshot evidence assertion" % name
+    return ""
 
 
 def parse_time(value):
@@ -95,9 +137,12 @@ def parse_time(value):
     if text.endswith("Z"):
         text = text[:-1] + "+00:00"
     try:
-        return datetime.datetime.fromisoformat(text).timestamp()
+        parsed = datetime.datetime.fromisoformat(text)
     except ValueError:
         return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.timestamp()
 
 
 def make_resolver(report_dir, case_name):
@@ -146,6 +191,9 @@ def adjudicate_rows(report_dir, rows, manifest, manifest_error):
 
         if proposed in (SKIPPED, "SKIP"):
             reason = detail.strip()
+            if spec is None or manifest_error:
+                out.append(case_record(row, ERROR, manifest_error or "no assertion spec for skipped case %r" % name, [], level))
+                continue
             verdict = SKIPPED if reason else ERROR
             out.append(case_record(row, verdict, reason or "SKIPPED without a reason", [], level))
             continue
@@ -177,16 +225,22 @@ def adjudicate_rows(report_dir, rows, manifest, manifest_error):
                 for path in check.get("evidence", [])
             ]
         out.append(case_record(row, verdict, reason, checks, level))
+    if not manifest_error and isinstance(manifest, dict):
+        observed = {row["name"] for row in rows}
+        for name, spec in manifest.items():
+            if name in observed:
+                continue
+            level = spec.get("level", "") if isinstance(spec, dict) else ""
+            out.append(case_record(
+                {"name": name}, ERROR,
+                "declared case %r missing from suite output" % name, [], level))
     return out
 
 
-def aggregate(phase_rows, cases, manifest_error):
+def aggregate(failed_phases, cases):
     counts = {value: 0 for value in STATUS_VALUES}
     for case in cases:
         counts[case["verdict"]] = counts.get(case["verdict"], 0) + 1
-    failed_phases = [p for p in phase_rows if p["status"] in FAIL_STATUSES]
-    if manifest_error and cases:
-        return ERROR, "assertion manifest error: " + manifest_error, counts
     if counts[ERROR]:
         names = [c["name"] for c in cases if c["verdict"] == ERROR]
         return ERROR, "case error: " + ", ".join(names), counts
@@ -199,7 +253,7 @@ def aggregate(phase_rows, cases, manifest_error):
         names = [c["name"] for c in cases if c["verdict"] == BLOCKED]
         return BLOCKED, "blocked case: " + ", ".join(names), counts
     if not cases:
-        return FAIL, "no test cases were recorded", counts
+        return ERROR, "no test cases were recorded", counts
     if not counts[PASS]:
         return ERROR, "no executed PASS cases", counts
     return PASS, "", counts
@@ -207,6 +261,31 @@ def aggregate(phase_rows, cases, manifest_error):
 
 def assertion_rows(case):
     return case.get("assertions", [])
+
+
+def find_redaction_marker(report_dir):
+    logs = os.path.join(report_dir, "logs")
+    if not os.path.isdir(logs):
+        return ""
+    for name in sorted(os.listdir(logs)):
+        path = os.path.join(logs, name)
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                if "E2E_LEAK_DETECTED" in f.read():
+                    return os.path.relpath(path, report_dir)
+        except OSError:
+            continue
+    return ""
+
+
+def read_release_tag(report_dir):
+    try:
+        with open(os.path.join(report_dir, "release-tag"), encoding="utf-8-sig") as f:
+            return f.read().strip()
+    except OSError:
+        return ""
 
 
 def main():
@@ -228,7 +307,13 @@ def main():
     manifest, manifest_error = load_manifest(report_dir, suite)
 
     cases = adjudicate_rows(report_dir, raw_cases, manifest, manifest_error)
-    verdict, reason, counts = aggregate(phases, cases, manifest_error)
+    leak = find_redaction_marker(report_dir)
+    if leak:
+        cases.append(case_record(
+            {"name": "security-leak"}, ERROR,
+            "credential-like value detected before redaction in %s" % leak, [], ""))
+    failed_phases = [p for p in phases if p["status"] in FAIL_STATUSES]
+    verdict, reason, counts = aggregate(failed_phases, cases)
     failed_cases = [c for c in cases if c["verdict"] not in (PASS, SKIPPED)]
 
     finished = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -236,7 +321,7 @@ def main():
         "version": 2,
         "os": args.os,
         "product_ref": args.product_ref,
-        "release_tag": os.environ.get("INKBRIDGE_TAG", ""),
+        "release_tag": os.environ.get("INKBRIDGE_TAG", "") or read_release_tag(report_dir),
         "suite": suite,
         "finished": finished,
         "verdict": verdict,
@@ -309,7 +394,9 @@ def main():
     else:
         md.append("No screenshots were captured.")
     md.append("\n## Failure details\n")
-    if failed_cases:
+    if failed_phases or failed_cases:
+        for p in failed_phases:
+            md.append("### %s (phase %s)\n\n```\n%s\n```\n" % (p["name"], p["status"], p["detail"]))
         for c in failed_cases:
             md.append("### %s (%s)\n\n```\n%s\n```\n" % (c["name"], c["verdict"], c["reason"]))
             for a in c["assertions"]:
@@ -363,7 +450,10 @@ def main():
     else:
         h.append("<p>No screenshots were captured.</p>")
     h.append("<h2>Failure details</h2>")
-    if failed_cases:
+    if failed_phases or failed_cases:
+        for p in failed_phases:
+            h.append("<h3>%s (phase %s)</h3><pre>%s</pre>" % (
+                esc(p["name"]), esc(p["status"]), esc(p["detail"])))
         for c in failed_cases:
             h.append("<h3>%s (%s)</h3><pre>%s</pre>" % (
                 esc(c["name"]), esc(c["verdict"]), esc(c["reason"])))

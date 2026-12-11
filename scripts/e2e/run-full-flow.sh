@@ -10,8 +10,11 @@ OS_FAMILY=${1:?usage: run-full-flow.sh <linux|windows|macos>}
 export OS_FAMILY
 source "$(dirname "$0")/../qemu/lib.sh"
 set +e
+rm -rf "$REPORT_DIR/logs" "$REPORT_DIR/screenshots"
+rm -f "$REPORT_DIR/cases.tsv" "$REPORT_DIR/phases.tsv" \
+  "$REPORT_DIR/assertions.json" "$REPORT_DIR/release-tag"
 ensure_dirs
-rm -f "$REPORT_DIR/cases.tsv"
+[ -n "${INKBRIDGE_TAG:-}" ] && printf '%s\n' "$INKBRIDGE_TAG" >"$REPORT_DIR/release-tag"
 phase tests START
 
 PRODUCT=${PRODUCT_REPO:-$ROOT/product}
@@ -89,6 +92,16 @@ suite_id=$(basename "$SUITE")
 suite_id=${suite_id%.sh}
 suite_id=${suite_id%.ps1}
 printf '%s\n' "$suite_id" >"$REPORT_DIR/suite.txt"
+# A product-provided suite can ship its own assertion manifest. The suite runs
+# inside the guest, so copy the manifest from the product checkout into the
+# host report directory where report.py looks for it.
+case "$SUITE" in
+  "$PRODUCT"/tests/e2e/*)
+    if [ -f "$PRODUCT/tests/e2e/assertions.json" ]; then
+      cp "$PRODUCT/tests/e2e/assertions.json" "$REPORT_DIR/assertions.json"
+    fi
+    ;;
+esac
 cp "$SUITE" "$PRODUCT/$(basename "$SUITE")"
 
 copy_bundle() {
@@ -138,6 +151,7 @@ run_suite() {
       local kindle_root=${KINDLE_ROOT:-/media/runner/Kindle}
       [ "$OS_FAMILY" = macos ] && kindle_root=${KINDLE_ROOT:-/Volumes/Kindle}
       vm_ssh "cd /tmp/ib-e2e && ONLINE=${ONLINE:-false} KINDLE=${KINDLE:-true} \
+INKBRIDGE_TAG=${INKBRIDGE_TAG:-} \
 APP_BIN=/tmp/ib-e2e/go/inkbridge \
 INSTALL_ARCHIVE=/tmp/ib-e2e/inkbridge.tar.gz \
 KINDLE_ROOT=$kindle_root \
@@ -146,7 +160,7 @@ HOME=/tmp/ib-home \
 bash /tmp/ib-e2e/$suite_name" 2>&1
       ;;
     windows)
-      vm_ssh "powershell -NoProfile -ExecutionPolicy Bypass -Command \"\$env:ONLINE='${ONLINE:-false}'; \$env:KINDLE='${KINDLE:-true}'; \$env:APP_BIN='C:\\ib-e2e\\go\\inkbridge.exe'; \$env:INSTALL_ARCHIVE='C:\\ib-e2e\\inkbridge.zip'; \$env:WEREAD_CONFIG_DIR='C:\\ib-weread'; & 'C:\\ib-e2e\\$suite_name'\"" 2>&1
+      vm_ssh "powershell -NoProfile -ExecutionPolicy Bypass -Command \"\$env:ONLINE='${ONLINE:-false}'; \$env:KINDLE='${KINDLE:-true}'; \$env:INKBRIDGE_TAG='${INKBRIDGE_TAG:-}'; \$env:APP_BIN='C:\\ib-e2e\\go\\inkbridge.exe'; \$env:INSTALL_ARCHIVE='C:\\ib-e2e\\inkbridge.zip'; \$env:WEREAD_CONFIG_DIR='C:\\ib-weread'; & 'C:\\ib-e2e\\$suite_name'\"" 2>&1
       ;;
   esac
 }

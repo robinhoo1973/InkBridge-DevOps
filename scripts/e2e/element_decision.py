@@ -20,10 +20,9 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def _text_has(pattern, text):
-    try:
-        return re.search(pattern, text or "", re.IGNORECASE | re.MULTILINE) is not None
-    except re.error:
-        return False
+    # A malformed pattern must fail the assertion closed, so let re.error
+    # propagate to evaluate_case, which records ERROR for the whole assertion.
+    return re.search(pattern, text or "", re.IGNORECASE | re.MULTILINE) is not None
 
 
 def _check_text(assertion, actual):
@@ -132,14 +131,20 @@ def _check_screenshot(assertion, paths, since=None):
     """Validate screenshot presence, freshness, and non-blank content."""
     if not paths:
         return ERROR, "screenshot evidence missing"
-    detector = assertion.get("detector", "screenshot")
+    detector = assertion.get("detector") or "screenshot"
+    if detector not in ("screenshot", "screenshot_nonblank"):
+        return ERROR, "unknown screenshot detector %r" % detector
+    fresh = assertion.get("fresh")
+    if fresh is True and since is None:
+        return ERROR, "freshness required but the case timestamp is missing or invalid"
+    check_fresh = fresh is not False
     saw_valid = False
     saw_blank = False
     for path in paths:
         try:
             if os.path.getsize(path) < 128:
                 continue
-            if since is not None and os.path.getmtime(path) + 5 < since:
+            if check_fresh and since is not None and os.path.getmtime(path) + 5 < since:
                 continue
         except OSError:
             continue
@@ -152,7 +157,10 @@ def _check_screenshot(assertion, paths, since=None):
                 return PASS, "screenshot elements ok"
             saw_blank = True
         else:
-            # JPEG/other evidence is checked for size/freshness only.
+            # Non-PNG evidence cannot be checked for blankness. The strict
+            # detector must fail closed instead of accepting unknown pixels.
+            if detector == "screenshot_nonblank":
+                continue
             saw_valid = True
             return PASS, "screenshot evidence present"
     if saw_blank:
@@ -190,6 +198,9 @@ def evaluate_case(case, actual, resolve, since=None):
         source = assertion.get("source", "actual")
         paths = []
         try:
+            for key in ("present", "absent"):
+                if not isinstance(assertion.get(key, []), list):
+                    raise ValueError("%s must be a list of regular expressions" % key)
             if source in ("actual", "stdout"):
                 status, detail = _check_text(assertion, actual)
             elif source not in ("file", "log", "evidence", "screenshot"):

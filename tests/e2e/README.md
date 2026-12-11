@@ -50,3 +50,32 @@ Cases TC-003..TC-005, TC-007..TC-020 require product GUI hooks, a dedicated
 WeRead account, or reversible cloud fixtures. They are registered and reported
 as BLOCKED until those prerequisites exist; see
 [`docs/TEST-PLAN.md`](../../docs/TEST-PLAN.md).
+
+## Product test-build lanes
+
+The product repository provides two non-shipped lanes behind `-tags e2e`; see
+`InkBridge/docs/TEST-API.md`.
+
+```bash
+export INKBRIDGE_E2E_GUI_BIN=/tmp/inkbridge-e2e-gui
+```
+
+- `INKBRIDGE_E2E_GUI_BIN` makes `gui.py` start the GUI test build with
+  `-e2e-state`, read its read-only snapshot, and click stable widget bounds by
+  name (`first_card`, `kindle_chip`, `detail_panel`, ...). It never calls an
+  action RPC. Every GUI result produced in this mode is prefixed
+  `[test-build]` and cites the test-build binary in its evidence.
+- The service harness (`inkbridge-e2e`) runs the fake-WeRead scenarios
+  (`smoke`, `notes-pull`, `notes-idempotent`, `notes-mutation`,
+  `notes-tombstone`, `download`, `convert-write`); it is exercised by
+  `scripts/e2e/run-product-api.sh`, not by `runner.py`. Upload and QR-login
+  completion remain BLOCKED/live-only.
+
+Set `WEREAD_TEST_BOOK_ID` to the fixture book ID to make TC-012 assert the
+snapshot's hashed `selected_book_fingerprint`; the raw book ID never enters the
+snapshot.
+
+`RUNNER` cases still use `decision.py` for PASS/FAIL. Snapshot fields are
+observations, not verdicts. Test-build results are labeled as test-build and
+must not be used as release evidence; the exact production artifact still
+needs the full-flow smoke plus one non-destructive UI interaction.

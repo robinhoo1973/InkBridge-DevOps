@@ -297,12 +297,12 @@ POST /web/login/session/init
 
 ### 6.4 GUI 测试钩子
 
-在`internal/gui`增加最小测试状态出口，而不是测试专用窗口创建：
+GUI 观察面放在非发布的 `-tags e2e` 构建中，正式二进制不包含测试状态出口：
 
-- 环境变量 `INKBRIDGE_TEST_STATE_FILE`：每个稳定时点写 JSON：`view`、`selected_book_id`、`detail_tab`、`overlay_top`、`hover_book_id`、`dialog_title`、`guide_step`、`window_bounds`、`scale`。
-- 稳定 widget ID：为账号 chip、Kindle chip、云端 chip、刷新、笔记同步、下载队列、详情 tabs、删除确认按钮设置 accessibility label / test ID。
-- 窗口几何 API：平台函数返回 `x/y/width/height/minWidth/minHeight`；X11 用 EWMH，Win32 用 `GetWindowRect`，macOS 用 AX。
-- 禁止用图像识别代替状态断言；截图只作视觉证据。
+- `//go:build e2e` 的 `RunE2E` 复用生产 `run` 启动路径，写只读 snapshot：`phase`、`busy`、`login_active`、`detail_open`、`detail_tab`、`guide_active`、`dialog_open`、`window`、按名字的 widget `bounds/visibility`。
+- 禁止输出书名、作者、笔记正文、ledger、token/cookie、凭据、账号 VID、文件路径；这些字段即使测试构建也不允许。
+- 稳定 widget 名称（`login_chip`、`kindle_chip`、`cloud_chip`、`first_card`、`last_card`、`detail_panel`、`detail_tab_*` 等）由测试构建导出；外部适配器读 bounds 后用真实 OS 输入点击，确认框必须点真实按钮。
+- 禁止 action RPC；禁止 `INKBRIDGE_TEST_STATE_FILE` 进入正式二进制。截图只作视觉证据，状态以 snapshot 为准。
 
 ### 6.5 平台适配器
 
@@ -431,9 +431,9 @@ tests/e2e/
 
 ### Phase C（GUI 稳定化）
 
-1. 增加 `INKBRIDGE_TEST_STATE_FILE` 与稳定 test ID。
+1. 实现非发布 `-tags e2e` GUI snapshot/bounds lane，并加 parity/tag-exclusion 门禁。
 2. 实现三平台 Adapter；坐标回退必须写 `coordinate-fallback`。
-3. 跑 TC-040..046，保留截图 + state JSON。
+3. 跑 TC-040..046，保留截图 + snapshot JSON；测试构建结果不得作为发布证据。
 
 ### Phase D（live 门禁）
 

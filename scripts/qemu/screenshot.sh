@@ -20,7 +20,8 @@ case "$OS_FAMILY" in
       elif command -v convert >/dev/null 2>&1; then
         convert "$produced" "$OUT"
       else
-        cp "$produced" "$OUT"
+        rm -f "$produced"
+        die "ImageMagick (magick/convert) is required to convert QEMU screendump to PNG"
       fi
       rm -f "$produced"
     fi
@@ -55,7 +56,8 @@ case "$OS_FAMILY" in
       elif command -v convert >/dev/null 2>&1; then
         convert "$tmp" "$OUT"
       else
-        mv "$tmp" "$OUT"
+        rm -f "$tmp"
+        die "ImageMagick (magick/convert) is required to convert VNC capture to PNG"
       fi
     else
       die "macOS screenshot failed (screencapture and VNC both unavailable)"

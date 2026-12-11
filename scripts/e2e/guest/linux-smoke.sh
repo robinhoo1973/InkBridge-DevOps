@@ -138,7 +138,9 @@ case_kindle() {
 
 case_restart() {
   stop_app
-  if start_app -local-only; then
+  local has_state=false
+  [ -n "$(find "$STATE" -type f 2>/dev/null | head -n 1)" ] && has_state=true
+  if start_app -local-only && [ "$has_state" = "true" ]; then
     CASE_DETAIL="restart state preserved"
     return 0
   fi

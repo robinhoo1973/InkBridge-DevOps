@@ -153,6 +153,7 @@ jobs:
         run: |
           tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
           echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
+          printf '%s\n' "$tag" > /tmp/ib-e2e/report/release-tag
       - name: Run macOS full-flow suite
         run: |
           cp scripts/macos/suite.sh /tmp/ib-e2e/suite.sh
@@ -194,6 +195,14 @@ jobs:
         with:
           name: e2e-macos-raw
           path: report
+      - name: Render report
+        if: always()
+        run: |
+          mkdir -p report
+          python3 scripts/e2e/report.py \
+            --dir report \
+            --os macos \
+            --product-ref "$PRODUCT_REF"
       - name: Annotate screenshots
         if: always()
         continue-on-error: true
@@ -207,14 +216,6 @@ jobs:
                 -undercolor '#000000C0' -annotate +20+20 "InkBridge E2E $name" "$f"
             done
           fi
-      - name: Render report
-        if: always()
-        run: |
-          mkdir -p report
-          python3 scripts/e2e/report.py \
-            --dir report \
-            --os macos \
-            --product-ref "$PRODUCT_REF"
       - name: Package report
         if: always()
         run: python3 scripts/e2e/package_report.py --dir report

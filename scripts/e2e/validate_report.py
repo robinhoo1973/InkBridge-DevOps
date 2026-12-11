@@ -103,6 +103,15 @@ def main():
     expected = expected_top(cases, phases)
     require(verdict == expected,
             "top-level verdict %s does not match adjudicated cases (%s)" % (verdict, expected))
+    verdict_path = os.path.join(root, "verdict")
+    if os.path.isfile(verdict_path):
+        try:
+            with open(verdict_path, encoding="utf-8", errors="replace") as f:
+                file_verdict = f.read().strip()
+        except OSError as exc:
+            fail("invalid verdict file: %s" % exc)
+        require(file_verdict == verdict,
+                "verdict file %r does not match results.json verdict %s" % (file_verdict, verdict))
     print("report adjudication ok: %s" % verdict)
     return 0
 

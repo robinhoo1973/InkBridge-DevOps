@@ -158,7 +158,10 @@ case_install() {
 
 case_registration() {
   # The README one-liner installs a portable binary, not an .app bundle.
-  [ -d /tmp/ib-online-home/Applications/InkBridge.app ] && return 0
+  if [ -d /tmp/ib-online-home/Applications/InkBridge.app ]; then
+    CASE_DETAIL="desktop entry bundle present"
+    return 0
+  fi
   CASE_DETAIL="N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration"
   return 2
 }
@@ -192,7 +195,7 @@ case_fixture() {
   grep -q '自动化测试' "$clip" || return 1
   [ -s "$krds" ] || return 1
   [ -d "$KINDLE_ROOT/documents/测试书_B012345678.sdr" ] || return 1
-  CASE_DETAIL="clippings=$(wc -l <"$clip") sdr=True krds=True"
+  CASE_DETAIL="clippings=$(wc -l <"$clip" | tr -d '[:space:]') sdr=True krds=True"
 }
 
 case_write() {

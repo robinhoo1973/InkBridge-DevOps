@@ -58,14 +58,8 @@ function Save-Shot($name) {
         $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
         $g = [System.Drawing.Graphics]::FromImage($bmp)
         $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
-        $label = "InkBridge E2E  $name"
-        $font = New-Object System.Drawing.Font("Segoe UI", 18, [System.Drawing.FontStyle]::Bold)
-        $textSize = $g.MeasureString($label, $font)
-        $brush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(210, 0, 0, 0))
-        $g.FillRectangle($brush, 12, 12, $textSize.Width + 24, $textSize.Height + 16)
-        $g.DrawString($label, $font, [System.Drawing.Brushes]::White, 24, 20)
-        $brush.Dispose()
-        $font.Dispose()
+        # Keep only the raw capture. The report's HTML caption supplies the
+        # human label; baking text into evidence would defeat blank detection.
         $path = Join-Path $ReportDir ("screenshots/{0}.png" -f $name)
         $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
         $g.Dispose(); $bmp.Dispose()

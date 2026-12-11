@@ -188,6 +188,9 @@ jobs:
         run: |
           tag=$(gh release view --repo robinhoo1973/InkBridge --json tagName --jq .tagName)
           echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Record release tag
+        shell: pwsh
+        run: Set-Content -LiteralPath C:\ib-e2e\report\release-tag -Value $env:INKBRIDGE_TAG -Encoding ascii
       - name: Run Windows full-flow suite
         shell: pwsh
         run: |

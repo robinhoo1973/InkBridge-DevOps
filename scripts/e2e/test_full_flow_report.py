@@ -8,8 +8,14 @@ import sys
 import tempfile
 import unittest
 import zlib
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def posix_path(value):
+    """Git Bash on Windows needs forward slashes for scripts and args."""
+    return Path(value).as_posix()
 
 
 def png_bytes(blank=False, width=320, height=200):
@@ -114,6 +120,7 @@ class FullFlowReportTest(unittest.TestCase):
 
     def test_windows_suite_paths_and_skip(self):
         self.write("logs/windows-app.log", "InkBridge started\n")
+        self.write("logs/windows-app.err.log", "no stderr\n")
         self.write("logs/windows-install.log", "InkBridge installed\n")
         cases = [
             ("desktop", "PASS", "desktop interactive"),
@@ -197,9 +204,13 @@ class FullFlowReportTest(unittest.TestCase):
         manifest = {"cases": {
             "ok": {"assertions": [
                 {"id": "actual", "source": "actual", "present": ["ok"]},
+                {"id": "log", "source": "file", "path": "logs/linux-app.log",
+                 "detector": "file_contains", "present": ["InkBridge"]},
             ]},
             "optional": {"assertions": [
                 {"id": "actual", "source": "actual", "present": ["ran"]},
+                {"id": "log", "source": "file", "path": "logs/linux-app.log",
+                 "detector": "file_contains", "present": ["InkBridge"]},
             ]},
         }}
         cases = [("ok", "PASS", "ok"), ("optional", "SKIP", "online=false")]
@@ -209,6 +220,23 @@ class FullFlowReportTest(unittest.TestCase):
         self.assertEqual(self.case(doc, "optional")["verdict"], "SKIPPED")
         self.assertEqual(doc["counts"]["SKIPPED"], 1)
         self.assertEqual(doc["counts"]["PASS"], 1)
+
+    def test_actual_only_manifest_is_rejected(self):
+        manifest = {"cases": {"ok": {"assertions": [
+            {"id": "actual", "source": "actual", "present": ["ok"]},
+        ]}}}
+        doc = self.write_report(suite="custom", manifest=manifest,
+                                cases=[("ok", "PASS", "ok")])
+        self.assertEqual(doc["verdict"], "ERROR")
+        self.assertIn("no file/log/screenshot evidence", self.case(doc, "ok")["reason"])
+
+    def test_redaction_marker_fails_closed(self):
+        self.write_report()
+        with open(os.path.join(self.dir, "logs", "linux-app.log"), "a", encoding="utf-8") as f:
+            f.write("E2E_LEAK_DETECTED\n")
+        doc = self.run_report()
+        self.assertEqual(doc["verdict"], "ERROR")
+        self.assertIn("security-leak", [c["name"] for c in doc["cases"]])
 
     def test_suite_fail_cannot_be_upgraded(self):
         cases = list(self.cases)
@@ -268,9 +296,9 @@ class FullFlowReportTest(unittest.TestCase):
             readme = f.read()
         self.assertIn("Verdict: PASS", readme)
         gate = subprocess.run(
-            ["bash", os.path.join(HERE, "gate.sh"), self.dir],
+            ["bash", posix_path(os.path.join(HERE, "gate.sh")), posix_path(self.dir)],
             text=True, capture_output=True,
-            env=dict(os.environ, PYTHON=sys.executable),
+            env=dict(os.environ, PYTHON=posix_path(sys.executable)),
         )
         self.assertEqual(gate.returncode, 0, gate.stderr)
 
@@ -284,9 +312,9 @@ class FullFlowReportTest(unittest.TestCase):
         )
         self.assertEqual(package.returncode, 0, package.stderr)
         gate = subprocess.run(
-            ["bash", os.path.join(HERE, "gate.sh"), self.dir],
+            ["bash", posix_path(os.path.join(HERE, "gate.sh")), posix_path(self.dir)],
             text=True, capture_output=True,
-            env=dict(os.environ, PYTHON=sys.executable),
+            env=dict(os.environ, PYTHON=posix_path(sys.executable)),
         )
         self.assertNotEqual(gate.returncode, 0)
 

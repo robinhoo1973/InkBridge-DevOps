@@ -14,36 +14,28 @@ import sys
 
 def read(path, default=""):
     try:
-        with open(path, encoding="utf-8", errors="replace") as f:
+        with open(path, encoding="utf-8-sig", errors="replace") as f:
             return f.read()
     except OSError:
         return default
 
 
 def cases(dirpath):
-    """Prefer adjudicated case verdicts from results.json over suite status."""
+    """Read only adjudicated verdicts; never present raw suite status as a verdict."""
     try:
         import json
-        with open(os.path.join(dirpath, "results.json"), encoding="utf-8") as f:
+        with open(os.path.join(dirpath, "results.json"), encoding="utf-8-sig") as f:
             doc = json.load(f)
         rows = []
-        for case in doc.get("cases", []):
+        for case in doc.get("cases") or []:
             rows.append((
                 case.get("name", ""),
-                case.get("verdict") or case.get("status", ""),
+                case.get("verdict") or "ERROR",
                 case.get("reason") or case.get("detail", ""),
             ))
-        if rows:
-            return rows
-    except (OSError, ValueError):
-        pass
-    rows = []
-    path = os.path.join(dirpath, "cases.tsv")
-    for line in read(path).splitlines():
-        parts = line.split("\t", 3)
-        if len(parts) >= 3:
-            rows.append((parts[1], parts[2], parts[3] if len(parts) > 3 else ""))
-    return rows
+        return rows
+    except (OSError, ValueError, AttributeError):
+        return []
 
 
 def embed_html(html, dirpath):
@@ -75,7 +67,7 @@ def main():
     os_name = "unknown"
     try:
         import json
-        with open(os.path.join(d, "results.json"), encoding="utf-8") as f:
+        with open(os.path.join(d, "results.json"), encoding="utf-8-sig") as f:
             os_name = json.load(f).get("os") or os_name
     except (OSError, ValueError):
         pass
@@ -98,11 +90,11 @@ def main():
         html = "\n".join(parts)
     html, broken = embed_html(html, d)
     if not os.path.exists(os.path.join(d, "report.html")):
-        with open(os.path.join(d, "report.html"), "w", encoding="utf-8") as f:
+        with open(os.path.join(d, "report.html"), "w", encoding="utf-8-sig") as f:
             f.write(html)
-    with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8-sig") as f:
         f.write(html)
-    with open(os.path.join(d, "report-standalone.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(d, "report-standalone.html"), "w", encoding="utf-8-sig") as f:
         f.write(html)
 
     lines = [
@@ -123,7 +115,7 @@ def main():
     if broken:
         lines.append("")
         lines.append("WARNING: screenshots missing while packaging: %s" % ", ".join(broken))
-    with open(os.path.join(d, "README.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(d, "README.txt"), "w", encoding="utf-8-sig") as f:
         f.write("\n".join(lines) + "\n")
 
     print("packaged %s: %s, %d case(s)" % (d, verdict, len(rows)))

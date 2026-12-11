@@ -5,10 +5,12 @@ therefore uses window geometry plus mouse coordinates, with screenshots for
 every assertion. If pyautogui/pygetwindow are unavailable it fails closed;
 callers return BLOCKED rather than inventing a PASS.
 """
+import json
 import os
 import platform
 import subprocess
 import time
+import uuid
 from pathlib import Path
 
 IS_WIN = platform.system() == "Windows"
@@ -18,6 +20,17 @@ IS_LINUX = platform.system() == "Linux"
 
 class GUIUnavailable(RuntimeError):
     pass
+
+
+def widget_ready(snapshot, name):
+    """A widget is clickable only when visible with laid-out bounds."""
+    b = (snapshot.get("widgets") or {}).get(name) or {}
+    return bool(
+        b.get("found")
+        and b.get("visible")
+        and int(b.get("width") or 0) > 0
+        and int(b.get("height") or 0) > 0
+    )
 
 
 class GUI:
@@ -35,19 +48,99 @@ class GUI:
         self.env = env
         self.proc = None
         self.window = None
+        self.e2e_bin = os.environ.get("INKBRIDGE_E2E_GUI_BIN", "")
+        self.e2e = bool(self.e2e_bin)
+        # One snapshot file per GUI instance (case), so later cases cannot
+        # overwrite an earlier case's evidence or be mistaken for it.
+        self.snapshot_path = Path(env.run_dir) / ("e2e-snapshot-%s.json" % uuid.uuid4().hex[:12])
 
     def start(self, local_only=True, env_extra=None, title="Kindle"):
         if self.proc and self.proc.poll() is None:
             return self.window
-        argv = [str(self.env.app_bin)]
+        if self.e2e and title == "Kindle":
+            # RunE2E appends this marker; never bind to a user's installed app.
+            title = "e2e"
+        binary = self.e2e_bin or self.env.app_bin
+        if not binary or not Path(binary).exists():
+            self.start_error = "GUI binary not found: %s" % binary
+            return None
+        argv = [str(binary)]
         argv += ["-local-only"] if local_only else []
         argv += ["-state-dir", str(self.env.run_dir / "state")]
+        if self.env.kindle_root:
+            argv += ["-root", str(self.env.kindle_root)]
+        if self.e2e:
+            argv += ["-e2e-state", str(self.snapshot_path)]
         e = os.environ.copy()
         e.update(env_extra or {})
         self.log = Path(self.env.run_dir) / "gui-app.log"
         self._logfh = open(self.log, "ab")
         self.proc = subprocess.Popen(argv, env=e, stdout=self._logfh, stderr=subprocess.STDOUT)
         return self.wait_window(title)
+
+    def snapshot(self):
+        """Return the latest read-only e2e snapshot, or None."""
+        if not self.e2e:
+            return None
+        try:
+            with open(self.snapshot_path, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return None
+
+    def wait_snapshot(self, predicate=None, timeout=30):
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            if self.proc and self.proc.poll() is not None:
+                return None
+            snap = self.snapshot()
+            if snap and (predicate is None or predicate(snap)):
+                return snap
+            time.sleep(0.2)
+        return None
+
+    def widget_bounds(self, name):
+        snap = self.snapshot()
+        if not snap or not self.window:
+            return None
+        b = (snap.get("widgets") or {}).get(name)
+        if not widget_ready(snap, name):
+            return None
+        r = self.rect()
+        win = snap.get("window") or {}
+        if not r:
+            return None
+        # The snapshot reports Fyne canvas units; the OS rect may be in
+        # physical pixels (HiDPI X11, DPI-aware Windows). Apply the canvas
+        # scale only when the rect/canvas ratio confirms that the OS reports
+        # physical units; on platforms whose automation APIs are already
+        # DPI-virtualized the ratio stays 1 and no scaling is applied.
+        scale = float(win.get("scale") or 1)
+        cw = int(win.get("width") or 0)
+        ch = int(win.get("height") or 0)
+        if cw <= 0 or ch <= 0 or scale <= 0 or abs(r["width"] / float(cw) - scale) > 0.05:
+            scale = 1.0
+        off_x = max(0, (r["width"] - int(cw * scale)) // 2) if cw else 0
+        off_y = max(0, r["height"] - int(ch * scale)) if ch else 0
+        return {
+            "left": r["left"] + off_x + int(int(b["x"]) * scale),
+            "top": r["top"] + off_y + int(int(b["y"]) * scale),
+            "width": int(int(b["width"]) * scale),
+            "height": int(int(b["height"]) * scale),
+        }
+
+    def click_widget(self, name, clicks=1):
+        b = self.widget_bounds(name)
+        if not b:
+            return False
+        try:
+            self.window.activate()
+        except Exception:
+            pass
+        x = b["left"] + b["width"] // 2
+        y = b["top"] + b["height"] // 2
+        self.pyautogui.click(x, y, clicks=clicks, interval=0.15)
+        return True
 
     def _x11_window(self, title):
         import subprocess
