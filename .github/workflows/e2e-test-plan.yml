@@ -120,6 +120,19 @@ jobs:
           for f in "$dir/index.html" "$dir/report.html" "$dir/results.json" "$latest" "$dir/README.txt"; do
             [ -s "$f" ] || { echo "missing plan report file: $f" >&2; exit 1; }
           done
+      - name: Strip runner home and state from plan report
+        if: always()
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            taskkill //F //IM inkbridge.exe >/dev/null 2>&1 || true
+            taskkill //F //IM inkbridge-e2e-gui.exe >/dev/null 2>&1 || true
+          else
+            pkill -f '/InkBridge/inkbridge' >/dev/null 2>&1 || true
+            pkill -f '/e2e-bin/inkbridge-e2e-gui' >/dev/null 2>&1 || true
+          fi
+          find plan -maxdepth 3 -type d \( -name home -o -name state \) -prune -exec rm -rf {} + || true
+          du -sh plan || true
       - name: Upload plan report
         if: always()
         uses: actions/upload-artifact@v4
