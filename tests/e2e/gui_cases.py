@@ -72,8 +72,11 @@ def _stop(gui, case_dir):
 
 def _no_window(case, env, gui, actual="main window not created"):
     log = Path(env.run_dir) / "gui-app.log"
+    text = log.read_text(errors="replace") if log.exists() else ""
     if gui.proc and gui.proc.poll() is not None:
         return _res(case, "BLOCKED", actual, "app exited before exposing a window; hosted GUI/OpenGL may be unavailable", [str(log)])
+    if any(x in text for x in ("OpenGL", "WGL", "NSGL", "window creation error", "APIUnavailable")):
+        return _res(case, "BLOCKED", actual, "hosted runner has no usable OpenGL context", [str(log)], "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build.")
     return _res(case, "FAIL", actual, "app did not expose a window", [str(log)])
 
 
