@@ -1,16 +1,43 @@
-<!doctype html><html><head><meta charset='utf-8'><title>InkBridge product API</title>
-<style>body{font-family:system-ui;max-width:1200px;margin:2rem auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:.4rem;vertical-align:top}.PASS{color:#087f23}.BLOCKED{color:#8a6d00}.FAIL,.ERROR{color:#b00020}</style></head><body>
-<h1>InkBridge product e2e API report</h1><p><strong>Verdict: PASS</strong></p>
-<table><tr><th>Test ID</th><th>Scenario</th><th>Expected</th><th>Result</th><th>Actual</th><th>Evidence</th></tr>
-<tr><td>API-convert-write</td><td>convert-write</td><td>minimal EPUB converts to AZW3 and reaches Kindle shelf</td><td class='PASS'>PASS</td><td>convert-write:PASS azw3 written to Kindle shelf</td><td><code>convert-write.json</code></td></tr>
-<tr><td>API-download</td><td>download</td><td>fake WeRead shards build an annotated EPUB</td><td class='PASS'>PASS</td><td>download:PASS annotated EPUB built</td><td><code>download.json</code></td></tr>
-<tr><td>API-notes-idempotent</td><td>notes-idempotent</td><td>pulling twice keeps stable keys</td><td class='PASS'>PASS</td><td>notes-idempotent:PASS keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6</td><td><code>notes-idempotent.json</code></td></tr>
-<tr><td>API-notes-mutation</td><td>notes-mutation</td><td>updated review content is observed on next pull</td><td class='PASS'>PASS</td><td>notes-mutation:PASS mutation observed</td><td><code>notes-mutation.json</code></td></tr>
-<tr><td>API-notes-pull</td><td>notes-pull</td><td>fake bookmarks/reviews become two cached annotations</td><td class='PASS'>PASS</td><td>notes-pull:PASS annotations=2 cached=2</td><td><code>notes-pull.json</code></td></tr>
-<tr><td>API-notes-tombstone</td><td>notes-tombstone</td><td>local tombstone survives next pull</td><td class='PASS'>PASS</td><td>notes-tombstone:PASS tombstone held</td><td><code>notes-tombstone.json</code></td></tr>
-<tr><td>API-smoke</td><td>smoke</td><td>service opens, state saves</td><td class='PASS'>PASS</td><td>smoke:PASS service harness ready at /tmp/inkbridge-e2e-3731847574</td><td><code>smoke.json</code></td></tr>
-<tr><td>API-upload</td><td>upload</td><td>BLOCKED by design: no injectable upload/QR base URL</td><td class='BLOCKED'>BLOCKED</td><td>upload:BLOCKED </td><td><code>upload.json</code></td></tr>
+<!doctype html><html><head><meta charset='utf-8'><title>InkBridge E2E product-api</title>
+<style>body{font-family:system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;line-height:1.45}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}pre{background:#f4f4f4;padding:.75rem;overflow:auto}img{max-width:100%;border:1px solid #ccc}</style></head><body>
+<h1>InkBridge E2E report: product-api</h1>
+<p><strong>Verdict: PASS</strong><br><br>Provenance: <code>test-build</code><br>Product ref: <code>a4b6204bdc6a382b8721306c8dbdb831852b07f5</code><br>Release tag: <code></code><br>2026-12-11T07:35:07Z</p>
+<h2>Phases</h2><table><tr><th>Phase</th><th>Status</th><th>Detail</th></tr>
+<tr><td>tests</td><td>START</td><td><pre></pre></td></tr>
+<tr><td>tests</td><td>PASS</td><td><pre>product-api scenarios</pre></td></tr>
+</table><h2>Cases</h2>
+<table><tr><th>Case</th><th>Verdict</th><th>Suite status</th><th>Level</th><th>Detail</th></tr>
+<tr><td>convert-write</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>azw3 written to Kindle shelf</pre></td></tr>
+<tr><td>download</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>annotated EPUB built</pre></td></tr>
+<tr><td>notes-idempotent</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6</pre></td></tr>
+<tr><td>notes-mutation</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>mutation observed</pre></td></tr>
+<tr><td>notes-pull</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>annotations=2 cached=2</pre></td></tr>
+<tr><td>notes-tombstone</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>tombstone held</pre></td></tr>
+<tr><td>smoke</td><td>PASS</td><td>PASS</td><td>service</td><td><pre>service harness ready at /tmp/inkbridge-e2e-3962586811</pre></td></tr>
+<tr><td>upload</td><td>SKIPPED</td><td>SKIP</td><td>service</td><td><pre>N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account</pre></td></tr>
+<tr><td>gui-snapshot</td><td>PASS</td><td>PASS</td><td>gui</td><td><pre>phase=catalog widgets=24</pre></td></tr>
 </table>
-<h2>GUI snapshot</h2><pre>{&quot;version&quot;:&quot;0.1.0&quot;,&quot;phase&quot;:&quot;catalog&quot;,&quot;busy&quot;:true,&quot;login_active&quot;:false,&quot;detail_open&quot;:false,&quot;detail_tab&quot;:&quot;overview&quot;,&quot;guide_active&quot;:false,&quot;dialog_open&quot;:false,&quot;window&quot;:{&quot;width&quot;:1180,&quot;height&quot;:760,&quot;scale&quot;:1},&quot;widgets&quot;:{&quot;avatar&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:0,&quot;height&quot;:0},&quot;cloud_chip&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:938,&quot;y&quot;:0,&quot;width&quot;:40,&quot;height&quot;:40},&quot;detail_button&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:1073.9688,&quot;y&quot;:665.0156,&quot;width&quot;:82.03125,&quot;height&quot;:36},&quot;detail_cancel&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:65.21875,&quot;height&quot;:40.515625},&quot;detail_close&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:36,&quot;height&quot;:36},&quot;detail_delete&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:65.21875,&quot;height&quot;:40.515625},&quot;detail_download&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:65.21875,&quot;height&quot;:40.515625},&quot;detail_panel&quot;:{&quot;found&quot;:true,&quot;visible&quot;:false,&quot;x&quot;:0,&quot;y&quot;:44,&quot;width&quot;:1172,&quot;height&quot;:708},&quot;detail_sheet&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:500,&quot;height&quot;:708},&quot;detail_sync&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:65.21875,&quot;height&quot;:40.515625},&quot;detail_tab_mine&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:148,&quot;height&quot;:36},&quot;detail_tab_overview&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:148,&quot;height&quot;:36},&quot;detail_tab_public&quot;:{&quot;found&quot;:false,&quot;visible&quot;:true,&quot;x&quot;:0,&quot;y&quot;:0,&quot;width&quot;:148,&quot;height&quot;:36},&quot;guide_button&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:171.25,&quot;y&quot;:52,&quot;width&quot;:82.03125,&quot;height&quot;:36},&quot;kindle_chip&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:982,&quot;y&quot;:0,&quot;width&quot;:40,&quot;height&quot;:40},&quot;login_chip&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:894,&quot;y&quot;:0,&quot;width&quot;:40,&quot;height&quot;:40},&quot;login_overlay&quot;:{&quot;found&quot;:true,&quot;visible&quot;:false,&quot;x&quot;:0,&quot;y&quot;:105,&quot;width&quot;:1172,&quot;height&quot;:545.0156},&quot;login_qr&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:426,&quot;y&quot;:177.96875,&quot;width&quot;:320,&quot;height&quot;:320},&quot;login_retry&quot;:{&quot;found&quot;:true,&quot;visible&quot;:false,&quot;x&quot;:426,&quot;y&quot;:138.89062,&quot;width&quot;:0,&quot;height&quot;:0},&quot;notes&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:16,&quot;y&quot;:52,&quot;width&quot;:82.03125,&quot;height&quot;:36},&quot;progress&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:987.9375,&quot;y&quot;:665.0156,&quot;width&quot;:82.03125,&quot;height&quot;:36},&quot;queue&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:901.90625,&quot;y&quot;:665.0156,&quot;width&quot;:82.03125,&quot;height&quot;:36},&quot;refresh&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:102.03125,&quot;y&quot;:52,&quot;width&quot;:65.21875,&quot;height&quot;:36},&quot;search&quot;:{&quot;found&quot;:true,&quot;visible&quot;:true,&quot;x&quot;:936,&quot;y&quot;:52,&quot;width&quot;:220,&quot;height&quot;:36}},&quot;updated&quot;:&quot;2026-12-11T06:20:09.107205547Z&quot;}
-</pre>
+<h2>Assertions</h2>
+<table><tr><th>Case</th><th>Assertion</th><th>Source</th><th>Status</th><th>Evidence</th><th>Detail</th></tr>
+<tr><td>convert-write</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>convert-write</td><td>service-log</td><td>file</td><td>PASS</td><td>logs/service.log</td><td>evidence elements ok in service.log</td></tr>
+<tr><td>download</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>download</td><td>service-log</td><td>file</td><td>PASS</td><td>logs/service.log</td><td>evidence elements ok in service.log</td></tr>
+<tr><td>notes-idempotent</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>notes-idempotent</td><td>service-log</td><td>file</td><td>PASS</td><td>logs/service.log</td><td>evidence elements ok in service.log</td></tr>
+<tr><td>notes-mutation</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>notes-mutation</td><td>service-log</td><td>file</td><td>PASS</td><td>logs/service.log</td><td>evidence elements ok in service.log</td></tr>
+<tr><td>notes-pull</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>notes-pull</td><td>service-log</td><td>file</td><td>PASS</td><td>logs/service.log</td><td>evidence elements ok in service.log</td></tr>
+<tr><td>notes-tombstone</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>notes-tombstone</td><td>service-log</td><td>file</td><td>PASS</td><td>logs/service.log</td><td>evidence elements ok in service.log</td></tr>
+<tr><td>smoke</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>smoke</td><td>service-log</td><td>file</td><td>PASS</td><td>logs/service.log</td><td>evidence elements ok in service.log</td></tr>
+<tr><td>gui-snapshot</td><td>actual-output</td><td>actual</td><td>PASS</td><td></td><td>output elements ok</td></tr>
+<tr><td>gui-snapshot</td><td>snapshot</td><td>file</td><td>PASS</td><td>snapshot.json</td><td>evidence elements ok in snapshot.json</td></tr>
+</table>
+<h2>Screenshots</h2>
+<p>No screenshots were captured.</p>
+<h2>Failure details</h2>
+<p>No failures recorded.</p>
 </body></html>

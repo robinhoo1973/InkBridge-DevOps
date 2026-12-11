@@ -1,9 +1,9 @@
-2026-12-11T06:25:54Z	desktop	PASS	desktop active
-2026-12-11T06:25:56Z	install	PASS	installed 0.1.0-r10; patched OpenGL build
-2026-12-11T06:25:56Z	registration	SKIP	N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration
-2026-12-11T06:25:59Z	launch	PASS	window visible
-2026-12-11T06:26:00Z	kindle	PASS	Kindle mounted at /Volumes/Kindle
-2026-12-11T06:26:02Z	fixture	PASS	clippings=5 sdr=True krds=True
-2026-12-11T06:26:03Z	write	PASS	write-probe verified
-2026-12-11T06:26:08Z	restart	PASS	restart state preserved
-2026-12-11T06:26:09Z	session	SKIP	not applicable
+2026-12-11T07:01:13Z	desktop	PASS	desktop active
+2026-12-11T07:01:15Z	install	PASS	installed 0.1.0-r10; patched OpenGL build
+2026-12-11T07:01:15Z	registration	SKIP	N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration
+2026-12-11T07:01:19Z	launch	PASS	window visible
+2026-12-11T07:01:23Z	kindle	PASS	Kindle mounted at /Volumes/Kindle
+2026-12-11T07:01:24Z	fixture	PASS	clippings=5 sdr=True krds=True
+2026-12-11T07:01:26Z	write	PASS	write-probe verified
+2026-12-11T07:01:32Z	restart	PASS	restart state preserved
+2026-12-11T07:01:34Z	session	SKIP	not applicable

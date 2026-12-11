@@ -1,10 +1,11 @@
 {
   "version": 2,
   "os": "linux",
+  "provenance": "test-build",
   "product_ref": "main",
   "release_tag": "v0.1.0-r10",
   "suite": "linux-smoke",
-  "finished": "2026-12-11T06:29:07Z",
+  "finished": "2026-12-11T07:03:32Z",
   "verdict": "PASS",
   "reason": "",
   "counts": {
@@ -16,43 +17,43 @@
   },
   "phases": [
     {
-      "time": "2026-12-11T06:26:42Z",
+      "time": "2026-12-11T07:01:52Z",
       "name": "tests",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T06:26:53Z",
+      "time": "2026-12-11T07:02:02Z",
       "name": "build",
       "status": "PASS",
       "detail": ""
     },
     {
-      "time": "2026-12-11T06:27:04Z",
+      "time": "2026-12-11T07:02:07Z",
       "name": "bundle",
       "status": "PASS",
       "detail": "product and suite copied"
     },
     {
-      "time": "2026-12-11T06:27:41Z",
+      "time": "2026-12-11T07:02:33Z",
       "name": "tests",
       "status": "PASS",
       "detail": "6 cases"
     },
     {
-      "time": "2026-12-11T06:28:08Z",
+      "time": "2026-12-11T07:03:11Z",
       "name": "cleanup",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T06:28:09Z",
+      "time": "2026-12-11T07:03:12Z",
       "name": "cleanup",
       "status": "PASS",
       "detail": "QEMU stopped; overlay removed"
     },
     {
-      "time": "2026-12-11T06:29:07Z",
+      "time": "2026-12-11T07:03:31Z",
       "name": "report",
       "status": "START",
       "detail": ""
@@ -60,7 +61,7 @@
   ],
   "cases": [
     {
-      "time": "2026-12-11T06:27:33Z",
+      "time": "2026-12-11T07:02:25Z",
       "name": "install",
       "status": "PASS",
       "detail": "installed 0.1.0-r10",
@@ -96,13 +97,13 @@
           "status": "PASS",
           "detail": "screenshot elements ok",
           "evidence": [
-            "screenshots/linux-install-PASS-20261211T062733Z.png"
+            "screenshots/linux-install-PASS-20261211T070225Z.png"
           ]
         }
       ]
     },
     {
-      "time": "2026-12-11T06:27:33Z",
+      "time": "2026-12-11T07:02:25Z",
       "name": "registration",
       "status": "PASS",
       "detail": "desktop entry Exec=/tmp/ib-online-home/.local/share/InkBridge/inkbridge",
@@ -127,13 +128,13 @@
           "status": "PASS",
           "detail": "screenshot elements ok",
           "evidence": [
-            "screenshots/linux-registration-PASS-20261211T062733Z.png"
+            "screenshots/linux-registration-PASS-20261211T070225Z.png"
           ]
         }
       ]
     },
     {
-      "time": "2026-12-11T06:27:35Z",
+      "time": "2026-12-11T07:02:26Z",
       "name": "launch",
       "status": "PASS",
       "detail": "window visible",
@@ -169,13 +170,13 @@
           "status": "PASS",
           "detail": "screenshot elements ok",
           "evidence": [
-            "screenshots/linux-launch-PASS-20261211T062735Z.png"
+            "screenshots/linux-launch-PASS-20261211T070226Z.png"
           ]
         }
       ]
     },
     {
-      "time": "2026-12-11T06:27:39Z",
+      "time": "2026-12-11T07:02:31Z",
       "name": "kindle",
       "status": "PASS",
       "detail": "Kindle mounted at /media/runner/Kindle",
@@ -200,13 +201,13 @@
           "status": "PASS",
           "detail": "screenshot elements ok",
           "evidence": [
-            "screenshots/linux-kindle-PASS-20261211T062739Z.png"
+            "screenshots/linux-kindle-PASS-20261211T070231Z.png"
           ]
         }
       ]
     },
     {
-      "time": "2026-12-11T06:27:40Z",
+      "time": "2026-12-11T07:02:32Z",
       "name": "restart",
       "status": "PASS",
       "detail": "restart state preserved",
@@ -242,13 +243,13 @@
           "status": "PASS",
           "detail": "screenshot elements ok",
           "evidence": [
-            "screenshots/linux-restart-PASS-20261211T062741Z.png"
+            "screenshots/linux-restart-PASS-20261211T070232Z.png"
           ]
         }
       ]
     },
     {
-      "time": "2026-12-11T06:27:41Z",
+      "time": "2026-12-11T07:02:33Z",
       "name": "session",
       "status": "SKIP",
       "detail": "not applicable",
@@ -259,13 +260,13 @@
     }
   ],
   "screenshots": [
-    "screenshots/linux-install-PASS-20261211T062733Z.png",
-    "screenshots/linux-kindle-PASS-20261211T062739Z.png",
-    "screenshots/linux-launch-PASS-20261211T062735Z.png",
-    "screenshots/linux-registration-PASS-20261211T062733Z.png",
-    "screenshots/linux-restart-PASS-20261211T062741Z.png",
-    "screenshots/linux-session-SKIP-20261211T062741Z.png"
+    "screenshots/linux-install-PASS-20261211T070225Z.png",
+    "screenshots/linux-kindle-PASS-20261211T070231Z.png",
+    "screenshots/linux-launch-PASS-20261211T070226Z.png",
+    "screenshots/linux-registration-PASS-20261211T070225Z.png",
+    "screenshots/linux-restart-PASS-20261211T070232Z.png",
+    "screenshots/linux-session-SKIP-20261211T070233Z.png"
   ],
   "run_url": "",
-  "run_id": "48728011535"
+  "run_id": "48732648312"
 }

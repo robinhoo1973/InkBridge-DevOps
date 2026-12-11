@@ -2,10 +2,11 @@
 
 - Verdict: **PASS**
 - Counts: PASS=7, FAIL=0, ERROR=0, BLOCKED=0, SKIPPED=2
+- Provenance: `test-build`
 - Product ref: `main`
 - Release tag: `v0.1.0-r10`
 - Suite: `windows-smoke`
-- Finished: 2026-12-11T06:26:00Z
+- Finished: 2026-12-11T07:01:15Z
 
 ## Phases
 

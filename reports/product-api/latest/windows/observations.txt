@@ -1,0 +1,1 @@
+upload: BLOCKED - upload and QR-login completion have no injectable base URL in the current production seam; use a live account

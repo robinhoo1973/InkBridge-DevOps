@@ -1,10 +1,11 @@
 {
   "version": 2,
   "os": "windows",
+  "provenance": "test-build",
   "product_ref": "main",
   "release_tag": "v0.1.0-r10",
   "suite": "windows-smoke",
-  "finished": "2026-12-11T06:26:00Z",
+  "finished": "2026-12-11T07:01:15Z",
   "verdict": "PASS",
   "reason": "",
   "counts": {
@@ -16,19 +17,19 @@
   },
   "phases": [
     {
-      "time": "2026-12-11T06:25:13Z",
+      "time": "2026-12-11T07:00:27Z",
       "name": "test",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T06:25:32Z",
+      "time": "2026-12-11T07:00:46Z",
       "name": "desktop",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T06:25:48Z",
+      "time": "2026-12-11T07:01:01Z",
       "name": "suite",
       "status": "PASS",
       "detail": "all cases completed"
@@ -36,7 +37,7 @@
   ],
   "cases": [
     {
-      "time": "2026-12-11T06:25:33Z",
+      "time": "2026-12-11T07:00:46Z",
       "name": "desktop",
       "status": "PASS",
       "detail": "desktop interactive",
@@ -67,7 +68,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:35Z",
+      "time": "2026-12-11T07:00:49Z",
       "name": "install",
       "status": "PASS",
       "detail": "installed 0.1.0",
@@ -109,7 +110,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:35Z",
+      "time": "2026-12-11T07:00:49Z",
       "name": "registration",
       "status": "SKIP",
       "detail": "N/A: one-liner portable install has no Start Menu registration",
@@ -119,7 +120,7 @@
       "assertions": []
     },
     {
-      "time": "2026-12-11T06:25:40Z",
+      "time": "2026-12-11T07:00:54Z",
       "name": "launch",
       "status": "PASS",
       "detail": "window visible",
@@ -172,7 +173,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:42Z",
+      "time": "2026-12-11T07:00:55Z",
       "name": "kindle",
       "status": "PASS",
       "detail": "Kindle mounted at E:\\",
@@ -203,7 +204,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:43Z",
+      "time": "2026-12-11T07:00:56Z",
       "name": "fixture",
       "status": "PASS",
       "detail": "clippings=93 sdr=True krds=34",
@@ -234,7 +235,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:44Z",
+      "time": "2026-12-11T07:00:57Z",
       "name": "write",
       "status": "PASS",
       "detail": "write-probe verified",
@@ -265,7 +266,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:46Z",
+      "time": "2026-12-11T07:00:59Z",
       "name": "restart",
       "status": "PASS",
       "detail": "restart state preserved",
@@ -318,7 +319,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:47Z",
+      "time": "2026-12-11T07:01:00Z",
       "name": "session",
       "status": "SKIP",
       "detail": "online=false",
@@ -340,5 +341,5 @@
     "screenshots/write-PASS.png"
   ],
   "run_url": "",
-  "run_id": "48727998196"
+  "run_id": "48732633990"
 }

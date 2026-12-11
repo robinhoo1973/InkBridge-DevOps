@@ -1,6 +1,7 @@
 ﻿InkBridge E2E report
 ====================
 OS: macos
+Provenance: test-build
 Verdict: PASS
 
 Open index.html in a browser. All screenshots are embedded;

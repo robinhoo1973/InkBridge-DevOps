@@ -1,7 +1,8 @@
 # InkBridge E2E 三平台 smoke 报告
 
-- 生成时间：2026-12-11T06:30:53Z
+- 生成时间：2026-12-11T07:40:22Z
 - 三平台均使用 README 官方一行命令安装；报告由 evidence/assertion 判定。
+- Provenance: `test-build`（CI 源码构建/测试证据，不是 release 证据）。
 
 | 平台 | Verdict | 报告 |
 |---|---|---|
@@ -22,7 +23,7 @@
 | restart | PASS | restart state preserved |
 | session | SKIP | not applicable |
 
-![linux linux-kindle-PASS-20261211T062739Z.png](linux/screenshots/linux-kindle-PASS-20261211T062739Z.png)
+![linux](linux/screenshots/linux-kindle-PASS-20261211T070231Z.png)
 
 ## windows
 
@@ -40,7 +41,7 @@
 | restart | PASS | restart state preserved |
 | session | SKIP | online=false |
 
-![windows kindle-PASS.png](windows/screenshots/kindle-PASS.png)
+![windows](windows/screenshots/kindle-PASS.png)
 
 ## macos
 
@@ -58,4 +59,4 @@
 | restart | PASS | restart state preserved |
 | session | SKIP | not applicable |
 
-![macos kindle-PASS.png](macos/screenshots/kindle-PASS.png)
+![macos](macos/screenshots/kindle-PASS.png)

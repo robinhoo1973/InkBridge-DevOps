@@ -8,19 +8,18 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T06:17:57Z",
-  "duration_ms": 663,
+  "execution_time": "2026-12-11T07:33:31Z",
+  "duration_ms": 717,
   "result": "BLOCKED",
   "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
   "actual": "main window not created",
   "failure_reason": "app exited before exposing a window; hosted GUI/OpenGL may be unavailable",
   "evidence": [
-    "plan/20261211T061750/gui-app.log",
-    "plan/20261211T061750/TC-009.png",
-    "plan/20261211T061750/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T061750/TC-009",
-    "plan/20261211T061750/environment.txt"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/gui-app.log",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/TC-009.png"
   ],
   "assertions": [],
+  "provenance": "release",
+  "source_binary": "",
   "suggested_fix": ""
 }

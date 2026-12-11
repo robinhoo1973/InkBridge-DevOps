@@ -8,32 +8,33 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T06:19:17Z",
-  "duration_ms": 45,
+  "execution_time": "2026-12-11T07:35:51Z",
+  "duration_ms": 75,
   "result": "PASS",
   "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
-  "actual": "desktop entry: plan/20261211T061916/home/.local/share/applications/inkbridge.desktop",
+  "actual": "desktop entry: /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home/.local/share/applications/inkbridge.desktop",
   "failure_reason": "",
   "evidence": [
-    "plan/20261211T061916/home/.local/share/applications/inkbridge.desktop",
-    "plan/20261211T061916/TC-002.png",
-    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T061916/TC-002",
-    "plan/20261211T061916/environment.txt"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home/.local/share/applications/inkbridge.desktop",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-002.png"
   ],
   "assertions": [
     {
       "id": "actual-output",
       "source": "actual",
       "ok": true,
+      "status": "PASS",
       "detail": "output elements ok"
     },
     {
       "id": "evidence-file",
       "source": "evidence",
       "ok": true,
+      "status": "PASS",
       "detail": "evidence file present"
     }
   ],
+  "provenance": "release",
+  "source_binary": "",
   "suggested_fix": ""
 }

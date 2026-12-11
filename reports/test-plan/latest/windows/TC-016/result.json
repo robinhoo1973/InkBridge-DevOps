@@ -8,18 +8,17 @@
   "depends": [
     "TC-015"
   ],
-  "execution_time": "2026-12-11T06:21:06Z",
-  "duration_ms": 284,
+  "execution_time": "2026-12-11T07:36:44Z",
+  "duration_ms": 343,
   "result": "BLOCKED",
   "expected": "新增同步成功；重复同步幂等；不产生重复记录",
   "actual": "case not executed",
   "failure_reason": "dependency TC-015 did not PASS",
   "evidence": [
-    "plan\\20261211T061743\\TC-016.png",
-    "plan\\20261211T061743\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
-    "plan\\20261211T061743\\TC-016",
-    "plan\\20261211T061743\\environment.txt"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T073318\\TC-016.png"
   ],
   "assertions": [],
+  "provenance": "release",
+  "source_binary": "",
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }

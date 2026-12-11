@@ -1,6 +1,6 @@
-2026-12-11T06:27:33Z	install	PASS	installed 0.1.0-r10
-2026-12-11T06:27:33Z	registration	PASS	desktop entry Exec=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
-2026-12-11T06:27:35Z	launch	PASS	window visible
-2026-12-11T06:27:39Z	kindle	PASS	Kindle mounted at /media/runner/Kindle
-2026-12-11T06:27:40Z	restart	PASS	restart state preserved
-2026-12-11T06:27:41Z	session	SKIP	not applicable
+2026-12-11T07:02:25Z	install	PASS	installed 0.1.0-r10
+2026-12-11T07:02:25Z	registration	PASS	desktop entry Exec=/tmp/ib-online-home/.local/share/InkBridge/inkbridge
+2026-12-11T07:02:26Z	launch	PASS	window visible
+2026-12-11T07:02:31Z	kindle	PASS	Kindle mounted at /media/runner/Kindle
+2026-12-11T07:02:32Z	restart	PASS	restart state preserved
+2026-12-11T07:02:33Z	session	SKIP	not applicable

@@ -1,18 +1,82 @@
-# InkBridge product e2e API report
+# InkBridge E2E report: product-api
 
 - Verdict: **PASS**
+- Counts: PASS=7, FAIL=0, ERROR=0, BLOCKED=0, SKIPPED=2
+- Provenance: `test-build`
+- Product ref: `a4b6204bdc6a382b8721306c8dbdb831852b07f5`
+- Suite: `product-api`
+- Finished: 2026-12-11T07:33:09Z
 
-| Test ID | Scenario | Expected | Result | Actual | Evidence |
-|---|---|---|---|---|---|
-| API-convert-write | convert-write | minimal EPUB converts to AZW3 and reaches Kindle shelf | PASS | convert-write:PASS azw3 written to Kindle shelf | `convert-write.json` |
-| API-download | download | fake WeRead shards build an annotated EPUB | PASS | download:PASS annotated EPUB built | `download.json` |
-| API-notes-idempotent | notes-idempotent | pulling twice keeps stable keys | PASS | notes-idempotent:PASS keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6 | `notes-idempotent.json` |
-| API-notes-mutation | notes-mutation | updated review content is observed on next pull | PASS | notes-mutation:PASS mutation observed | `notes-mutation.json` |
-| API-notes-pull | notes-pull | fake bookmarks/reviews become two cached annotations | PASS | notes-pull:PASS annotations=2 cached=2 | `notes-pull.json` |
-| API-notes-tombstone | notes-tombstone | local tombstone survives next pull | PASS | notes-tombstone:PASS tombstone held | `notes-tombstone.json` |
-| API-smoke | smoke | service opens, state saves | PASS | smoke:PASS service harness ready at /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/inkbridge-e2e-2856343457 | `smoke.json` |
-| API-upload | upload | BLOCKED by design: no injectable upload/QR base URL | BLOCKED | upload:BLOCKED  | `upload.json` |
+## Phases
 
-The service harness is a compile-time `e2e` build with a fake WeRead server.
-GUI snapshot evidence is read-only and contains no titles, authors, notes, tokens or paths.
-`upload` is BLOCKED by design; test-build observations are never release evidence.
+| Phase | Status | Detail |
+|---|---|---|
+| tests | START |  |
+| tests | PASS | product-api scenarios |
+
+## Cases
+
+| Case | Verdict | Suite status | Level | Detail |
+|---|---|---|---|---|
+| convert-write | PASS | PASS | service | azw3 written to Kindle shelf |
+| download | PASS | PASS | service | annotated EPUB built |
+| notes-idempotent | PASS | PASS | service | keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6 |
+| notes-mutation | PASS | PASS | service | mutation observed |
+| notes-pull | PASS | PASS | service | annotations=2 cached=2 |
+| notes-tombstone | PASS | PASS | service | tombstone held |
+| smoke | PASS | PASS | service | service harness ready at /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/inkbridge-e2e-2563099310 |
+| upload | SKIPPED | SKIP | service | N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account |
+| gui-snapshot | SKIPPED | SKIP | gui | GUI observer disabled |
+
+## Assertions
+
+### convert-write (PASS)
+
+| Assertion | Source | Status | Evidence | Detail |
+|---|---|---|---|---|
+| actual-output | actual | PASS |  | output elements ok |
+| service-log | file | PASS | logs/service.log | evidence elements ok in service.log |
+### download (PASS)
+
+| Assertion | Source | Status | Evidence | Detail |
+|---|---|---|---|---|
+| actual-output | actual | PASS |  | output elements ok |
+| service-log | file | PASS | logs/service.log | evidence elements ok in service.log |
+### notes-idempotent (PASS)
+
+| Assertion | Source | Status | Evidence | Detail |
+|---|---|---|---|---|
+| actual-output | actual | PASS |  | output elements ok |
+| service-log | file | PASS | logs/service.log | evidence elements ok in service.log |
+### notes-mutation (PASS)
+
+| Assertion | Source | Status | Evidence | Detail |
+|---|---|---|---|---|
+| actual-output | actual | PASS |  | output elements ok |
+| service-log | file | PASS | logs/service.log | evidence elements ok in service.log |
+### notes-pull (PASS)
+
+| Assertion | Source | Status | Evidence | Detail |
+|---|---|---|---|---|
+| actual-output | actual | PASS |  | output elements ok |
+| service-log | file | PASS | logs/service.log | evidence elements ok in service.log |
+### notes-tombstone (PASS)
+
+| Assertion | Source | Status | Evidence | Detail |
+|---|---|---|---|---|
+| actual-output | actual | PASS |  | output elements ok |
+| service-log | file | PASS | logs/service.log | evidence elements ok in service.log |
+### smoke (PASS)
+
+| Assertion | Source | Status | Evidence | Detail |
+|---|---|---|---|---|
+| actual-output | actual | PASS |  | output elements ok |
+| service-log | file | PASS | logs/service.log | evidence elements ok in service.log |
+
+## Screenshots
+
+No screenshots were captured.
+
+## Failure details
+
+No failures recorded.

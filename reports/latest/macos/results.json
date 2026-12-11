@@ -1,10 +1,11 @@
 {
   "version": 2,
   "os": "macos",
+  "provenance": "test-build",
   "product_ref": "main",
   "release_tag": "v0.1.0-r10",
   "suite": "macos-smoke",
-  "finished": "2026-12-11T06:26:41Z",
+  "finished": "2026-12-11T07:01:58Z",
   "verdict": "PASS",
   "reason": "",
   "counts": {
@@ -16,13 +17,13 @@
   },
   "phases": [
     {
-      "time": "2026-12-11T06:25:54Z",
+      "time": "2026-12-11T07:01:13Z",
       "name": "suite",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-11T06:26:11Z",
+      "time": "2026-12-11T07:01:35Z",
       "name": "suite",
       "status": "PASS",
       "detail": "all cases completed"
@@ -30,7 +31,7 @@
   ],
   "cases": [
     {
-      "time": "2026-12-11T06:25:54Z",
+      "time": "2026-12-11T07:01:13Z",
       "name": "desktop",
       "status": "PASS",
       "detail": "desktop active",
@@ -61,7 +62,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:56Z",
+      "time": "2026-12-11T07:01:15Z",
       "name": "install",
       "status": "PASS",
       "detail": "installed 0.1.0-r10; patched OpenGL build",
@@ -103,7 +104,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:25:56Z",
+      "time": "2026-12-11T07:01:15Z",
       "name": "registration",
       "status": "SKIP",
       "detail": "N/A: one-liner tar install has no .app; test pkg/dmg for LaunchServices registration",
@@ -113,7 +114,7 @@
       "assertions": []
     },
     {
-      "time": "2026-12-11T06:25:59Z",
+      "time": "2026-12-11T07:01:19Z",
       "name": "launch",
       "status": "PASS",
       "detail": "window visible",
@@ -155,7 +156,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:26:00Z",
+      "time": "2026-12-11T07:01:23Z",
       "name": "kindle",
       "status": "PASS",
       "detail": "Kindle mounted at /Volumes/Kindle",
@@ -186,7 +187,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:26:02Z",
+      "time": "2026-12-11T07:01:24Z",
       "name": "fixture",
       "status": "PASS",
       "detail": "clippings=5 sdr=True krds=True",
@@ -217,7 +218,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:26:03Z",
+      "time": "2026-12-11T07:01:26Z",
       "name": "write",
       "status": "PASS",
       "detail": "write-probe verified",
@@ -248,7 +249,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:26:08Z",
+      "time": "2026-12-11T07:01:32Z",
       "name": "restart",
       "status": "PASS",
       "detail": "restart state preserved",
@@ -290,7 +291,7 @@
       ]
     },
     {
-      "time": "2026-12-11T06:26:09Z",
+      "time": "2026-12-11T07:01:34Z",
       "name": "session",
       "status": "SKIP",
       "detail": "not applicable",
@@ -312,5 +313,5 @@
     "screenshots/write-PASS.png"
   ],
   "run_url": "",
-  "run_id": "48728005447"
+  "run_id": "48732642431"
 }

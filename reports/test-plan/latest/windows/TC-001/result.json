@@ -6,33 +6,34 @@
   "automation": "AUTO",
   "level": "service",
   "depends": [],
-  "execution_time": "2026-12-11T06:18:00Z",
-  "duration_ms": 17775,
+  "execution_time": "2026-12-11T07:33:38Z",
+  "duration_ms": 20325,
   "result": "PASS",
   "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-  "actual": "installed plan\\20261211T061743\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+  "actual": "installed D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T073318\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
   "failure_reason": "",
   "evidence": [
-    "plan\\20261211T061743\\install.log",
-    "plan\\20261211T061743\\TC-001.png",
-    "plan\\20261211T061743\\TC-001.png",
-    "plan\\20261211T061743\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
-    "plan\\20261211T061743\\TC-001",
-    "plan\\20261211T061743\\environment.txt"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T073318\\install.log",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T073318\\TC-001.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T073318\\TC-001.png"
   ],
   "assertions": [
     {
       "id": "actual-output",
       "source": "actual",
       "ok": true,
+      "status": "PASS",
       "detail": "output elements ok"
     },
     {
       "id": "evidence-file",
       "source": "evidence",
       "ok": true,
+      "status": "PASS",
       "detail": "evidence file present"
     }
   ],
+  "provenance": "release",
+  "source_binary": "",
   "suggested_fix": ""
 }

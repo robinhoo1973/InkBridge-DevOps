@@ -8,40 +8,41 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T06:19:22Z",
-  "duration_ms": 4823,
+  "execution_time": "2026-12-11T07:35:57Z",
+  "duration_ms": 5944,
   "result": "PASS",
   "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
-  "actual": "[test-build] QR decoded after login click",
+  "actual": "QR decoded after login click (widget:login_chip)",
   "failure_reason": "",
   "evidence": [
-    "plan/20261211T061916/TC-003-qr.png",
-    "plan/20261211T061916/home/.config/weread/credentials.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
-    "plan/20261211T061916/TC-003.png",
-    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T061916/TC-003",
-    "plan/20261211T061916/environment.txt"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-003-qr.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home/.config/weread/credentials.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-003.png"
   ],
   "assertions": [
     {
       "id": "actual-output",
       "source": "actual",
       "ok": true,
+      "status": "PASS",
       "detail": "output elements ok"
     },
     {
       "id": "evidence-file",
       "source": "evidence",
       "ok": true,
+      "status": "PASS",
       "detail": "evidence file present"
     },
     {
       "id": "screenshot",
       "source": "evidence",
       "ok": true,
-      "detail": "screenshot present"
+      "status": "PASS",
+      "detail": "screenshot elements ok"
     }
   ],
+  "provenance": "test-build",
+  "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
   "suggested_fix": ""
 }

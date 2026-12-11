@@ -8,18 +8,17 @@
   "depends": [
     "TC-012"
   ],
-  "execution_time": "2026-12-11T06:19:32Z",
-  "duration_ms": 35,
+  "execution_time": "2026-12-11T07:36:07Z",
+  "duration_ms": 59,
   "result": "BLOCKED",
   "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
   "actual": "case not executed",
   "failure_reason": "dependency TC-012 did not PASS",
   "evidence": [
-    "plan/20261211T061916/TC-013.png",
-    "plan/20261211T061916/home/.local/share/InkBridge/inkbridge",
-    "plan/20261211T061916/TC-013",
-    "plan/20261211T061916/environment.txt"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-013.png"
   ],
   "assertions": [],
+  "provenance": "release",
+  "source_binary": "",
   "suggested_fix": "Fix the dependency first, then rerun this case."
 }
