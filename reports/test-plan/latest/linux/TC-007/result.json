@@ -8,17 +8,42 @@
   "depends": [
     "TC-006"
   ],
-  "execution_time": "2026-12-11T07:35:57Z",
-  "duration_ms": 58,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-11T08:36:52Z",
+  "duration_ms": 1403,
+  "result": "PASS",
   "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-006 did not PASS",
+  "actual": "Kindle panel opened for /home/runner/work/_temp/kindle-mnt",
+  "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-007.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-9cc452f75825.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-007-e2e-detail.png",
+    "/home/runner/work/_temp/kindle-mnt",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-007.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+  "suggested_fix": ""
 }

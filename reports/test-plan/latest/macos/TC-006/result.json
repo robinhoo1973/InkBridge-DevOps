@@ -8,17 +8,35 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T07:33:29Z",
-  "duration_ms": 104,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-11T08:34:47Z",
+  "duration_ms": 96,
+  "result": "PASS",
   "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
-  "actual": "KINDLE_ROOT unset",
-  "failure_reason": "Kindle fixture is not mounted in this run",
+  "actual": "Kindle mounted at /Users/runner/work/_temp/kindle-mnt with fixture",
+  "failure_reason": "",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/TC-006.png"
+    "/Users/runner/work/_temp/kindle-mnt/documents/My Clippings.txt",
+    "/Users/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.azw3",
+    "/Users/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/TC-006.png"
   ],
-  "assertions": [],
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    }
+  ],
   "provenance": "release",
   "source_binary": "",
-  "suggested_fix": "Create/mount the FAT32 Kindle fixture or pass --kindle-root."
+  "suggested_fix": ""
 }

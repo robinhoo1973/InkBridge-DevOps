@@ -8,14 +8,14 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-11T07:35:57Z",
+  "execution_time": "2026-12-11T08:36:50Z",
   "duration_ms": 59,
   "result": "BLOCKED",
   "expected": "重置清除登录态；二维码重现；再次注入可登录",
   "actual": "case not executed",
   "failure_reason": "dependency TC-004 did not PASS",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-005.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-005.png"
   ],
   "assertions": [],
   "provenance": "release",

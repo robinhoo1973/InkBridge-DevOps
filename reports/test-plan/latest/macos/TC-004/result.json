@@ -8,14 +8,14 @@
   "depends": [
     "TC-003"
   ],
-  "execution_time": "2026-12-11T07:33:29Z",
-  "duration_ms": 129,
+  "execution_time": "2026-12-11T08:34:47Z",
+  "duration_ms": 118,
   "result": "BLOCKED",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
   "actual": "case not executed",
   "failure_reason": "dependency TC-003 did not PASS",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/TC-004.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/TC-004.png"
   ],
   "assertions": [],
   "provenance": "release",

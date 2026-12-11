@@ -8,14 +8,14 @@
   "depends": [
     "TC-003"
   ],
-  "execution_time": "2026-12-11T07:35:57Z",
-  "duration_ms": 60,
+  "execution_time": "2026-12-11T08:36:50Z",
+  "duration_ms": 59,
   "result": "BLOCKED",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
   "actual": "case not executed",
   "failure_reason": "WEREAD_CREDENTIALS_B64 is not configured",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-004.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-004.png"
   ],
   "assertions": [],
   "provenance": "test-build",

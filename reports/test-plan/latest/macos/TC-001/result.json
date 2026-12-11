@@ -6,16 +6,16 @@
   "automation": "AUTO",
   "level": "service",
   "depends": [],
-  "execution_time": "2026-12-11T07:33:25Z",
-  "duration_ms": 1592,
+  "execution_time": "2026-12-11T08:34:44Z",
+  "duration_ms": 1512,
   "result": "PASS",
   "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-  "actual": "installed /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/home/.local/share/InkBridge/inkbridge",
+  "actual": "installed /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/home/.local/share/InkBridge/inkbridge",
   "failure_reason": "",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/install.log",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/TC-001.png",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/TC-001.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/install.log",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/TC-001.png",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/TC-001.png"
   ],
   "assertions": [
     {

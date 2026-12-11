@@ -8,18 +8,41 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T07:36:07Z",
-  "duration_ms": 4756,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-11T08:37:00Z",
+  "duration_ms": 3882,
+  "result": "PASS",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-  "actual": "window controls did not reach expected states in this environment",
-  "failure_reason": "minimized=False before={'left': 50, 'top': 20, 'width': 1180, 'height': 760} maxed={'left': 50, 'top': 20, 'width': 1180, 'height': 760} restored={'left': 50, 'top': 20, 'width': 1180, 'height': 760} closed=True",
+  "actual": "minimize/maximize/restore/close controls reacted via snapshot widgets",
+  "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-010-buttons.png",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-010.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-a5273ffb8810.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-010-buttons.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-010.png"
   ],
-  "assertions": [],
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
   "provenance": "test-build",
   "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
-  "suggested_fix": "Use a supported window manager or add stable window-control test hooks."
+  "suggested_fix": ""
 }

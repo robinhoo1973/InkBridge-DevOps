@@ -8,15 +8,15 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T07:34:39Z",
-  "duration_ms": 61119,
+  "execution_time": "2026-12-11T08:35:53Z",
+  "duration_ms": 60790,
   "result": "BLOCKED",
   "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
   "actual": "main window not created",
   "failure_reason": "hosted runner has no usable OpenGL context",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T073318\\gui-app.log",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T073318\\TC-003.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T083434\\gui-app.log",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T083434\\TC-003.png"
   ],
   "assertions": [],
   "provenance": "release",

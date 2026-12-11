@@ -3,9 +3,9 @@
 - Verdict: **PASS**
 - Counts: PASS=8, FAIL=0, ERROR=0, BLOCKED=0, SKIPPED=1
 - Provenance: `test-build`
-- Product ref: `a4b6204bdc6a382b8721306c8dbdb831852b07f5`
+- Product ref: `19f101236d9d73ed52f16cd6a4258091a8e64b80`
 - Suite: `product-api`
-- Finished: 2026-12-11T07:35:07Z
+- Finished: 2026-12-11T08:36:40Z
 
 ## Phases
 
@@ -24,9 +24,9 @@
 | notes-mutation | PASS | PASS | service | mutation observed |
 | notes-pull | PASS | PASS | service | annotations=2 cached=2 |
 | notes-tombstone | PASS | PASS | service | tombstone held |
-| smoke | PASS | PASS | service | service harness ready at /tmp/inkbridge-e2e-3962586811 |
+| smoke | PASS | PASS | service | service harness ready at /tmp/inkbridge-e2e-2540045291 |
 | upload | SKIPPED | SKIP | service | N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account |
-| gui-snapshot | PASS | PASS | gui | phase=catalog widgets=24 |
+| gui-snapshot | PASS | PASS | gui | phase=catalog widgets=27 |
 
 ## Assertions
 

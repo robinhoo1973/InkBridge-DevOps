@@ -9,14 +9,14 @@
     "TC-004",
     "TC-006"
   ],
-  "execution_time": "2026-12-11T07:33:32Z",
-  "duration_ms": 95,
+  "execution_time": "2026-12-11T08:34:50Z",
+  "duration_ms": 202,
   "result": "BLOCKED",
   "expected": "笔记/划线数量、内容、章节、位置一致；无重复",
   "actual": "case not executed",
   "failure_reason": "dependency TC-004 did not PASS",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073323/TC-015.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083442/TC-015.png"
   ],
   "assertions": [],
   "provenance": "release",

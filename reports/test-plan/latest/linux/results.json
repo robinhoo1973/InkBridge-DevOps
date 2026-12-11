@@ -1,7 +1,7 @@
 {
-  "run_id": "20261211T073549",
+  "run_id": "20261211T083644",
   "platform": "Linux",
-  "started": "2026-12-11T07:36:07Z",
+  "started": "2026-12-11T08:37:05Z",
   "results": [
     {
       "test_id": "TC-001",
@@ -11,16 +11,16 @@
       "automation": "AUTO",
       "level": "service",
       "depends": [],
-      "execution_time": "2026-12-11T07:35:51Z",
-      "duration_ms": 1123,
+      "execution_time": "2026-12-11T08:36:45Z",
+      "duration_ms": 1255,
       "result": "PASS",
       "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-      "actual": "installed /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home/.local/share/InkBridge/inkbridge",
+      "actual": "installed /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/home/.local/share/InkBridge/inkbridge",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/install.log",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-001.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-001.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/install.log",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-001.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-001.png"
       ],
       "assertions": [
         {
@@ -52,15 +52,15 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T07:35:51Z",
-      "duration_ms": 75,
+      "execution_time": "2026-12-11T08:36:45Z",
+      "duration_ms": 58,
       "result": "PASS",
       "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
-      "actual": "desktop entry: /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home/.local/share/applications/inkbridge.desktop",
+      "actual": "desktop entry: /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/home/.local/share/applications/inkbridge.desktop",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home/.local/share/applications/inkbridge.desktop",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-002.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/home/.local/share/applications/inkbridge.desktop",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-002.png"
       ],
       "assertions": [
         {
@@ -92,16 +92,16 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T07:35:57Z",
-      "duration_ms": 5944,
+      "execution_time": "2026-12-11T08:36:50Z",
+      "duration_ms": 4814,
       "result": "PASS",
       "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
       "actual": "QR decoded after login click (widget:login_chip)",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-003-qr.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home/.config/weread/credentials.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-003.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-003-qr.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/home/.config/weread/credentials.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-003.png"
       ],
       "assertions": [
         {
@@ -140,14 +140,14 @@
       "depends": [
         "TC-003"
       ],
-      "execution_time": "2026-12-11T07:35:57Z",
-      "duration_ms": 60,
+      "execution_time": "2026-12-11T08:36:50Z",
+      "duration_ms": 59,
       "result": "BLOCKED",
       "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
       "actual": "case not executed",
       "failure_reason": "WEREAD_CREDENTIALS_B64 is not configured",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-004.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-004.png"
       ],
       "assertions": [],
       "provenance": "test-build",
@@ -164,14 +164,14 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-11T07:35:57Z",
+      "execution_time": "2026-12-11T08:36:50Z",
       "duration_ms": 59,
       "result": "BLOCKED",
       "expected": "重置清除登录态；二维码重现；再次注入可登录",
       "actual": "case not executed",
       "failure_reason": "dependency TC-004 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-005.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-005.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -188,19 +188,37 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T07:35:57Z",
-      "duration_ms": 59,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-11T08:36:50Z",
+      "duration_ms": 58,
+      "result": "PASS",
       "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
-      "actual": "KINDLE_ROOT unset",
-      "failure_reason": "Kindle fixture is not mounted in this run",
+      "actual": "Kindle mounted at /home/runner/work/_temp/kindle-mnt with fixture",
+      "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-006.png"
+        "/home/runner/work/_temp/kindle-mnt/documents/My Clippings.txt",
+        "/home/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.azw3",
+        "/home/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-006.png"
       ],
-      "assertions": [],
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        }
+      ],
       "provenance": "release",
       "source_binary": "",
-      "suggested_fix": "Create/mount the FAT32 Kindle fixture or pass --kindle-root."
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-007",
@@ -212,19 +230,44 @@
       "depends": [
         "TC-006"
       ],
-      "execution_time": "2026-12-11T07:35:57Z",
-      "duration_ms": 58,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-11T08:36:52Z",
+      "duration_ms": 1403,
+      "result": "PASS",
       "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-006 did not PASS",
+      "actual": "Kindle panel opened for /home/runner/work/_temp/kindle-mnt",
+      "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-007.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-9cc452f75825.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-007-e2e-detail.png",
+        "/home/runner/work/_temp/kindle-mnt",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-007.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-008",
@@ -236,16 +279,16 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T07:35:59Z",
-      "duration_ms": 1981,
+      "execution_time": "2026-12-11T08:36:54Z",
+      "duration_ms": 2506,
       "result": "PASS",
       "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
       "actual": "cloud entry opened a URL via the shim (widget:cloud_chip; coordinate-fallback:cloud-login)",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/browser-args.log",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-008-cloud-entry.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-008.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/browser-args.log",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-008-cloud-entry.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-008.png"
       ],
       "assertions": [
         {
@@ -284,20 +327,43 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T07:36:02Z",
-      "duration_ms": 3188,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-11T08:36:56Z",
+      "duration_ms": 2034,
+      "result": "PASS",
       "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
-      "actual": "window manager did not apply maximize/restore",
-      "failure_reason": "before={'left': 50, 'top': 20, 'width': 1180, 'height': 760} maxed={'left': 50, 'top': 20, 'width': 1180, 'height': 760} restored={'left': 50, 'top': 20, 'width': 1180, 'height': 760}",
+      "actual": "maximize/restore toggled snapshot.maximized via window_maximize",
+      "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-009-window.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-009.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-f3b8357482f6.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-009-window.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-009.png"
       ],
-      "assertions": [],
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
       "provenance": "test-build",
       "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
-      "suggested_fix": "Use a window manager with EWMH support or add a geometry test hook."
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-010",
@@ -309,20 +375,43 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 4756,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-11T08:37:00Z",
+      "duration_ms": 3882,
+      "result": "PASS",
       "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-      "actual": "window controls did not reach expected states in this environment",
-      "failure_reason": "minimized=False before={'left': 50, 'top': 20, 'width': 1180, 'height': 760} maxed={'left': 50, 'top': 20, 'width': 1180, 'height': 760} restored={'left': 50, 'top': 20, 'width': 1180, 'height': 760} closed=True",
+      "actual": "minimize/maximize/restore/close controls reacted via snapshot widgets",
+      "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-010-buttons.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-010.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-a5273ffb8810.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-010-buttons.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-010.png"
       ],
-      "assertions": [],
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
       "provenance": "test-build",
       "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
-      "suggested_fix": "Use a supported window manager or add stable window-control test hooks."
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-011",
@@ -335,19 +424,43 @@
         "TC-001",
         "TC-009"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 59,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-11T08:37:02Z",
+      "duration_ms": 1723,
+      "result": "PASS",
       "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-009 did not PASS",
+      "actual": "hover changed: first_card hovered=true then false via snapshot",
+      "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-011.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-2dfc99c65245.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-011-hover.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-011.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-012",
@@ -360,19 +473,43 @@
         "TC-001",
         "TC-009"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 59,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-11T08:37:03Z",
+      "duration_ms": 1320,
+      "result": "PASS",
       "expected": "详情打开；书籍 ID 一致；Tab 正常；异常不崩溃",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-009 did not PASS",
+      "actual": "detail opened; tab=overview fingerprint=027de4294ac83002",
+      "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-012.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-21f9b9322fba.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-012-e2e-detail.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-012.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-013",
@@ -384,19 +521,43 @@
       "depends": [
         "TC-012"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 59,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-11T08:37:05Z",
+      "duration_ms": 1508,
+      "result": "PASS",
       "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-012 did not PASS",
+      "actual": "edge detail opened; sheet bounds={'found': True, 'visible': True, 'x': 672, 'y': 44, 'width': 500, 'height': 708}",
+      "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-013.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/e2e-snapshot-9be134525163.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-013-e2e-detail.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-013.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/e2e-bin/inkbridge-e2e-gui",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-014",
@@ -409,14 +570,14 @@
         "TC-004",
         "TC-006"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 61,
+      "execution_time": "2026-12-11T08:37:05Z",
+      "duration_ms": 59,
       "result": "BLOCKED",
       "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
       "actual": "case not executed",
       "failure_reason": "dependency TC-004 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-014.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-014.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -434,14 +595,14 @@
         "TC-004",
         "TC-006"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
+      "execution_time": "2026-12-11T08:37:05Z",
       "duration_ms": 59,
       "result": "BLOCKED",
       "expected": "笔记/划线数量、内容、章节、位置一致；无重复",
       "actual": "case not executed",
       "failure_reason": "dependency TC-004 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-015.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-015.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -458,14 +619,14 @@
       "depends": [
         "TC-015"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
+      "execution_time": "2026-12-11T08:37:05Z",
       "duration_ms": 59,
       "result": "BLOCKED",
       "expected": "新增同步成功；重复同步幂等；不产生重复记录",
       "actual": "case not executed",
       "failure_reason": "dependency TC-015 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-016.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-016.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -482,14 +643,14 @@
       "depends": [
         "TC-015"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 59,
+      "execution_time": "2026-12-11T08:37:05Z",
+      "duration_ms": 58,
       "result": "BLOCKED",
       "expected": "同一 note 标识更新；不新增重复；关联关系保持",
       "actual": "case not executed",
       "failure_reason": "dependency TC-015 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-017.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-017.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -506,14 +667,14 @@
       "depends": [
         "TC-015"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 60,
+      "execution_time": "2026-12-11T08:37:05Z",
+      "duration_ms": 59,
       "result": "BLOCKED",
       "expected": "删除状态传播；tombstone 生效；后续同步不复活",
       "actual": "case not executed",
       "failure_reason": "dependency TC-015 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-018.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-018.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -530,14 +691,14 @@
       "depends": [
         "TC-015"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 59,
+      "execution_time": "2026-12-11T08:37:05Z",
+      "duration_ms": 60,
       "result": "BLOCKED",
       "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
       "actual": "case not executed",
       "failure_reason": "dependency TC-015 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-019.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-019.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -554,14 +715,14 @@
       "depends": [
         "TC-015"
       ],
-      "execution_time": "2026-12-11T07:36:07Z",
-      "duration_ms": 59,
+      "execution_time": "2026-12-11T08:37:05Z",
+      "duration_ms": 60,
       "result": "BLOCKED",
       "expected": "连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复",
       "actual": "case not executed",
       "failure_reason": "dependency TC-015 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/TC-020.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/TC-020.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -571,7 +732,7 @@
   ],
   "evidence_class": "test-build",
   "provenance_counts": {
-    "release": 15,
-    "test-build": 5
+    "release": 11,
+    "test-build": 9
   }
 }

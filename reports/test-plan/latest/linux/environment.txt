@@ -1,11 +1,11 @@
-time=2026-12-11T07:35:49Z
+time=2026-12-11T08:36:44Z
 platform=Linux
 release=7.0.0-1020-azure
 machine=x86_64
 python=3.12.16 (main, Oct 26 2026, 02:48:44) [GCC 15.2.0]
 cwd=/home/runner/work/InkBridge-DevOps/InkBridge-DevOps
-home=/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T073549/home
-kindle_root=
+home=/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T083644/home
+kindle_root=/home/runner/work/_temp/kindle-mnt
 WEREAD_CREDENTIALS_B64=unset
 git=/usr/bin/git
 go=/opt/hostedtoolcache/go/1.24.4/x64/bin/go
