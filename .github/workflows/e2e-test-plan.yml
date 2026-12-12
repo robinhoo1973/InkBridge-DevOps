@@ -20,7 +20,44 @@ permissions:
   contents: read
 
 jobs:
+  build-windows-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout product
+        uses: actions/checkout@v4
+        with:
+          repository: robinhoo1973/InkBridge
+          ref: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
+          path: product
+          token: ${{ secrets.PRODUCT_TOKEN || github.token }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.4"
+          cache-dependency-path: product/go/go.sum
+      - name: Install MinGW and 7zip
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-mingw-w64-x86-64 p7zip-full
+      - name: Build Windows e2e binaries
+        shell: bash
+        run: |
+          mkdir -p e2e-win
+          (cd product/go && CGO_ENABLED=1 GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc go build -tags e2e -trimpath -ldflags "-H=windowsgui" -o "$GITHUB_WORKSPACE/e2e-win/inkbridge-e2e-gui.exe" ./cmd/inkbridge-e2e-gui)
+          (cd product/go && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -tags e2e -trimpath -o "$GITHUB_WORKSPACE/e2e-win/inkbridge-e2e-live.exe" ./cmd/inkbridge-e2e-live)
+          curl -fL --retry 3 -o /tmp/mesa.7z "https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z"
+          7z e -y -o"$GITHUB_WORKSPACE/e2e-win" /tmp/mesa.7z x64/opengl32.dll x64/libgallium_wgl.dll x64/dxil.dll >/dev/null
+          ls -lh e2e-win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2e-windows-e2e
+          path: e2e-win/
+          if-no-files-found: error
+          retention-days: 14
+
   plan:
+    needs: build-windows-e2e
     strategy:
       fail-fast: false
       matrix:
@@ -38,6 +75,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Download Windows e2e binaries
+        if: matrix.name == 'windows'
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-windows-e2e
+          path: ${{ runner.temp }}/e2e-win
+      - name: Configure Windows e2e binaries
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          "INKBRIDGE_E2E_GUI_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-gui.exe" >> $env:GITHUB_ENV
+          "INKBRIDGE_E2E_LIVE_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-live.exe" >> $env:GITHUB_ENV
       - name: Install GUI automation dependencies
         shell: bash
         run: |
