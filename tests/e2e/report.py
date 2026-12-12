@@ -163,7 +163,8 @@ def main():
         "InkBridge Test Plan Report\nPlatform: %s\nEvidence class: %s\nVerdict: %s\nOpen index.html in a browser.\n"
         % (data.get("platform"), evidence_class, verdict), encoding="utf-8")
     print(str(d))
-    return 0 if results and counts["FAIL"] == 0 and counts["ERROR"] == 0 else 1
+    return 0 if (results and counts["PASS"] and counts["FAIL"] == 0
+                 and counts["ERROR"] == 0) else 1
 
 
 if __name__ == "__main__":

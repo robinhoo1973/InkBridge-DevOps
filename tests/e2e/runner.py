@@ -454,7 +454,9 @@ def main():
         if env is not None and not args.keep:
             shutil.rmtree(env.home, ignore_errors=True)
         print("report_dir=%s" % run_dir)
-    if render_failed or not results or any(r["result"] in (STATUS_FAIL, STATUS_ERROR) for r in results):
+    if (render_failed or not results
+            or not any(r["result"] == STATUS_PASS for r in results)
+            or any(r["result"] in (STATUS_FAIL, STATUS_ERROR) for r in results)):
         return 1
     return 0
 
