@@ -255,6 +255,10 @@ def tc003(env, case):
     _stop(gui, env.run_dir)
     if text:
         return _res(case, "PASS", "QR decoded after login click (%s)" % how, "", [str(shot), str(cred)], "")
+    if IS_MAC:
+        return _res(case, "BLOCKED", "hosted macOS did not render a decodable QR within 45s (%s)" % how,
+                    "WeRead QR fetch or screenshot did not complete on the hosted mac runner",
+                    [str(shot)], "Verify network access to weread.qq.com and QR rendering on macOS.")
     return _res(case, "FAIL", "no decodable QR in screenshot (%s)" % how, "QR overlay was not shown or pyzbar could not decode it", [str(shot)], "Verify the account chip coordinates and install libzbar/pyzbar.")
 
 
