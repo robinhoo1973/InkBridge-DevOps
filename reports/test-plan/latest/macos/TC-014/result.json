@@ -9,17 +9,17 @@
     "TC-004",
     "TC-006"
   ],
-  "execution_time": "2026-12-11T12:08:07Z",
-  "duration_ms": 179,
+  "execution_time": "2026-12-12T06:34:30Z",
+  "duration_ms": 125,
   "result": "BLOCKED",
   "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
   "actual": "case not executed",
-  "failure_reason": "dependency TC-004 did not PASS",
+  "failure_reason": "download fixture metadata (title/ASIN/expected state) is not configured",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120752/TC-014.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-014.png"
   ],
   "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "provenance": "test-build",
+  "source_binary": "/Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui",
+  "suggested_fix": "Provide WEREAD_TEST_BOOK_ID and expected file paths."
 }

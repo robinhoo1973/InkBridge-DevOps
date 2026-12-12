@@ -8,16 +8,16 @@
   "depends": [
     "TC-012"
   ],
-  "execution_time": "2026-12-11T12:09:52Z",
-  "duration_ms": 1627,
+  "execution_time": "2026-12-12T06:34:55Z",
+  "duration_ms": 1640,
   "result": "PASS",
   "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
   "actual": "edge detail opened; sheet bounds={'found': True, 'visible': True, 'x': 672, 'y': 44, 'width': 500, 'height': 708}",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/e2e-snapshot-d4cb97ded321.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-013-e2e-detail.png",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-013.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-bbce20ff40dc.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-013-e2e-detail.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-013.png"
   ],
   "assertions": [
     {

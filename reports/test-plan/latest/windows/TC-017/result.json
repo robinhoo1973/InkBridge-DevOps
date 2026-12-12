@@ -8,17 +8,33 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-11T12:11:51Z",
-  "duration_ms": 311,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-12T06:34:21Z",
+  "duration_ms": 10827,
+  "result": "PASS",
   "expected": "同一 note 标识更新；不新增重复；关联关系保持",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-004 did not PASS",
+  "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
+  "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-017.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-017-live.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-017.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-live.exe",
+  "suggested_fix": ""
 }

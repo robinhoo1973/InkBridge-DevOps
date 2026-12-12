@@ -8,18 +8,42 @@
   "depends": [
     "TC-006"
   ],
-  "execution_time": "2026-12-11T12:09:47Z",
-  "duration_ms": 60469,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-12T06:33:01Z",
+  "duration_ms": 2059,
+  "result": "PASS",
   "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
-  "actual": "main window not created",
-  "failure_reason": "hosted runner has no usable OpenGL context",
+  "actual": "Kindle panel opened for E:\\",
+  "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\gui-app.log",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-007.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-0ac2bfac76d6.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-007-e2e-detail.png",
+    "E:\\",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-007.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+  "suggested_fix": ""
 }

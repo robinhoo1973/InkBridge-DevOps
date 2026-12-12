@@ -14,6 +14,6 @@ Cases:
   notes-mutation PASS  mutation observed
   notes-pull   PASS  annotations=2 cached=2
   notes-tombstone PASS  tombstone held
-  smoke        PASS  service harness ready at /tmp/inkbridge-e2e-662145014
+  smoke        PASS  service harness ready at /tmp/inkbridge-e2e-3953498750
   upload       SKIPPED N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account
   gui-snapshot PASS  phase=catalog widgets=28

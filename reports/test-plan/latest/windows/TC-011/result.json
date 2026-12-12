@@ -8,17 +8,41 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T12:11:49Z",
-  "duration_ms": 330,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-12T06:33:30Z",
+  "duration_ms": 3484,
+  "result": "PASS",
   "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
-  "actual": "case not executed",
-  "failure_reason": "catalog is empty; hover needs a live account and a deterministic grid",
+  "actual": "hover changed: first_card hovered=true then false via snapshot",
+  "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-011.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-7a22ad69cb53.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-011-hover.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-011.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Configure WEREAD_CREDENTIALS_B64 and a fixed test account."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+  "suggested_fix": ""
 }

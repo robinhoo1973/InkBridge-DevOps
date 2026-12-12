@@ -6,19 +6,44 @@
   "automation": "ACCOUNT",
   "level": "live",
   "depends": [
-    "TC-003"
+    "TC-001"
   ],
-  "execution_time": "2026-12-11T12:08:46Z",
-  "duration_ms": 305,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-12T06:32:45Z",
+  "duration_ms": 4394,
+  "result": "PASS",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-003 did not PASS",
+  "actual": "credentials loaded; catalog books=35",
+  "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-004.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-004-session.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\state\\state.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\home\\.config\\weread\\credentials.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-004.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+  "suggested_fix": ""
 }

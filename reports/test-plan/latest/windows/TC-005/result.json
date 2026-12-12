@@ -8,17 +8,18 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-11T12:08:47Z",
-  "duration_ms": 306,
+  "execution_time": "2026-12-12T06:32:59Z",
+  "duration_ms": 13931,
   "result": "BLOCKED",
   "expected": "重置清除登录态；二维码重现；再次注入可登录",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-004 did not PASS",
+  "actual": "logout confirmation not exposed",
+  "failure_reason": "snapshot has no stable confirm_yes",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-005.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-5676ccf546ca.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-005.png"
   ],
   "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "provenance": "test-build",
+  "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+  "suggested_fix": "Expose the confirmation dialog button."
 }

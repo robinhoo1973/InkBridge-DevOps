@@ -8,18 +8,41 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T12:10:48Z",
-  "duration_ms": 60471,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-12T06:33:04Z",
+  "duration_ms": 2767,
+  "result": "PASS",
   "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
-  "actual": "main window not created",
-  "failure_reason": "hosted runner has no usable OpenGL context",
+  "actual": "maximize/restore toggled snapshot.maximized via window_maximize",
+  "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\gui-app.log",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-009.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-8b1cb9fff6e5.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-009-window.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-009.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+  "suggested_fix": ""
 }

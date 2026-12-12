@@ -6,19 +6,19 @@
   "automation": "ACCOUNT",
   "level": "live",
   "depends": [
-    "TC-003"
+    "TC-001"
   ],
-  "execution_time": "2026-12-11T12:09:33Z",
-  "duration_ms": 2795,
+  "execution_time": "2026-12-12T06:34:35Z",
+  "duration_ms": 3727,
   "result": "PASS",
   "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
   "actual": "credentials loaded; catalog books=35",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-004-session.png",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/state/state.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/home/.config/weread/credentials.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-004.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-004-session.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/state/state.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/home/.config/weread/credentials.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-004.png"
   ],
   "assertions": [
     {

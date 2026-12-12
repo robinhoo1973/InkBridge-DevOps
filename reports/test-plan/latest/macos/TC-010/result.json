@@ -8,18 +8,18 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T12:08:06Z",
-  "duration_ms": 789,
+  "execution_time": "2026-12-12T06:34:19Z",
+  "duration_ms": 7335,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-  "actual": "main window not created",
-  "failure_reason": "app exited before exposing a window; hosted GUI/OpenGL may be unavailable",
+  "actual": "window controls did not reach expected states in this environment",
+  "failure_reason": "minimized=False before={'left': 0, 'top': 63, 'width': 1024, 'height': 645} maxed={'left': 0, 'top': 63, 'width': 1024, 'height': 645} restored={'left': 0, 'top': 63, 'width': 1024, 'height': 645} closed=False",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120752/gui-app.log",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120752/TC-010.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-010-buttons.png",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-010.png"
   ],
   "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": ""
+  "provenance": "test-build",
+  "source_binary": "/Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui",
+  "suggested_fix": "Use a supported window manager or add stable window-control test hooks."
 }

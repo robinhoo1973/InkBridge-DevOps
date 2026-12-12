@@ -8,17 +8,17 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-11T12:08:08Z",
-  "duration_ms": 105,
+  "execution_time": "2026-12-12T06:35:52Z",
+  "duration_ms": 75,
   "result": "BLOCKED",
   "expected": "Kindle 位置映射到正确章节；确认后只写一次；回读一致；失败不重试；本地无变化时不写。",
   "actual": "case not executed",
-  "failure_reason": "dependency TC-004 did not PASS",
+  "failure_reason": "live progress-write fixture is not configured",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120752/TC-051.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-051.png"
   ],
   "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "provenance": "test-build",
+  "source_binary": "/Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui",
+  "suggested_fix": "Provide a disposable account/book with a known position and restore step."
 }

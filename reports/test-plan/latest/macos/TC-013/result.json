@@ -8,17 +8,41 @@
   "depends": [
     "TC-012"
   ],
-  "execution_time": "2026-12-11T12:08:07Z",
-  "duration_ms": 123,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-12T06:34:30Z",
+  "duration_ms": 3438,
+  "result": "PASS",
   "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-012 did not PASS",
+  "actual": "edge detail opened; sheet bounds={'found': True, 'visible': True, 'x': 516, 'y': 44, 'width': 500, 'height': 593}",
+  "failure_reason": "",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120752/TC-013.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-36df1bd43233.json",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-013-e2e-detail.png",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-013.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "/Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui",
+  "suggested_fix": ""
 }

@@ -1,7 +1,7 @@
 {
-  "run_id": "20261211T120722",
+  "run_id": "20261212T063211",
   "platform": "Windows",
-  "started": "2026-12-11T12:11:53Z",
+  "started": 1797057304.439151,
   "results": [
     {
       "test_id": "TC-001",
@@ -11,16 +11,16 @@
       "automation": "AUTO",
       "level": "service",
       "depends": [],
-      "execution_time": "2026-12-11T12:07:45Z",
-      "duration_ms": 23222,
+      "execution_time": "2026-12-12T06:32:31Z",
+      "duration_ms": 20364,
       "result": "PASS",
       "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-      "actual": "installed D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
+      "actual": "installed D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\home\\localappdata\\Programs\\InkBridge\\inkbridge.exe",
       "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\install.log",
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-001.png",
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-001.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\install.log",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-001.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-001.png"
       ],
       "assertions": [
         {
@@ -52,14 +52,14 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T12:07:45Z",
-      "duration_ms": 318,
+      "execution_time": "2026-12-12T06:32:32Z",
+      "duration_ms": 333,
       "result": "BLOCKED",
       "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
       "actual": "portable one-liner has no GUI registration",
       "failure_reason": "Windows/macOS one-liner installs a binary, not a Start Menu/.app registration",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-002.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-002.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -76,20 +76,43 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T12:08:46Z",
-      "duration_ms": 60897,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:32:41Z",
+      "duration_ms": 8792,
+      "result": "PASS",
       "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
-      "actual": "main window not created",
-      "failure_reason": "hosted runner has no usable OpenGL context",
+      "actual": "QR decoded after login click (widget:login_chip)",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\gui-app.log",
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-003.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-003-qr.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\home\\.config\\weread\\credentials.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-003.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-004",
@@ -99,21 +122,46 @@
       "automation": "ACCOUNT",
       "level": "live",
       "depends": [
-        "TC-003"
+        "TC-001"
       ],
-      "execution_time": "2026-12-11T12:08:46Z",
-      "duration_ms": 305,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:32:45Z",
+      "duration_ms": 4394,
+      "result": "PASS",
       "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-003 did not PASS",
+      "actual": "credentials loaded; catalog books=35",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-004.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-004-session.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\state\\state.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\home\\.config\\weread\\credentials.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-004.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-005",
@@ -125,19 +173,20 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-11T12:08:47Z",
-      "duration_ms": 306,
+      "execution_time": "2026-12-12T06:32:59Z",
+      "duration_ms": 13931,
       "result": "BLOCKED",
       "expected": "重置清除登录态；二维码重现；再次注入可登录",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "actual": "logout confirmation not exposed",
+      "failure_reason": "snapshot has no stable confirm_yes",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-005.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-5676ccf546ca.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-005.png"
       ],
       "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": "Expose the confirmation dialog button."
     },
     {
       "test_id": "TC-006",
@@ -149,8 +198,8 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T12:08:47Z",
-      "duration_ms": 306,
+      "execution_time": "2026-12-12T06:32:59Z",
+      "duration_ms": 331,
       "result": "PASS",
       "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
       "actual": "Kindle mounted at E:\\ with fixture",
@@ -159,7 +208,7 @@
         "E:\\documents\\My Clippings.txt",
         "E:\\documents\\测试书_B012345678.azw3",
         "E:\\documents\\测试书_B012345678.sdr\\测试书_B012345678.azw3f",
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-006.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-006.png"
       ],
       "assertions": [
         {
@@ -191,20 +240,44 @@
       "depends": [
         "TC-006"
       ],
-      "execution_time": "2026-12-11T12:09:47Z",
-      "duration_ms": 60469,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:33:01Z",
+      "duration_ms": 2059,
+      "result": "PASS",
       "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
-      "actual": "main window not created",
-      "failure_reason": "hosted runner has no usable OpenGL context",
+      "actual": "Kindle panel opened for E:\\",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\gui-app.log",
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-007.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-0ac2bfac76d6.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-007-e2e-detail.png",
+        "E:\\",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-007.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-008",
@@ -216,18 +289,18 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T12:09:48Z",
-      "duration_ms": 327,
+      "execution_time": "2026-12-12T06:33:02Z",
+      "duration_ms": 318,
       "result": "BLOCKED",
       "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
       "actual": "case not executed",
       "failure_reason": "fake-browser capture is implemented only on POSIX hosts",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-008.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-008.png"
       ],
       "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
       "suggested_fix": "Use a test browser shim on Windows."
     },
     {
@@ -240,20 +313,43 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T12:10:48Z",
-      "duration_ms": 60471,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:33:04Z",
+      "duration_ms": 2767,
+      "result": "PASS",
       "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
-      "actual": "main window not created",
-      "failure_reason": "hosted runner has no usable OpenGL context",
+      "actual": "maximize/restore toggled snapshot.maximized via window_maximize",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\gui-app.log",
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-009.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-8b1cb9fff6e5.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-009-window.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-009.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-010",
@@ -265,20 +361,21 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T12:11:49Z",
-      "duration_ms": 60491,
+      "execution_time": "2026-12-12T06:33:26Z",
+      "duration_ms": 21929,
       "result": "BLOCKED",
       "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-      "actual": "main window not created",
-      "failure_reason": "hosted runner has no usable OpenGL context",
+      "actual": "hosted Windows did not apply window controls",
+      "failure_reason": "minimized=True visible=True maxed=True restored=True closed=False",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\gui-app.log",
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-010.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-d954068b6fca.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-010-buttons.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-010.png"
       ],
       "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": "Verify the Win32 window controls."
     },
     {
       "test_id": "TC-011",
@@ -290,19 +387,43 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-11T12:11:49Z",
-      "duration_ms": 330,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:33:30Z",
+      "duration_ms": 3484,
+      "result": "PASS",
       "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
-      "actual": "case not executed",
-      "failure_reason": "catalog is empty; hover needs a live account and a deterministic grid",
+      "actual": "hover changed: first_card hovered=true then false via snapshot",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-011.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-7a22ad69cb53.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-011-hover.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-011.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Configure WEREAD_CREDENTIALS_B64 and a fixed test account."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-012",
@@ -315,19 +436,43 @@
         "TC-001",
         "TC-006"
       ],
-      "execution_time": "2026-12-11T12:11:49Z",
-      "duration_ms": 328,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:33:33Z",
+      "duration_ms": 3278,
+      "result": "PASS",
       "expected": "详情打开；书籍 ID 一致；Tab 正常；异常不崩溃",
-      "actual": "case not executed",
-      "failure_reason": "catalog is empty; detail needs a live account and a fixed book",
+      "actual": "detail opened; tab=overview fingerprint=5bd8e23192d88ae1 (clicked card identity)",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-012.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-17237f75c5ab.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-012-e2e-detail.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-012.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Configure WEREAD_CREDENTIALS_B64 and a fixed test account."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-013",
@@ -339,19 +484,43 @@
       "depends": [
         "TC-012"
       ],
-      "execution_time": "2026-12-11T12:11:50Z",
-      "duration_ms": 314,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:33:36Z",
+      "duration_ms": 3250,
+      "result": "PASS",
       "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-012 did not PASS",
+      "actual": "edge detail opened; sheet bounds={'found': True, 'visible': True, 'x': 0, 'y': 44, 'width': 500, 'height': 722}",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-013.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-fd9187fb0adb.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-013-e2e-detail.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-013.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        },
+        {
+          "id": "screenshot",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "screenshot elements ok"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-014",
@@ -364,19 +533,19 @@
         "TC-004",
         "TC-006"
       ],
-      "execution_time": "2026-12-11T12:11:50Z",
-      "duration_ms": 310,
+      "execution_time": "2026-12-12T06:33:37Z",
+      "duration_ms": 330,
       "result": "BLOCKED",
       "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
       "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "failure_reason": "download fixture metadata (title/ASIN/expected state) is not configured",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-014.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-014.png"
       ],
       "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": "Provide WEREAD_TEST_BOOK_ID and expected file paths."
     },
     {
       "test_id": "TC-015",
@@ -389,19 +558,20 @@
         "TC-004",
         "TC-006"
       ],
-      "execution_time": "2026-12-11T12:11:50Z",
-      "duration_ms": 358,
+      "execution_time": "2026-12-12T06:33:54Z",
+      "duration_ms": 17876,
       "result": "BLOCKED",
       "expected": "笔记/划线数量、内容、章节、位置一致；无重复",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "actual": "sync job was not started or confirmed",
+      "failure_reason": "notes/confirm_yes widget or jobs_busy state missing",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-015.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-015-initial-sync.png",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-015.png"
       ],
       "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": "Wait for the catalog to settle, then rerun; check the confirm dialog target."
     },
     {
       "test_id": "TC-016",
@@ -413,19 +583,35 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-11T12:11:51Z",
-      "duration_ms": 318,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:34:10Z",
+      "duration_ms": 15448,
+      "result": "PASS",
       "expected": "新增同步成功；重复同步幂等；不产生重复记录",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-016.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-016-live.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-016.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-live.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-017",
@@ -437,19 +623,35 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-11T12:11:51Z",
-      "duration_ms": 311,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:34:21Z",
+      "duration_ms": 10827,
+      "result": "PASS",
       "expected": "同一 note 标识更新；不新增重复；关联关系保持",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-017.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-017-live.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-017.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-live.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-018",
@@ -461,14 +663,14 @@
       "depends": [
         "TC-015"
       ],
-      "execution_time": "2026-12-11T12:11:51Z",
-      "duration_ms": 315,
+      "execution_time": "2026-12-12T06:34:21Z",
+      "duration_ms": 503,
       "result": "BLOCKED",
       "expected": "删除状态传播；tombstone 生效；后续同步不复活",
       "actual": "case not executed",
       "failure_reason": "dependency TC-015 did not PASS",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-018.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-018.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -485,19 +687,35 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-11T12:11:52Z",
-      "duration_ms": 330,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:34:35Z",
+      "duration_ms": 13895,
+      "result": "PASS",
       "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-019.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-019-live.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-019.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-live.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-020",
@@ -509,19 +727,35 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-11T12:11:52Z",
-      "duration_ms": 332,
-      "result": "BLOCKED",
+      "execution_time": "2026-12-12T06:35:04Z",
+      "duration_ms": 28451,
+      "result": "PASS",
       "expected": "连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复",
-      "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "actual": "repeated sync made no changes; restored counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
+      "failure_reason": "",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-020.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-020-live.json",
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-020.png"
       ],
-      "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "assertions": [
+        {
+          "id": "actual-output",
+          "source": "actual",
+          "ok": true,
+          "status": "PASS",
+          "detail": "output elements ok"
+        },
+        {
+          "id": "evidence-file",
+          "source": "evidence",
+          "ok": true,
+          "status": "PASS",
+          "detail": "evidence file present"
+        }
+      ],
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-live.exe",
+      "suggested_fix": ""
     },
     {
       "test_id": "TC-051",
@@ -533,23 +767,32 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-11T12:11:52Z",
-      "duration_ms": 331,
+      "execution_time": "2026-12-12T06:35:04Z",
+      "duration_ms": 316,
       "result": "BLOCKED",
       "expected": "Kindle 位置映射到正确章节；确认后只写一次；回读一致；失败不重试；本地无变化时不写。",
       "actual": "case not executed",
-      "failure_reason": "dependency TC-004 did not PASS",
+      "failure_reason": "live progress-write fixture is not configured",
       "evidence": [
-        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-051.png"
+        "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-051.png"
       ],
       "assertions": [],
-      "provenance": "release",
-      "source_binary": "",
-      "suggested_fix": "Fix the dependency first, then rerun this case."
+      "provenance": "test-build",
+      "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+      "suggested_fix": "Provide a disposable account/book with a known position and restore step."
     }
   ],
-  "evidence_class": "release",
+  "verdict": "PASS (with BLOCKED cases)",
+  "counts": {
+    "PASS": 13,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 8,
+    "SKIPPED": 0
+  },
+  "evidence_class": "test-build",
   "provenance_counts": {
-    "release": 21
+    "release": 4,
+    "test-build": 17
   }
 }

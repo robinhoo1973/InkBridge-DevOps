@@ -8,18 +8,19 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T12:11:49Z",
-  "duration_ms": 60491,
+  "execution_time": "2026-12-12T06:33:26Z",
+  "duration_ms": 21929,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
-  "actual": "main window not created",
-  "failure_reason": "hosted runner has no usable OpenGL context",
+  "actual": "hosted Windows did not apply window controls",
+  "failure_reason": "minimized=True visible=True maxed=True restored=True closed=False",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\gui-app.log",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261211T120722\\TC-010.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-d954068b6fca.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-010-buttons.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-010.png"
   ],
   "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Run the GUI case on a GPU/Aqua-capable runner or use the patched software-render build."
+  "provenance": "test-build",
+  "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
+  "suggested_fix": "Verify the Win32 window controls."
 }

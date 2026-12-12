@@ -8,16 +8,16 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-11T12:09:47Z",
-  "duration_ms": 3969,
+  "execution_time": "2026-12-12T06:34:50Z",
+  "duration_ms": 4191,
   "result": "PASS",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
   "actual": "minimize/maximize/restore/close controls reacted via snapshot widgets",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/e2e-snapshot-b2cde5b5b170.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-010-buttons.png",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120925/TC-010.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-cad13f887248.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-010-buttons.png",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-010.png"
   ],
   "assertions": [
     {

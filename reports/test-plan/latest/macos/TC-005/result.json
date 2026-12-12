@@ -8,17 +8,41 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-11T12:08:02Z",
-  "duration_ms": 226,
-  "result": "BLOCKED",
+  "execution_time": "2026-12-12T06:33:57Z",
+  "duration_ms": 15499,
+  "result": "PASS",
   "expected": "重置清除登录态；二维码重现；再次注入可登录",
-  "actual": "case not executed",
-  "failure_reason": "dependency TC-004 did not PASS",
+  "actual": "logout cleared credentials and reopened login (widget:account_logout,confirm_yes)",
+  "failure_reason": "",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261211T120752/TC-005.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-e3552cf2f0c4.json",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-005-logout.png",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-005.png"
   ],
-  "assertions": [],
-  "provenance": "release",
-  "source_binary": "",
-  "suggested_fix": "Fix the dependency first, then rerun this case."
+  "assertions": [
+    {
+      "id": "actual-output",
+      "source": "actual",
+      "ok": true,
+      "status": "PASS",
+      "detail": "output elements ok"
+    },
+    {
+      "id": "evidence-file",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "evidence file present"
+    },
+    {
+      "id": "screenshot",
+      "source": "evidence",
+      "ok": true,
+      "status": "PASS",
+      "detail": "screenshot elements ok"
+    }
+  ],
+  "provenance": "test-build",
+  "source_binary": "/Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui",
+  "suggested_fix": ""
 }
