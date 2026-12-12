@@ -103,7 +103,7 @@
       "phase": 2,
       "priority": "P0",
       "depends": [
-        "TC-003"
+        "TC-001"
       ],
       "automation": "ACCOUNT",
       "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
