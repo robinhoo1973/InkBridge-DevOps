@@ -8,14 +8,14 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-12T06:35:52Z",
-  "duration_ms": 75,
+  "execution_time": "2026-12-12T07:07:18Z",
+  "duration_ms": 62,
   "result": "BLOCKED",
   "expected": "Kindle 位置映射到正确章节；确认后只写一次；回读一致；失败不重试；本地无变化时不写。",
   "actual": "case not executed",
   "failure_reason": "live progress-write fixture is not configured",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-051.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-051.png"
   ],
   "assertions": [],
   "provenance": "test-build",

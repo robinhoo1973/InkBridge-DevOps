@@ -8,15 +8,15 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-12T06:33:37Z",
-  "duration_ms": 56057,
+  "execution_time": "2026-12-12T07:05:22Z",
+  "duration_ms": 50746,
   "result": "BLOCKED",
   "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
   "actual": "hosted macOS did not render a decodable QR within 45s (widget:login_chip)",
   "failure_reason": "WeRead QR fetch or screenshot did not complete on the hosted mac runner",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-003-qr.png",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-003.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-003-qr.png",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-003.png"
   ],
   "assertions": [],
   "provenance": "test-build",

@@ -8,15 +8,15 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-12T06:36:01Z",
-  "duration_ms": 15179,
+  "execution_time": "2026-12-12T07:07:49Z",
+  "duration_ms": 14415,
   "result": "PASS",
   "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
   "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
   "failure_reason": "",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-019-live.json",
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-019.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-019-live.json",
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-019.png"
   ],
   "assertions": [
     {

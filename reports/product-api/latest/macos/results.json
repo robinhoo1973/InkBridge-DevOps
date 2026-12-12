@@ -5,7 +5,7 @@
   "product_ref": "598a2fd93120e562968dfd5a230ed067db7d7405",
   "release_tag": "",
   "suite": "product-api",
-  "finished": "2026-12-12T06:30:29Z",
+  "finished": "2026-12-12T07:03:47Z",
   "verdict": "PASS",
   "reason": "",
   "counts": {
@@ -17,13 +17,13 @@
   },
   "phases": [
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "tests",
       "status": "START",
       "detail": ""
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "tests",
       "status": "PASS",
       "detail": "product-api scenarios"
@@ -31,7 +31,7 @@
   ],
   "cases": [
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "convert-write",
       "status": "PASS",
       "detail": "azw3 written to Kindle shelf",
@@ -62,7 +62,7 @@
       ]
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "download",
       "status": "PASS",
       "detail": "annotated EPUB built",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "notes-idempotent",
       "status": "PASS",
       "detail": "keys stable: w:e2e-book:1:1-3,w:e2e-book:1:4-6",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "notes-mutation",
       "status": "PASS",
       "detail": "mutation observed",
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "notes-pull",
       "status": "PASS",
       "detail": "annotations=2 cached=2",
@@ -186,7 +186,7 @@
       ]
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "notes-tombstone",
       "status": "PASS",
       "detail": "tombstone held",
@@ -217,10 +217,10 @@
       ]
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "smoke",
       "status": "PASS",
-      "detail": "service harness ready at /var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/inkbridge-e2e-3490602034",
+      "detail": "service harness ready at /var/folders/jn/h2s6tv791h76hrvb66f711gm0000gn/T/inkbridge-e2e-1451998228",
       "verdict": "PASS",
       "reason": "",
       "level": "service",
@@ -248,7 +248,7 @@
       ]
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "upload",
       "status": "SKIP",
       "detail": "N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account",
@@ -258,7 +258,7 @@
       "assertions": []
     },
     {
-      "time": "2026-12-12T06:30:29Z",
+      "time": "2026-12-12T07:03:47Z",
       "name": "gui-snapshot",
       "status": "SKIP",
       "detail": "GUI observer disabled",
@@ -270,5 +270,5 @@
   ],
   "screenshots": [],
   "run_url": "",
-  "run_id": "48941821410"
+  "run_id": "48944788759"
 }

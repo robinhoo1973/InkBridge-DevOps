@@ -1,10 +1,10 @@
-time=2026-12-12T06:32:39Z
+time=2026-12-12T07:04:30Z
 platform=Darwin
 release=25.6.0
 machine=arm64
 python=3.12.10 (v3.12.10:0cc81280367, Apr  8 2025, 08:46:59) [Clang 13.0.0 (clang-1300.0.29.30)]
 cwd=/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps
-home=/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/home
+home=/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/home
 kindle_root=/Users/runner/work/_temp/kindle-mnt
 WEREAD_CREDENTIALS_B64=set
 git=/opt/homebrew/bin/git

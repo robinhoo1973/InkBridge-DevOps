@@ -9,16 +9,16 @@
     "TC-001",
     "TC-006"
   ],
-  "execution_time": "2026-12-12T06:33:33Z",
-  "duration_ms": 3278,
+  "execution_time": "2026-12-12T07:06:06Z",
+  "duration_ms": 3294,
   "result": "PASS",
   "expected": "详情打开；书籍 ID 一致；Tab 正常；异常不崩溃",
   "actual": "detail opened; tab=overview fingerprint=5bd8e23192d88ae1 (clicked card identity)",
   "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-17237f75c5ab.json",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-012-e2e-detail.png",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-012.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\e2e-snapshot-678d4194924d.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-012-e2e-detail.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-012.png"
   ],
   "assertions": [
     {

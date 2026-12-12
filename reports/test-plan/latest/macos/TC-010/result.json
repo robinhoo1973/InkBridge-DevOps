@@ -8,15 +8,15 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-12T06:34:19Z",
-  "duration_ms": 7335,
+  "execution_time": "2026-12-12T07:05:51Z",
+  "duration_ms": 6464,
   "result": "BLOCKED",
   "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
   "actual": "window controls did not reach expected states in this environment",
   "failure_reason": "minimized=False before={'left': 0, 'top': 63, 'width': 1024, 'height': 645} maxed={'left': 0, 'top': 63, 'width': 1024, 'height': 645} restored={'left': 0, 'top': 63, 'width': 1024, 'height': 645} closed=False",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-010-buttons.png",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-010.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-010-buttons.png",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-010.png"
   ],
   "assertions": [],
   "provenance": "test-build",

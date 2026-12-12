@@ -3,8 +3,8 @@
 - Platform: `Darwin`
 - Evidence class: `test-build` (never release evidence unless `release`)
 - Provenance: release=4, test-build=17
-- Run: `20261212T063239`
-- Started: 1797057352.380985
+- Run: `20261212T070430`
+- Started: 1797059238.065377
 - Verdict: **PASS (with BLOCKED cases)**
 - Counts: PASS=14 FAIL=0 ERROR=0 BLOCKED=7 SKIPPED=0
 
@@ -14,27 +14,27 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 
 | Test ID | Test Name | Phase | Level | Priority | Result | Assertions | Duration ms |
 |---|---|---:|---|---|---|---:|---:|
-| TC-001 | 安装脚本执行验证 | 1 | service | P0 | PASS | 2/2 | 1582 |
-| TC-002 | GUI 应用注册验证 | 1 | service | P0 | BLOCKED | 0/0 | 94 |
-| TC-003 | 未登录状态与二维码显示 | 2 | gui | P0 | BLOCKED | 0/0 | 56057 |
-| TC-004 | Cookie/Token 注入与登录成功 | 2 | live | P0 | PASS | 3/3 | 4858 |
-| TC-005 | 微信登录重置 | 2 | live | P0 | PASS | 3/3 | 15499 |
-| TC-006 | 模拟 Kindle USB 挂载与检测 | 3 | service | P0 | PASS | 2/2 | 211 |
-| TC-007 | Kindle USB 分区详情 | 3 | gui | P0 | PASS | 3/3 | 4507 |
-| TC-008 | Kindle 云端登录页面跳转 | 4 | gui | P1 | PASS | 3/3 | 4846 |
-| TC-009 | 标题栏双击最大化与恢复 | 5 | gui | P1 | PASS | 3/3 | 4605 |
-| TC-010 | 窗口控制按钮 | 5 | gui | P1 | BLOCKED | 0/0 | 7335 |
-| TC-011 | 书籍封面 Hover 阴影 | 6 | gui | P2 | PASS | 3/3 | 4413 |
-| TC-012 | 书籍详情页面打开与交互 | 7 | gui | P1 | PASS | 3/3 | 3485 |
-| TC-013 | 详情页面边界位置 | 7 | gui | P1 | PASS | 3/3 | 3438 |
-| TC-014 | 书籍下载完整生命周期 | 8 | live | P0 | BLOCKED | 0/0 | 125 |
-| TC-015 | 已有笔记与划线的初始同步 | 9 | live | P0 | BLOCKED | 0/0 | 18479 |
-| TC-016 | 新增笔记同步 | 9 | service | P0 | PASS | 2/2 | 13111 |
-| TC-017 | 笔记修改同步 | 9 | service | P0 | PASS | 2/2 | 13541 |
-| TC-018 | 笔记删除同步 | 9 | live | P0 | BLOCKED | 0/0 | 73 |
-| TC-019 | 划线新增、修改与删除同步 | 9 | service | P0 | PASS | 2/2 | 12626 |
-| TC-020 | 同步稳定性与异常恢复 | 9 | service | P0 | PASS | 2/2 | 23844 |
-| TC-051 | 阅读进度写回（不可逆） | 9 | live | P0 | BLOCKED | 0/0 | 75 |
+| TC-001 | 安装脚本执行验证 | 1 | service | P0 | PASS | 2/2 | 1304 |
+| TC-002 | GUI 应用注册验证 | 1 | service | P0 | BLOCKED | 0/0 | 75 |
+| TC-003 | 未登录状态与二维码显示 | 2 | gui | P0 | BLOCKED | 0/0 | 50746 |
+| TC-004 | Cookie/Token 注入与登录成功 | 2 | live | P0 | PASS | 3/3 | 4659 |
+| TC-005 | 微信登录重置 | 2 | live | P0 | PASS | 3/3 | 6659 |
+| TC-006 | 模拟 Kindle USB 挂载与检测 | 3 | service | P0 | PASS | 2/2 | 118 |
+| TC-007 | Kindle USB 分区详情 | 3 | gui | P0 | PASS | 3/3 | 3138 |
+| TC-008 | Kindle 云端登录页面跳转 | 4 | gui | P1 | PASS | 3/3 | 3781 |
+| TC-009 | 标题栏双击最大化与恢复 | 5 | gui | P1 | PASS | 3/3 | 3625 |
+| TC-010 | 窗口控制按钮 | 5 | gui | P1 | BLOCKED | 0/0 | 6464 |
+| TC-011 | 书籍封面 Hover 阴影 | 6 | gui | P2 | PASS | 3/3 | 3188 |
+| TC-012 | 书籍详情页面打开与交互 | 7 | gui | P1 | PASS | 3/3 | 2298 |
+| TC-013 | 详情页面边界位置 | 7 | gui | P1 | PASS | 3/3 | 2414 |
+| TC-014 | 书籍下载完整生命周期 | 8 | live | P0 | BLOCKED | 0/0 | 70 |
+| TC-015 | 已有笔记与划线的初始同步 | 9 | live | P0 | BLOCKED | 0/0 | 17564 |
+| TC-016 | 新增笔记同步 | 9 | service | P0 | PASS | 2/2 | 12768 |
+| TC-017 | 笔记修改同步 | 9 | service | P0 | PASS | 2/2 | 12546 |
+| TC-018 | 笔记删除同步 | 9 | live | P0 | BLOCKED | 0/0 | 66 |
+| TC-019 | 划线新增、修改与删除同步 | 9 | service | P0 | PASS | 2/2 | 12520 |
+| TC-020 | 同步稳定性与异常恢复 | 9 | service | P0 | PASS | 2/2 | 23247 |
+| TC-051 | 阅读进度写回（不可逆） | 9 | live | P0 | BLOCKED | 0/0 | 62 |
 
 ## Detailed Test Results
 
@@ -44,14 +44,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-001 |
 | Test Name | 安装脚本执行验证 |
-| Execution Time | 2026-12-12T06:32:40Z |
+| Execution Time | 2026-12-12T07:04:31Z |
 | Result | PASS |
 | Provenance | release |
 | Source Binary |  |
 | Expected Result | 安装器退出 0；必需文件存在且可执行；无未处理异常 |
-| Actual Result | installed /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/home/.local/share/InkBridge/inkbridge |
+| Actual Result | installed /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/home/.local/share/InkBridge/inkbridge |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/install.log<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-001.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-001.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/install.log<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-001.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-001.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present |
 
@@ -61,14 +61,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-002 |
 | Test Name | GUI 应用注册验证 |
-| Execution Time | 2026-12-12T06:32:41Z |
+| Execution Time | 2026-12-12T07:04:32Z |
 | Result | BLOCKED |
 | Provenance | release |
 | Source Binary |  |
 | Expected Result | 平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A |
 | Actual Result | portable one-liner has no GUI registration |
 | Failure Reason | Windows/macOS one-liner installs a binary, not a Start Menu/.app registration |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-002.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-002.png |
 | Suggested Fix | Test the .pkg/.dmg/installer package separately; keep this case N/A for the one-liner. |
 | Assertions | none |
 
@@ -78,14 +78,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-003 |
 | Test Name | 未登录状态与二维码显示 |
-| Execution Time | 2026-12-12T06:33:37Z |
+| Execution Time | 2026-12-12T07:05:22Z |
 | Result | BLOCKED |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 登录界面可见；二维码有效可解码；不得显示已登录 |
 | Actual Result | hosted macOS did not render a decodable QR within 45s (widget:login_chip) |
 | Failure Reason | WeRead QR fetch or screenshot did not complete on the hosted mac runner |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-003-qr.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-003.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-003-qr.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-003.png |
 | Suggested Fix | Verify network access to weread.qq.com and QR rendering on macOS. |
 | Assertions | none |
 
@@ -95,14 +95,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-004 |
 | Test Name | Cookie/Token 注入与登录成功 |
-| Execution Time | 2026-12-12T06:33:42Z |
+| Execution Time | 2026-12-12T07:05:27Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证 |
 | Actual Result | credentials loaded; catalog books=35 |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-004-session.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/state/state.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/home/.config/weread/credentials.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-004.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-004-session.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/state/state.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/home/.config/weread/credentials.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-004.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -112,14 +112,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-005 |
 | Test Name | 微信登录重置 |
-| Execution Time | 2026-12-12T06:33:57Z |
+| Execution Time | 2026-12-12T07:05:34Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 重置清除登录态；二维码重现；再次注入可登录 |
 | Actual Result | logout cleared credentials and reopened login (widget:account_logout,confirm_yes) |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-e3552cf2f0c4.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-005-logout.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-005.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/e2e-snapshot-280d7f5112c1.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-005-logout.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-005.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -129,14 +129,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-006 |
 | Test Name | 模拟 Kindle USB 挂载与检测 |
-| Execution Time | 2026-12-12T06:33:57Z |
+| Execution Time | 2026-12-12T07:05:34Z |
 | Result | PASS |
 | Provenance | release |
 | Source Binary |  |
 | Expected Result | Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态 |
 | Actual Result | Kindle mounted at /Users/runner/work/_temp/kindle-mnt with fixture |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/_temp/kindle-mnt/documents/My Clippings.txt<br>/Users/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.azw3<br>/Users/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-006.png |
+| Evidence | /Users/runner/work/_temp/kindle-mnt/documents/My Clippings.txt<br>/Users/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.azw3<br>/Users/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-006.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present |
 
@@ -146,14 +146,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-007 |
 | Test Name | Kindle USB 分区详情 |
-| Execution Time | 2026-12-12T06:34:02Z |
+| Execution Time | 2026-12-12T07:05:37Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 详情打开；路径/容量/可用空间与系统一致；无异常 |
 | Actual Result | Kindle panel opened for /Users/runner/work/_temp/kindle-mnt |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-d9a566f9e033.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-007-e2e-detail.png<br>/Users/runner/work/_temp/kindle-mnt<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-007.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/e2e-snapshot-a74755228169.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-007-e2e-detail.png<br>/Users/runner/work/_temp/kindle-mnt<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-007.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -163,14 +163,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-008 |
 | Test Name | Kindle 云端登录页面跳转 |
-| Execution Time | 2026-12-12T06:34:07Z |
+| Execution Time | 2026-12-12T07:05:41Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误 |
 | Actual Result | cloud entry opened a URL via the shim (widget:cloud_chip; coordinate-fallback:cloud-login) |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/browser-args.log<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-008-cloud-entry.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-008.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/browser-args.log<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-008-cloud-entry.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-008.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -180,14 +180,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-009 |
 | Test Name | 标题栏双击最大化与恢复 |
-| Execution Time | 2026-12-12T06:34:11Z |
+| Execution Time | 2026-12-12T07:05:44Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 第一次双击最大化；第二次恢复；尺寸误差在允许范围 |
 | Actual Result | maximize/restore toggled snapshot.maximized via window_maximize |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-e76ecdbadbd0.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-009-window.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-009.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/e2e-snapshot-f484643ebea8.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-009-window.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-009.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -197,14 +197,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-010 |
 | Test Name | 窗口控制按钮 |
-| Execution Time | 2026-12-12T06:34:19Z |
+| Execution Time | 2026-12-12T07:05:51Z |
 | Result | BLOCKED |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 最小化/最大化/恢复/关闭均正确；关闭后可重启 |
 | Actual Result | window controls did not reach expected states in this environment |
 | Failure Reason | minimized=False before={&#x27;left&#x27;: 0, &#x27;top&#x27;: 63, &#x27;width&#x27;: 1024, &#x27;height&#x27;: 645} maxed={&#x27;left&#x27;: 0, &#x27;top&#x27;: 63, &#x27;width&#x27;: 1024, &#x27;height&#x27;: 645} restored={&#x27;left&#x27;: 0, &#x27;top&#x27;: 63, &#x27;width&#x27;: 1024, &#x27;height&#x27;: 645} closed=False |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-010-buttons.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-010.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-010-buttons.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-010.png |
 | Suggested Fix | Use a supported window manager or add stable window-control test hooks. |
 | Assertions | none |
 
@@ -214,14 +214,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-011 |
 | Test Name | 书籍封面 Hover 阴影 |
-| Execution Time | 2026-12-12T06:34:23Z |
+| Execution Time | 2026-12-12T07:05:54Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | Hover 阴影出现/消失；任意时刻最多一个 Hover |
 | Actual Result | hover changed: first_card hovered=true then false via snapshot |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-c6b4c623733b.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-011-hover.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-011.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/e2e-snapshot-4ae261eac71c.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-011-hover.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-011.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -231,14 +231,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-012 |
 | Test Name | 书籍详情页面打开与交互 |
-| Execution Time | 2026-12-12T06:34:26Z |
+| Execution Time | 2026-12-12T07:05:56Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 详情打开；书籍 ID 一致；Tab 正常；异常不崩溃 |
 | Actual Result | detail opened; tab=overview fingerprint=027de4294ac83002 (clicked card identity) |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-fea891689646.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-012-e2e-detail.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-012.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/e2e-snapshot-d7ab5b3af318.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-012-e2e-detail.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-012.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -248,14 +248,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-013 |
 | Test Name | 详情页面边界位置 |
-| Execution Time | 2026-12-12T06:34:30Z |
+| Execution Time | 2026-12-12T07:05:59Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 详情在窗口可见范围；右侧不足时向左展开；按钮可访问 |
 | Actual Result | edge detail opened; sheet bounds={&#x27;found&#x27;: True, &#x27;visible&#x27;: True, &#x27;x&#x27;: 516, &#x27;y&#x27;: 44, &#x27;width&#x27;: 500, &#x27;height&#x27;: 593} |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/e2e-snapshot-36df1bd43233.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-013-e2e-detail.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-013.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/e2e-snapshot-7d5cf54a6916.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-013-e2e-detail.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-013.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present<br>PASS screenshot: screenshot elements ok |
 
@@ -265,14 +265,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-014 |
 | Test Name | 书籍下载完整生命周期 |
-| Execution Time | 2026-12-12T06:34:30Z |
+| Execution Time | 2026-12-12T07:05:59Z |
 | Result | BLOCKED |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 下载/取消/重下/完成/删除状态正确；无残留；不误删云端 |
 | Actual Result | case not executed |
 | Failure Reason | download fixture metadata (title/ASIN/expected state) is not configured |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-014.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-014.png |
 | Suggested Fix | Provide WEREAD_TEST_BOOK_ID and expected file paths. |
 | Assertions | none |
 
@@ -282,14 +282,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-015 |
 | Test Name | 已有笔记与划线的初始同步 |
-| Execution Time | 2026-12-12T06:34:49Z |
+| Execution Time | 2026-12-12T07:06:16Z |
 | Result | BLOCKED |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | 笔记/划线数量、内容、章节、位置一致；无重复 |
 | Actual Result | sync job was not started or confirmed |
 | Failure Reason | notes/confirm_yes widget or jobs_busy state missing |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-015-initial-sync.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-015.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-015-initial-sync.png<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-015.png |
 | Suggested Fix | Wait for the catalog to settle, then rerun; check the confirm dialog target. |
 | Assertions | none |
 
@@ -299,14 +299,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-016 |
 | Test Name | 新增笔记同步 |
-| Execution Time | 2026-12-12T06:35:02Z |
+| Execution Time | 2026-12-12T07:06:29Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-live |
 | Expected Result | 新增同步成功；重复同步幂等；不产生重复记录 |
 | Actual Result | annotations changed then restored; live note cycle counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0} |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-016-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-016.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-016-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-016.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present |
 
@@ -316,14 +316,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-017 |
 | Test Name | 笔记修改同步 |
-| Execution Time | 2026-12-12T06:35:15Z |
+| Execution Time | 2026-12-12T07:06:42Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-live |
 | Expected Result | 同一 note 标识更新；不新增重复；关联关系保持 |
 | Actual Result | annotations changed then restored; live note cycle counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0} |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-017-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-017.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-017-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-017.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present |
 
@@ -333,14 +333,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-018 |
 | Test Name | 笔记删除同步 |
-| Execution Time | 2026-12-12T06:35:15Z |
+| Execution Time | 2026-12-12T07:06:42Z |
 | Result | BLOCKED |
 | Provenance | release |
 | Source Binary |  |
 | Expected Result | 删除状态传播；tombstone 生效；后续同步不复活 |
 | Actual Result | case not executed |
 | Failure Reason | dependency TC-015 did not PASS |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-018.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-018.png |
 | Suggested Fix | Fix the dependency first, then rerun this case. |
 | Assertions | none |
 
@@ -350,14 +350,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-019 |
 | Test Name | 划线新增、修改与删除同步 |
-| Execution Time | 2026-12-12T06:35:28Z |
+| Execution Time | 2026-12-12T07:06:54Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-live |
 | Expected Result | 内容/章节/位置正确；修改同步；删除传播；无重复 |
 | Actual Result | annotations changed then restored; live note cycle counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0} |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-019-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-019.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-019-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-019.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present |
 
@@ -367,14 +367,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-020 |
 | Test Name | 同步稳定性与异常恢复 |
-| Execution Time | 2026-12-12T06:35:52Z |
+| Execution Time | 2026-12-12T07:07:17Z |
 | Result | PASS |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-live |
 | Expected Result | 连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复 |
 | Actual Result | repeated sync made no changes; restored counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0} |
 | Failure Reason |  |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-020-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-020.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-020-live.json<br>/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-020.png |
 | Suggested Fix |  |
 | Assertions | PASS actual-output: output elements ok<br>PASS evidence-file: evidence file present |
 
@@ -384,14 +384,14 @@ The runner executes the dependency closure of the selected cases. BLOCKED means 
 |---|---|
 | Test ID | TC-051 |
 | Test Name | 阅读进度写回（不可逆） |
-| Execution Time | 2026-12-12T06:35:52Z |
+| Execution Time | 2026-12-12T07:07:18Z |
 | Result | BLOCKED |
 | Provenance | test-build |
 | Source Binary | /Users/runner/work/_temp/e2e-mac/inkbridge-e2e-gui |
 | Expected Result | Kindle 位置映射到正确章节；确认后只写一次；回读一致；失败不重试；本地无变化时不写。 |
 | Actual Result | case not executed |
 | Failure Reason | live progress-write fixture is not configured |
-| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-051.png |
+| Evidence | /Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-051.png |
 | Suggested Fix | Provide a disposable account/book with a known position and restore step. |
 | Assertions | none |
 

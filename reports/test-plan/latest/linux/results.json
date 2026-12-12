@@ -1,7 +1,7 @@
 {
-  "run_id": "20261212T063423",
+  "run_id": "20261212T070626",
   "platform": "Linux",
-  "started": 1797057394.810724,
+  "started": 1797059296.690702,
   "results": [
     {
       "test_id": "TC-001",
@@ -11,16 +11,16 @@
       "automation": "AUTO",
       "level": "service",
       "depends": [],
-      "execution_time": "2026-12-12T06:34:24Z",
-      "duration_ms": 983,
+      "execution_time": "2026-12-12T07:06:27Z",
+      "duration_ms": 1054,
       "result": "PASS",
       "expected": "安装器退出 0；必需文件存在且可执行；无未处理异常",
-      "actual": "installed /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/home/.local/share/InkBridge/inkbridge",
+      "actual": "installed /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/home/.local/share/InkBridge/inkbridge",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/install.log",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-001.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-001.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/install.log",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-001.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-001.png"
       ],
       "assertions": [
         {
@@ -52,15 +52,15 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:24Z",
-      "duration_ms": 58,
+      "execution_time": "2026-12-12T07:06:27Z",
+      "duration_ms": 49,
       "result": "PASS",
       "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
-      "actual": "desktop entry: /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/home/.local/share/applications/inkbridge.desktop",
+      "actual": "desktop entry: /home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/home/.local/share/applications/inkbridge.desktop",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/home/.local/share/applications/inkbridge.desktop",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-002.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/home/.local/share/applications/inkbridge.desktop",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-002.png"
       ],
       "assertions": [
         {
@@ -92,16 +92,16 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:32Z",
-      "duration_ms": 7388,
+      "execution_time": "2026-12-12T07:06:33Z",
+      "duration_ms": 5365,
       "result": "PASS",
       "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
       "actual": "QR decoded after login click (widget:login_chip)",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-003-qr.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/home/.config/weread/credentials.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-003.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-003-qr.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/home/.config/weread/credentials.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-003.png"
       ],
       "assertions": [
         {
@@ -140,17 +140,17 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:35Z",
-      "duration_ms": 3727,
+      "execution_time": "2026-12-12T07:06:35Z",
+      "duration_ms": 2848,
       "result": "PASS",
       "expected": "凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证",
       "actual": "credentials loaded; catalog books=35",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-004-session.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/state/state.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/home/.config/weread/credentials.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-004.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-004-session.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/state/state.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/home/.config/weread/credentials.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-004.png"
       ],
       "assertions": [
         {
@@ -189,16 +189,16 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-12T06:34:39Z",
-      "duration_ms": 4240,
+      "execution_time": "2026-12-12T07:06:39Z",
+      "duration_ms": 3707,
       "result": "PASS",
       "expected": "重置清除登录态；二维码重现；再次注入可登录",
       "actual": "logout cleared credentials and reopened login (widget:account_logout,confirm_yes)",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-4bd112fce100.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-005-logout.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-005.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/e2e-snapshot-5b2e2eaf887d.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-005-logout.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-005.png"
       ],
       "assertions": [
         {
@@ -237,8 +237,8 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:40Z",
-      "duration_ms": 58,
+      "execution_time": "2026-12-12T07:06:39Z",
+      "duration_ms": 50,
       "result": "PASS",
       "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
       "actual": "Kindle mounted at /home/runner/work/_temp/kindle-mnt with fixture",
@@ -247,7 +247,7 @@
         "/home/runner/work/_temp/kindle-mnt/documents/My Clippings.txt",
         "/home/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.azw3",
         "/home/runner/work/_temp/kindle-mnt/documents/测试书_B012345678.sdr/测试书_B012345678.azw3f",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-006.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-006.png"
       ],
       "assertions": [
         {
@@ -279,17 +279,17 @@
       "depends": [
         "TC-006"
       ],
-      "execution_time": "2026-12-12T06:34:41Z",
-      "duration_ms": 1442,
+      "execution_time": "2026-12-12T07:06:41Z",
+      "duration_ms": 1427,
       "result": "PASS",
       "expected": "详情打开；路径/容量/可用空间与系统一致；无异常",
       "actual": "Kindle panel opened for /home/runner/work/_temp/kindle-mnt",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-9b3232ed7b41.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-007-e2e-detail.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/e2e-snapshot-966fd18cfea5.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-007-e2e-detail.png",
         "/home/runner/work/_temp/kindle-mnt",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-007.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-007.png"
       ],
       "assertions": [
         {
@@ -328,16 +328,16 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:43Z",
-      "duration_ms": 2354,
+      "execution_time": "2026-12-12T07:06:43Z",
+      "duration_ms": 2379,
       "result": "PASS",
       "expected": "入口响应；触发浏览器/内嵌窗口；URL 域名/路径匹配；页面加载无错误",
       "actual": "cloud entry opened a URL via the shim (widget:cloud_chip; coordinate-fallback:cloud-login)",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/browser-args.log",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-008-cloud-entry.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-008.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/browser-args.log",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-008-cloud-entry.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-008.png"
       ],
       "assertions": [
         {
@@ -376,16 +376,16 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:46Z",
-      "duration_ms": 2628,
+      "execution_time": "2026-12-12T07:06:46Z",
+      "duration_ms": 2607,
       "result": "PASS",
       "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
       "actual": "maximize/restore toggled snapshot.maximized via window_maximize",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-329df12b0e45.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-009-window.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-009.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/e2e-snapshot-a732ed95f833.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-009-window.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-009.png"
       ],
       "assertions": [
         {
@@ -424,16 +424,16 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:50Z",
-      "duration_ms": 4191,
+      "execution_time": "2026-12-12T07:06:50Z",
+      "duration_ms": 3997,
       "result": "PASS",
       "expected": "最小化/最大化/恢复/关闭均正确；关闭后可重启",
       "actual": "minimize/maximize/restore/close controls reacted via snapshot widgets",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-cad13f887248.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-010-buttons.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-010.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/e2e-snapshot-95248d6c303e.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-010-buttons.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-010.png"
       ],
       "assertions": [
         {
@@ -472,16 +472,16 @@
       "depends": [
         "TC-001"
       ],
-      "execution_time": "2026-12-12T06:34:52Z",
-      "duration_ms": 1750,
+      "execution_time": "2026-12-12T07:06:51Z",
+      "duration_ms": 1736,
       "result": "PASS",
       "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
       "actual": "hover changed: first_card hovered=true then false via snapshot",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-ebccf281ee32.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-011-hover.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-011.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/e2e-snapshot-545d882e7682.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-011-hover.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-011.png"
       ],
       "assertions": [
         {
@@ -521,16 +521,16 @@
         "TC-001",
         "TC-006"
       ],
-      "execution_time": "2026-12-12T06:34:53Z",
-      "duration_ms": 1420,
+      "execution_time": "2026-12-12T07:06:53Z",
+      "duration_ms": 1426,
       "result": "PASS",
       "expected": "详情打开；书籍 ID 一致；Tab 正常；异常不崩溃",
       "actual": "detail opened; tab=overview fingerprint=027de4294ac83002 (clicked card identity)",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-bad539d12635.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-012-e2e-detail.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-012.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/e2e-snapshot-9e4a7236eaf7.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-012-e2e-detail.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-012.png"
       ],
       "assertions": [
         {
@@ -569,16 +569,16 @@
       "depends": [
         "TC-012"
       ],
-      "execution_time": "2026-12-12T06:34:55Z",
-      "duration_ms": 1640,
+      "execution_time": "2026-12-12T07:06:54Z",
+      "duration_ms": 1620,
       "result": "PASS",
       "expected": "详情在窗口可见范围；右侧不足时向左展开；按钮可访问",
       "actual": "edge detail opened; sheet bounds={'found': True, 'visible': True, 'x': 672, 'y': 44, 'width': 500, 'height': 708}",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/e2e-snapshot-bbce20ff40dc.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-013-e2e-detail.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-013.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/e2e-snapshot-b8ee5dad882f.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-013-e2e-detail.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-013.png"
       ],
       "assertions": [
         {
@@ -618,14 +618,14 @@
         "TC-004",
         "TC-006"
       ],
-      "execution_time": "2026-12-12T06:34:55Z",
-      "duration_ms": 57,
+      "execution_time": "2026-12-12T07:06:54Z",
+      "duration_ms": 51,
       "result": "BLOCKED",
       "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
       "actual": "case not executed",
       "failure_reason": "download fixture metadata (title/ASIN/expected state) is not configured",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-014.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-014.png"
       ],
       "assertions": [],
       "provenance": "test-build",
@@ -643,15 +643,15 @@
         "TC-004",
         "TC-006"
       ],
-      "execution_time": "2026-12-12T06:35:11Z",
-      "duration_ms": 16135,
+      "execution_time": "2026-12-12T07:07:11Z",
+      "duration_ms": 16249,
       "result": "BLOCKED",
       "expected": "笔记/划线数量、内容、章节、位置一致；无重复",
       "actual": "sync job was not started or confirmed",
       "failure_reason": "notes/confirm_yes widget or jobs_busy state missing",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-015-initial-sync.png",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-015.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-015-initial-sync.png",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-015.png"
       ],
       "assertions": [],
       "provenance": "test-build",
@@ -668,15 +668,15 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-12T06:35:27Z",
-      "duration_ms": 15917,
+      "execution_time": "2026-12-12T07:07:22Z",
+      "duration_ms": 11476,
       "result": "PASS",
       "expected": "新增同步成功；重复同步幂等；不产生重复记录",
       "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-016-live.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-016.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-016-live.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-016.png"
       ],
       "assertions": [
         {
@@ -708,15 +708,15 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-12T06:35:45Z",
-      "duration_ms": 18351,
+      "execution_time": "2026-12-12T07:07:35Z",
+      "duration_ms": 12536,
       "result": "PASS",
       "expected": "同一 note 标识更新；不新增重复；关联关系保持",
       "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-017-live.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-017.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-017-live.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-017.png"
       ],
       "assertions": [
         {
@@ -748,14 +748,14 @@
       "depends": [
         "TC-015"
       ],
-      "execution_time": "2026-12-12T06:35:46Z",
-      "duration_ms": 56,
+      "execution_time": "2026-12-12T07:07:35Z",
+      "duration_ms": 50,
       "result": "BLOCKED",
       "expected": "删除状态传播；tombstone 生效；后续同步不复活",
       "actual": "case not executed",
       "failure_reason": "dependency TC-015 did not PASS",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-018.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-018.png"
       ],
       "assertions": [],
       "provenance": "release",
@@ -772,15 +772,15 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-12T06:36:01Z",
-      "duration_ms": 15179,
+      "execution_time": "2026-12-12T07:07:49Z",
+      "duration_ms": 14415,
       "result": "PASS",
       "expected": "内容/章节/位置正确；修改同步；删除传播；无重复",
       "actual": "annotations changed then restored; live note cycle counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-019-live.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-019.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-019-live.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-019.png"
       ],
       "assertions": [
         {
@@ -812,15 +812,15 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-12T06:36:34Z",
-      "duration_ms": 33550,
+      "execution_time": "2026-12-12T07:08:16Z",
+      "duration_ms": 26909,
       "result": "PASS",
       "expected": "连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复",
       "actual": "repeated sync made no changes; restored counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
       "failure_reason": "",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-020-live.json",
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-020.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-020-live.json",
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-020.png"
       ],
       "assertions": [
         {
@@ -852,14 +852,14 @@
       "depends": [
         "TC-004"
       ],
-      "execution_time": "2026-12-12T06:36:34Z",
-      "duration_ms": 56,
+      "execution_time": "2026-12-12T07:08:16Z",
+      "duration_ms": 48,
       "result": "BLOCKED",
       "expected": "Kindle 位置映射到正确章节；确认后只写一次；回读一致；失败不重试；本地无变化时不写。",
       "actual": "case not executed",
       "failure_reason": "live progress-write fixture is not configured",
       "evidence": [
-        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-051.png"
+        "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-051.png"
       ],
       "assertions": [],
       "provenance": "test-build",

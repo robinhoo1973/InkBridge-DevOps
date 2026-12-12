@@ -8,16 +8,16 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-12T06:32:41Z",
-  "duration_ms": 8792,
+  "execution_time": "2026-12-12T07:05:08Z",
+  "duration_ms": 9298,
   "result": "PASS",
   "expected": "登录界面可见；二维码有效可解码；不得显示已登录",
   "actual": "QR decoded after login click (widget:login_chip)",
   "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-003-qr.png",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\home\\.config\\weread\\credentials.json",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-003.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-003-qr.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\home\\.config\\weread\\credentials.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-003.png"
   ],
   "assertions": [
     {

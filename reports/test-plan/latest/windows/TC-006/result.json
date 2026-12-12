@@ -8,7 +8,7 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-12T06:32:59Z",
+  "execution_time": "2026-12-12T07:05:27Z",
   "duration_ms": 331,
   "result": "PASS",
   "expected": "Kindle 卷存在且挂载；路径可访问；应用识别并更新 GUI 状态",
@@ -18,7 +18,7 @@
     "E:\\documents\\My Clippings.txt",
     "E:\\documents\\测试书_B012345678.azw3",
     "E:\\documents\\测试书_B012345678.sdr\\测试书_B012345678.azw3f",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-006.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-006.png"
   ],
   "assertions": [
     {

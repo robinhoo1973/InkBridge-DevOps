@@ -8,14 +8,14 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-12T06:32:41Z",
-  "duration_ms": 94,
+  "execution_time": "2026-12-12T07:04:32Z",
+  "duration_ms": 75,
   "result": "BLOCKED",
   "expected": "平台支持时注册项存在且 Exec 指向安装后的可执行文件；portable 安装器无注册项时明确 BLOCKED/N/A",
   "actual": "portable one-liner has no GUI registration",
   "failure_reason": "Windows/macOS one-liner installs a binary, not a Start Menu/.app registration",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063239/TC-002.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-002.png"
   ],
   "assertions": [],
   "provenance": "release",

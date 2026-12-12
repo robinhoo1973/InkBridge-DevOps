@@ -1,48 +1,48 @@
 <!doctype html><html><head><meta charset='utf-8'><title>InkBridge Test Plan</title>
 <style>body{font-family:system-ui,sans-serif;max-width:1400px;margin:2rem auto;padding:0 1rem;line-height:1.45}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:.4rem;vertical-align:top}code{background:#f3f3f3;padding:0 .2rem}img{max-width:100%;border:1px solid #ccc;margin:.5rem 0}.PASS{color:#087f23}.FAIL,.ERROR{color:#b00020}.BLOCKED{color:#8a6d00}.SKIPPED{color:#555}</style></head><body>
 <h1>InkBridge Test Plan Report</h1>
-<p>Platform: <code>Windows</code><br>Run: <code>20261212T063211</code><br>Started: 1797057304.439151<br><strong>Verdict: PASS (with BLOCKED cases)</strong></p>
+<p>Platform: <code>Windows</code><br>Run: <code>20261212T070437</code><br>Started: 1797059256.492906<br><strong>Verdict: PASS (with BLOCKED cases)</strong></p>
 <h2>Test Summary</h2><p>PASS=13 FAIL=0 ERROR=0 BLOCKED=8 SKIPPED=0</p>
 <table><tr><th>Test ID</th><th>Test Name</th><th>Phase</th><th>Level</th><th>Priority</th><th>Result</th><th>Assertions</th><th>Duration ms</th></tr>
-<tr><td>TC-001</td><td>安装脚本执行验证</td><td>1</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>20364</td></tr>
-<tr><td>TC-002</td><td>GUI 应用注册验证</td><td>1</td><td>service</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>333</td></tr>
-<tr><td>TC-003</td><td>未登录状态与二维码显示</td><td>2</td><td>gui</td><td>P0</td><td class='PASS'>PASS</td><td>3/3</td><td>8792</td></tr>
-<tr><td>TC-004</td><td>Cookie/Token 注入与登录成功</td><td>2</td><td>live</td><td>P0</td><td class='PASS'>PASS</td><td>3/3</td><td>4394</td></tr>
-<tr><td>TC-005</td><td>微信登录重置</td><td>2</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>13931</td></tr>
+<tr><td>TC-001</td><td>安装脚本执行验证</td><td>1</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>21579</td></tr>
+<tr><td>TC-002</td><td>GUI 应用注册验证</td><td>1</td><td>service</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>326</td></tr>
+<tr><td>TC-003</td><td>未登录状态与二维码显示</td><td>2</td><td>gui</td><td>P0</td><td class='PASS'>PASS</td><td>3/3</td><td>9298</td></tr>
+<tr><td>TC-004</td><td>Cookie/Token 注入与登录成功</td><td>2</td><td>live</td><td>P0</td><td class='PASS'>PASS</td><td>3/3</td><td>4057</td></tr>
+<tr><td>TC-005</td><td>微信登录重置</td><td>2</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>14156</td></tr>
 <tr><td>TC-006</td><td>模拟 Kindle USB 挂载与检测</td><td>3</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>331</td></tr>
-<tr><td>TC-007</td><td>Kindle USB 分区详情</td><td>3</td><td>gui</td><td>P0</td><td class='PASS'>PASS</td><td>3/3</td><td>2059</td></tr>
-<tr><td>TC-008</td><td>Kindle 云端登录页面跳转</td><td>4</td><td>gui</td><td>P1</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>318</td></tr>
-<tr><td>TC-009</td><td>标题栏双击最大化与恢复</td><td>5</td><td>gui</td><td>P1</td><td class='PASS'>PASS</td><td>3/3</td><td>2767</td></tr>
-<tr><td>TC-010</td><td>窗口控制按钮</td><td>5</td><td>gui</td><td>P1</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>21929</td></tr>
-<tr><td>TC-011</td><td>书籍封面 Hover 阴影</td><td>6</td><td>gui</td><td>P2</td><td class='PASS'>PASS</td><td>3/3</td><td>3484</td></tr>
-<tr><td>TC-012</td><td>书籍详情页面打开与交互</td><td>7</td><td>gui</td><td>P1</td><td class='PASS'>PASS</td><td>3/3</td><td>3278</td></tr>
-<tr><td>TC-013</td><td>详情页面边界位置</td><td>7</td><td>gui</td><td>P1</td><td class='PASS'>PASS</td><td>3/3</td><td>3250</td></tr>
-<tr><td>TC-014</td><td>书籍下载完整生命周期</td><td>8</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>330</td></tr>
-<tr><td>TC-015</td><td>已有笔记与划线的初始同步</td><td>9</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>17876</td></tr>
-<tr><td>TC-016</td><td>新增笔记同步</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>15448</td></tr>
-<tr><td>TC-017</td><td>笔记修改同步</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>10827</td></tr>
-<tr><td>TC-018</td><td>笔记删除同步</td><td>9</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>503</td></tr>
-<tr><td>TC-019</td><td>划线新增、修改与删除同步</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>13895</td></tr>
-<tr><td>TC-020</td><td>同步稳定性与异常恢复</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>28451</td></tr>
-<tr><td>TC-051</td><td>阅读进度写回（不可逆）</td><td>9</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>316</td></tr>
+<tr><td>TC-007</td><td>Kindle USB 分区详情</td><td>3</td><td>gui</td><td>P0</td><td class='PASS'>PASS</td><td>3/3</td><td>2071</td></tr>
+<tr><td>TC-008</td><td>Kindle 云端登录页面跳转</td><td>4</td><td>gui</td><td>P1</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>312</td></tr>
+<tr><td>TC-009</td><td>标题栏双击最大化与恢复</td><td>5</td><td>gui</td><td>P1</td><td class='PASS'>PASS</td><td>3/3</td><td>2788</td></tr>
+<tr><td>TC-010</td><td>窗口控制按钮</td><td>5</td><td>gui</td><td>P1</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>27024</td></tr>
+<tr><td>TC-011</td><td>书籍封面 Hover 阴影</td><td>6</td><td>gui</td><td>P2</td><td class='PASS'>PASS</td><td>3/3</td><td>3715</td></tr>
+<tr><td>TC-012</td><td>书籍详情页面打开与交互</td><td>7</td><td>gui</td><td>P1</td><td class='PASS'>PASS</td><td>3/3</td><td>3294</td></tr>
+<tr><td>TC-013</td><td>详情页面边界位置</td><td>7</td><td>gui</td><td>P1</td><td class='PASS'>PASS</td><td>3/3</td><td>3519</td></tr>
+<tr><td>TC-014</td><td>书籍下载完整生命周期</td><td>8</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>319</td></tr>
+<tr><td>TC-015</td><td>已有笔记与划线的初始同步</td><td>9</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>19480</td></tr>
+<tr><td>TC-016</td><td>新增笔记同步</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>11175</td></tr>
+<tr><td>TC-017</td><td>笔记修改同步</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>13855</td></tr>
+<tr><td>TC-018</td><td>笔记删除同步</td><td>9</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>313</td></tr>
+<tr><td>TC-019</td><td>划线新增、修改与删除同步</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>15972</td></tr>
+<tr><td>TC-020</td><td>同步稳定性与异常恢复</td><td>9</td><td>service</td><td>P0</td><td class='PASS'>PASS</td><td>2/2</td><td>25307</td></tr>
+<tr><td>TC-051</td><td>阅读进度写回（不可逆）</td><td>9</td><td>live</td><td>P0</td><td class='BLOCKED'>BLOCKED</td><td>0/0</td><td>323</td></tr>
 </table><h2>Detailed Test Results</h2>
 <h3>TC-001 — 安装脚本执行验证</h3><table>
 <tr><th>Test ID</th><td>TC-001</td></tr>
 <tr><th>Test Name</th><td>安装脚本执行验证</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:32:31Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:04:58Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>release</td></tr>
 <tr><th>Source Binary</th><td></td></tr>
 <tr><th>Expected Result</th><td>安装器退出 0；必需文件存在且可执行；无未处理异常</td></tr>
-<tr><th>Actual Result</th><td>installed D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\home\localappdata\Programs\InkBridge\inkbridge.exe</td></tr>
+<tr><th>Actual Result</th><td>installed D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\home\localappdata\Programs\InkBridge\inkbridge.exe</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\install.log</code><br><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\install.log</code><br><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present</td></tr></table>
 <h3>TC-002 — GUI 应用注册验证</h3><table>
 <tr><th>Test ID</th><td>TC-002</td></tr>
 <tr><th>Test Name</th><td>GUI 应用注册验证</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:32:32Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:04:59Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>release</td></tr>
 <tr><th>Source Binary</th><td></td></tr>
@@ -55,46 +55,46 @@
 <h3>TC-003 — 未登录状态与二维码显示</h3><table>
 <tr><th>Test ID</th><td>TC-003</td></tr>
 <tr><th>Test Name</th><td>未登录状态与二维码显示</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:32:41Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:08Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>登录界面可见；二维码有效可解码；不得显示已登录</td></tr>
 <tr><th>Actual Result</th><td>QR decoded after login click (widget:login_chip)</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\home\.config\weread\credentials.json</code><br></td></tr>
+<tr><th>Evidence</th><td><br><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\home\.config\weread\credentials.json</code><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present<br><span class='PASS'>PASS</span> screenshot: screenshot elements ok</td></tr></table>
 <h3>TC-004 — Cookie/Token 注入与登录成功</h3><table>
 <tr><th>Test ID</th><td>TC-004</td></tr>
 <tr><th>Test Name</th><td>Cookie/Token 注入与登录成功</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:32:45Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:12Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>凭据写入指定位置；登录状态切换；UI 与 Token 数量正确；可调用接口时交叉验证</td></tr>
 <tr><th>Actual Result</th><td>credentials loaded; catalog books=35</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\state\state.json</code><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\home\.config\weread\credentials.json</code><br></td></tr>
+<tr><th>Evidence</th><td><br><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\state\state.json</code><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\home\.config\weread\credentials.json</code><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present<br><span class='PASS'>PASS</span> screenshot: screenshot elements ok</td></tr></table>
 <h3>TC-005 — 微信登录重置</h3><table>
 <tr><th>Test ID</th><td>TC-005</td></tr>
 <tr><th>Test Name</th><td>微信登录重置</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:32:59Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:26Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>重置清除登录态；二维码重现；再次注入可登录</td></tr>
 <tr><th>Actual Result</th><td>logout confirmation not exposed</td></tr>
 <tr><th>Failure Reason</th><td>snapshot has no stable confirm_yes</td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\e2e-snapshot-5676ccf546ca.json</code><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\e2e-snapshot-924db6148278.json</code><br></td></tr>
 <tr><th>Suggested Fix</th><td>Expose the confirmation dialog button.</td></tr>
 <tr><th>Assertions</th><td>none</td></tr></table>
 <h3>TC-006 — 模拟 Kindle USB 挂载与检测</h3><table>
 <tr><th>Test ID</th><td>TC-006</td></tr>
 <tr><th>Test Name</th><td>模拟 Kindle USB 挂载与检测</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:32:59Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:27Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>release</td></tr>
 <tr><th>Source Binary</th><td></td></tr>
@@ -107,20 +107,20 @@
 <h3>TC-007 — Kindle USB 分区详情</h3><table>
 <tr><th>Test ID</th><td>TC-007</td></tr>
 <tr><th>Test Name</th><td>Kindle USB 分区详情</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:01Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:29Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>详情打开；路径/容量/可用空间与系统一致；无异常</td></tr>
 <tr><th>Actual Result</th><td>Kindle panel opened for E:\</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\e2e-snapshot-0ac2bfac76d6.json</code><br><br><code>E:\</code><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\e2e-snapshot-2ad7076fbdef.json</code><br><br><code>E:\</code><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present<br><span class='PASS'>PASS</span> screenshot: screenshot elements ok</td></tr></table>
 <h3>TC-008 — Kindle 云端登录页面跳转</h3><table>
 <tr><th>Test ID</th><td>TC-008</td></tr>
 <tr><th>Test Name</th><td>Kindle 云端登录页面跳转</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:02Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:29Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
@@ -133,72 +133,72 @@
 <h3>TC-009 — 标题栏双击最大化与恢复</h3><table>
 <tr><th>Test ID</th><td>TC-009</td></tr>
 <tr><th>Test Name</th><td>标题栏双击最大化与恢复</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:04Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:32Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>第一次双击最大化；第二次恢复；尺寸误差在允许范围</td></tr>
 <tr><th>Actual Result</th><td>maximize/restore toggled snapshot.maximized via window_maximize</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\e2e-snapshot-8b1cb9fff6e5.json</code><br><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\e2e-snapshot-72291d3b7d64.json</code><br><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present<br><span class='PASS'>PASS</span> screenshot: screenshot elements ok</td></tr></table>
 <h3>TC-010 — 窗口控制按钮</h3><table>
 <tr><th>Test ID</th><td>TC-010</td></tr>
 <tr><th>Test Name</th><td>窗口控制按钮</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:26Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:05:59Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>最小化/最大化/恢复/关闭均正确；关闭后可重启</td></tr>
 <tr><th>Actual Result</th><td>hosted Windows did not apply window controls</td></tr>
 <tr><th>Failure Reason</th><td>minimized=True visible=True maxed=True restored=True closed=False</td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\e2e-snapshot-d954068b6fca.json</code><br><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\e2e-snapshot-d6f7463d2f50.json</code><br><br></td></tr>
 <tr><th>Suggested Fix</th><td>Verify the Win32 window controls.</td></tr>
 <tr><th>Assertions</th><td>none</td></tr></table>
 <h3>TC-011 — 书籍封面 Hover 阴影</h3><table>
 <tr><th>Test ID</th><td>TC-011</td></tr>
 <tr><th>Test Name</th><td>书籍封面 Hover 阴影</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:30Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:02Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>Hover 阴影出现/消失；任意时刻最多一个 Hover</td></tr>
 <tr><th>Actual Result</th><td>hover changed: first_card hovered=true then false via snapshot</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\e2e-snapshot-7a22ad69cb53.json</code><br><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\e2e-snapshot-b314b83e95aa.json</code><br><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present<br><span class='PASS'>PASS</span> screenshot: screenshot elements ok</td></tr></table>
 <h3>TC-012 — 书籍详情页面打开与交互</h3><table>
 <tr><th>Test ID</th><td>TC-012</td></tr>
 <tr><th>Test Name</th><td>书籍详情页面打开与交互</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:33Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:06Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>详情打开；书籍 ID 一致；Tab 正常；异常不崩溃</td></tr>
 <tr><th>Actual Result</th><td>detail opened; tab=overview fingerprint=5bd8e23192d88ae1 (clicked card identity)</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\e2e-snapshot-17237f75c5ab.json</code><br><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\e2e-snapshot-678d4194924d.json</code><br><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present<br><span class='PASS'>PASS</span> screenshot: screenshot elements ok</td></tr></table>
 <h3>TC-013 — 详情页面边界位置</h3><table>
 <tr><th>Test ID</th><td>TC-013</td></tr>
 <tr><th>Test Name</th><td>详情页面边界位置</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:36Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:09Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
 <tr><th>Expected Result</th><td>详情在窗口可见范围；右侧不足时向左展开；按钮可访问</td></tr>
 <tr><th>Actual Result</th><td>edge detail opened; sheet bounds={&#x27;found&#x27;: True, &#x27;visible&#x27;: True, &#x27;x&#x27;: 0, &#x27;y&#x27;: 44, &#x27;width&#x27;: 500, &#x27;height&#x27;: 722}</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\e2e-snapshot-fd9187fb0adb.json</code><br><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\e2e-snapshot-ff2aee018307.json</code><br><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present<br><span class='PASS'>PASS</span> screenshot: screenshot elements ok</td></tr></table>
 <h3>TC-014 — 书籍下载完整生命周期</h3><table>
 <tr><th>Test ID</th><td>TC-014</td></tr>
 <tr><th>Test Name</th><td>书籍下载完整生命周期</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:37Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:10Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
@@ -211,7 +211,7 @@
 <h3>TC-015 — 已有笔记与划线的初始同步</h3><table>
 <tr><th>Test ID</th><td>TC-015</td></tr>
 <tr><th>Test Name</th><td>已有笔记与划线的初始同步</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:33:54Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:29Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>
@@ -224,33 +224,33 @@
 <h3>TC-016 — 新增笔记同步</h3><table>
 <tr><th>Test ID</th><td>TC-016</td></tr>
 <tr><th>Test Name</th><td>新增笔记同步</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:34:10Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:40Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-live.exe</td></tr>
 <tr><th>Expected Result</th><td>新增同步成功；重复同步幂等；不产生重复记录</td></tr>
 <tr><th>Actual Result</th><td>annotations changed then restored; live note cycle counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0}</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\TC-016-live.json</code><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\TC-016-live.json</code><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present</td></tr></table>
 <h3>TC-017 — 笔记修改同步</h3><table>
 <tr><th>Test ID</th><td>TC-017</td></tr>
 <tr><th>Test Name</th><td>笔记修改同步</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:34:21Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:54Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-live.exe</td></tr>
 <tr><th>Expected Result</th><td>同一 note 标识更新；不新增重复；关联关系保持</td></tr>
 <tr><th>Actual Result</th><td>annotations changed then restored; live note cycle counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0}</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\TC-017-live.json</code><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\TC-017-live.json</code><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present</td></tr></table>
 <h3>TC-018 — 笔记删除同步</h3><table>
 <tr><th>Test ID</th><td>TC-018</td></tr>
 <tr><th>Test Name</th><td>笔记删除同步</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:34:21Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:06:54Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>release</td></tr>
 <tr><th>Source Binary</th><td></td></tr>
@@ -263,33 +263,33 @@
 <h3>TC-019 — 划线新增、修改与删除同步</h3><table>
 <tr><th>Test ID</th><td>TC-019</td></tr>
 <tr><th>Test Name</th><td>划线新增、修改与删除同步</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:34:35Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:07:10Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-live.exe</td></tr>
 <tr><th>Expected Result</th><td>内容/章节/位置正确；修改同步；删除传播；无重复</td></tr>
 <tr><th>Actual Result</th><td>annotations changed then restored; live note cycle counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0}</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\TC-019-live.json</code><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\TC-019-live.json</code><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present</td></tr></table>
 <h3>TC-020 — 同步稳定性与异常恢复</h3><table>
 <tr><th>Test ID</th><td>TC-020</td></tr>
 <tr><th>Test Name</th><td>同步稳定性与异常恢复</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:35:04Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:07:36Z</td></tr>
 <tr><th>Result</th><td>PASS</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-live.exe</td></tr>
 <tr><th>Expected Result</th><td>连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复</td></tr>
 <tr><th>Actual Result</th><td>repeated sync made no changes; restored counts={&#x27;post_bookmarks&#x27;: 0, &#x27;post_reviews&#x27;: 0, &#x27;pre_bookmarks&#x27;: 0, &#x27;pre_reviews&#x27;: 0}</td></tr>
 <tr><th>Failure Reason</th><td></td></tr>
-<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T063211\TC-020-live.json</code><br></td></tr>
+<tr><th>Evidence</th><td><br><code>D:\a\InkBridge-DevOps\InkBridge-DevOps\plan\20261212T070437\TC-020-live.json</code><br></td></tr>
 <tr><th>Suggested Fix</th><td></td></tr>
 <tr><th>Assertions</th><td><span class='PASS'>PASS</span> actual-output: output elements ok<br><span class='PASS'>PASS</span> evidence-file: evidence file present</td></tr></table>
 <h3>TC-051 — 阅读进度写回（不可逆）</h3><table>
 <tr><th>Test ID</th><td>TC-051</td></tr>
 <tr><th>Test Name</th><td>阅读进度写回（不可逆）</td></tr>
-<tr><th>Execution Time</th><td>2026-12-12T06:35:04Z</td></tr>
+<tr><th>Execution Time</th><td>2026-12-12T07:07:36Z</td></tr>
 <tr><th>Result</th><td>BLOCKED</td></tr>
 <tr><th>Provenance</th><td>test-build</td></tr>
 <tr><th>Source Binary</th><td>D:\a\_temp\e2e-win\inkbridge-e2e-gui.exe</td></tr>

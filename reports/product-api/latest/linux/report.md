@@ -5,7 +5,7 @@
 - Provenance: `test-build`
 - Product ref: `598a2fd93120e562968dfd5a230ed067db7d7405`
 - Suite: `product-api`
-- Finished: 2026-12-12T06:32:24Z
+- Finished: 2026-12-12T07:05:24Z
 
 ## Phases
 
@@ -24,7 +24,7 @@
 | notes-mutation | PASS | PASS | service | mutation observed |
 | notes-pull | PASS | PASS | service | annotations=2 cached=2 |
 | notes-tombstone | PASS | PASS | service | tombstone held |
-| smoke | PASS | PASS | service | service harness ready at /tmp/inkbridge-e2e-3953498750 |
+| smoke | PASS | PASS | service | service harness ready at /tmp/inkbridge-e2e-3337473311 |
 | upload | SKIPPED | SKIP | service | N/A: upload and QR-login completion have no injectable base URL in the current production seam; use a live account |
 | gui-snapshot | PASS | PASS | gui | phase=catalog widgets=28 |
 

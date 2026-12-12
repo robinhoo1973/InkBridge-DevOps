@@ -8,15 +8,15 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-12T06:35:04Z",
-  "duration_ms": 28451,
+  "execution_time": "2026-12-12T07:07:36Z",
+  "duration_ms": 25307,
   "result": "PASS",
   "expected": "连续/断网/强杀/重启/大量数据/无变化均保持完整、幂等、可恢复",
   "actual": "repeated sync made no changes; restored counts={'post_bookmarks': 0, 'post_reviews': 0, 'pre_bookmarks': 0, 'pre_reviews': 0}",
   "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-020-live.json",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-020.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-020-live.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-020.png"
   ],
   "assertions": [
     {

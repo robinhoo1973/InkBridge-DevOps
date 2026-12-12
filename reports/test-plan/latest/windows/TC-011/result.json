@@ -8,16 +8,16 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-12T06:33:30Z",
-  "duration_ms": 3484,
+  "execution_time": "2026-12-12T07:06:02Z",
+  "duration_ms": 3715,
   "result": "PASS",
   "expected": "Hover 阴影出现/消失；任意时刻最多一个 Hover",
   "actual": "hover changed: first_card hovered=true then false via snapshot",
   "failure_reason": "",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\e2e-snapshot-7a22ad69cb53.json",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-011-hover.png",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T063211\\TC-011.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\e2e-snapshot-b314b83e95aa.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-011-hover.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-011.png"
   ],
   "assertions": [
     {

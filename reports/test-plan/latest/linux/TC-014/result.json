@@ -9,14 +9,14 @@
     "TC-004",
     "TC-006"
   ],
-  "execution_time": "2026-12-12T06:34:55Z",
-  "duration_ms": 57,
+  "execution_time": "2026-12-12T07:06:54Z",
+  "duration_ms": 51,
   "result": "BLOCKED",
   "expected": "下载/取消/重下/完成/删除状态正确；无残留；不误删云端",
   "actual": "case not executed",
   "failure_reason": "download fixture metadata (title/ASIN/expected state) is not configured",
   "evidence": [
-    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T063423/TC-014.png"
+    "/home/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070626/TC-014.png"
   ],
   "assertions": [],
   "provenance": "test-build",
