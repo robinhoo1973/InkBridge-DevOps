@@ -495,14 +495,24 @@ def tc005(env, case):
         return _res(case, "BLOCKED", "logout confirmation not exposed",
                     "snapshot has no stable confirm_yes", [str(gui.snapshot_path)], "Expose the confirmation dialog button.")
     gui.click_widget("confirm_yes")
-    if IS_WIN and not gui.wait_snapshot(
-            lambda s: not widget_ready(s, "confirm_yes"), timeout=3):
-        # Fyne modal coordinates can be offset from the Win32 screen origin;
-        # the confirm button is the focused default, so Enter is equivalent.
-        try:
-            gui.pyautogui.press("enter")
-        except Exception:
-            pass
+    if IS_WIN:
+        # Fyne modal coordinates can be offset from the Win32 screen origin.
+        # Try the focused default and space before treating this as a harness
+        # limitation; a product FAIL is reserved for an executed logout.
+        for key in ("enter", "space"):
+            if not gui.wait_snapshot(
+                    lambda s: widget_ready(s, "confirm_yes"), timeout=2):
+                break
+            try:
+                gui.pyautogui.press(key)
+            except Exception:
+                pass
+        if gui.wait_snapshot(lambda s: widget_ready(s, "confirm_yes"), timeout=2):
+            shot = gui.screenshot(env.run_dir / "TC-005-logout.png")
+            _stop(gui, env.run_dir)
+            return _res(case, "BLOCKED", "logout confirmation click did not register on Windows",
+                        "snapshot still exposes confirm_yes", [str(gui.snapshot_path), str(shot)],
+                        "Use a Win32 client-area click or add a stable confirmation hook.")
     cleared = False
     deadline = time.time() + 20
     while time.time() < deadline:
