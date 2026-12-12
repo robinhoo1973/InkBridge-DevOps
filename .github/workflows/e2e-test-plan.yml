@@ -19,6 +19,12 @@ on:
 permissions:
   contents: read
 
+# The plan lanes mutate one shared WeRead account.  Never let two plan runs
+# overlap; the per-lane book partition inside the run handles matrix lanes.
+concurrency:
+  group: e2e-test-plan
+  cancel-in-progress: false
+
 jobs:
   build-windows-e2e:
     runs-on: ubuntu-latest
@@ -54,6 +60,7 @@ jobs:
           name: e2e-windows-e2e
           path: e2e-win/
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
 
   build-macos-e2e:
@@ -96,10 +103,15 @@ jobs:
           name: e2e-macos-e2e
           path: e2e-mac/
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
 
   plan:
     needs: [build-windows-e2e, build-macos-e2e]
+    # A failed cross-build must not suppress the plan reports for the other
+    # OS lanes.  Run every lane; a missing e2e binary turns its GUI/live cases
+    # into BLOCKED while the HTML report is still rendered and uploaded.
+    if: always()
     strategy:
       fail-fast: false
       matrix:
@@ -111,32 +123,41 @@ jobs:
           - os: macos-latest
             name: macos
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    # Live restore checks may poll for propagation; keep enough headroom that
+    # the always-run report steps are not cancelled by the job timeout.
+    timeout-minutes: 30
+    env:
+      INKBRIDGE_LIVE_LANE: ${{ matrix.name }}
+      INKBRIDGE_E2E_PROVENANCE: test-build
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Download Windows e2e binaries
-        if: matrix.name == 'windows'
+        if: matrix.name == 'windows' && needs.build-windows-e2e.result == 'success'
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: e2e-windows-e2e
           path: ${{ runner.temp }}/e2e-win
       - name: Configure Windows e2e binaries
-        if: matrix.name == 'windows'
+        if: matrix.name == 'windows' && needs.build-windows-e2e.result == 'success'
+        continue-on-error: true
         shell: pwsh
         run: |
           "INKBRIDGE_E2E_GUI_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-gui.exe" >> $env:GITHUB_ENV
           "INKBRIDGE_E2E_LIVE_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-live.exe" >> $env:GITHUB_ENV
       - name: Download macOS e2e binaries
-        if: matrix.name == 'macos'
+        if: matrix.name == 'macos' && needs.build-macos-e2e.result == 'success'
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: e2e-macos-e2e
           path: ${{ runner.temp }}/e2e-mac
       - name: Configure macOS e2e binaries
-        if: matrix.name == 'macos'
+        if: matrix.name == 'macos' && needs.build-macos-e2e.result == 'success'
+        continue-on-error: true
         shell: bash
         run: |
           chmod +x "$RUNNER_TEMP/e2e-mac/inkbridge-e2e-gui" "$RUNNER_TEMP/e2e-mac/inkbridge-e2e-live"
@@ -255,11 +276,16 @@ jobs:
       - name: Run full-flow report tests
         run: python -m unittest discover -s scripts/e2e -p "test_*.py"
       - name: Run test plan
+        # Even a failed setup step must still produce the plan HTML; missing
+        # fixtures/binaries turn the affected cases into BLOCKED.
+        if: always()
         shell: bash
         env:
           WEREAD_CREDENTIALS_B64: ${{ secrets.WEREAD_CREDENTIALS_B64 }}
           WEREAD_TEST_BOOK_ID: ${{ vars.WEREAD_TEST_BOOK_ID }}
         run: |
+          # Never let a previous local run's verdict mask a renderer failure.
+          rm -rf plan
           args=(--all --render --report-dir plan)
           if [ -n "${{ inputs.cases }}" ]; then
             args=(--render --report-dir plan)
@@ -329,6 +355,7 @@ jobs:
           name: e2e-test-plan-${{ matrix.name }}
           path: plan/
           if-no-files-found: warn
+          overwrite: true
           retention-days: 30
 
   product-api:
@@ -387,4 +414,5 @@ jobs:
           name: e2e-product-api-${{ matrix.name }}
           path: product-api/
           if-no-files-found: warn
+          overwrite: true
           retention-days: 14

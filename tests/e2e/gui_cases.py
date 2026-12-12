@@ -21,10 +21,10 @@ IS_MAC = platform.system() == "Darwin"
 IS_LINUX = platform.system() == "Linux"
 
 
-def _res(case, status, actual, reason="", evidence=None, fix=""):
+def _res(case, status, actual, reason="", evidence=None, fix="", source_binary=""):
     from runner import Result
     evidence = list(evidence or [])
-    e2e_bin = os.environ.get("INKBRIDGE_E2E_GUI_BIN", "")
+    e2e_bin = source_binary or os.environ.get("INKBRIDGE_E2E_GUI_BIN", "")
     provenance = "test-build" if e2e_bin else "release"
     # Provenance is structured. Do not mutate actual output with a text prefix:
     # assertions must judge only what the product emitted, and evidence must
@@ -33,8 +33,9 @@ def _res(case, status, actual, reason="", evidence=None, fix=""):
                   provenance=provenance, source_binary=e2e_bin)
 
 
-def _blocked(case, reason, fix):
-    return _res(case, "BLOCKED", "case not executed", reason, [], fix)
+def _blocked(case, reason, fix, source_binary=""):
+    return _res(case, "BLOCKED", "case not executed", reason, [], fix,
+                source_binary=source_binary)
 
 
 def _gui(env):
@@ -123,8 +124,20 @@ def _ensure_credentials(env):
     return cred
 
 
+_LIVE_BOOKS_USED = set()
+_LIVE_LANE_INDEX = {"linux": 0, "windows": 1, "macos": 2}
+
+
 def _live_book_pool(kind):
-    """Pick a random authorized no-note book for destructive live tests."""
+    """Pick a clean, unused book for destructive live tests.
+
+    The plan matrix runs the three OS lanes concurrently against one WeRead
+    account.  Choosing from the whole pool at random lets two lanes mutate the
+    same book (observed: Windows TC-019 and Linux TC-017 both used 23364890),
+    which surfaces as a bogus "was not restored" failure.  Give each lane a
+    disjoint slice of the pool and never reuse a book until that slice is
+    exhausted.
+    """
     raw = os.environ.get("WEREAD_TEST_BOOK_POOL", "").strip()
     ids = [x.strip() for x in raw.split(",") if x.strip()]
     if not ids:
@@ -136,12 +149,35 @@ def _live_book_pool(kind):
             ids = []
     if not ids:
         return ""
+    lane = os.environ.get("INKBRIDGE_LIVE_LANE", "").strip().lower()
+    if not lane:
+        lane = {"linux": "linux", "windows": "windows", "darwin": "macos"}.get(
+            platform.system().lower(), platform.system().lower())
+    lane_index = _LIVE_LANE_INDEX.get(lane)
+    if lane_index is None:
+        return ""
+    lane_ids = ids[lane_index::3]
+    if not lane_ids:
+        return ""
+    available = [book for book in lane_ids if book not in _LIVE_BOOKS_USED]
+    if not available:
+        _LIVE_BOOKS_USED.difference_update(lane_ids)
+        available = list(lane_ids)
     import random
-    return random.SystemRandom().choice(ids)
+    book = random.SystemRandom().choice(available)
+    _LIVE_BOOKS_USED.add(book)
+    return book
 
 
 def _live_note_cycle(env, case, repeated=False):
-    """Run the live note cycle on a random no-note book and verify restoration."""
+    """Run the live note cycle on a clean no-note book and verify restoration.
+
+    The product's cycle deletes its test note and reads the counts back
+    immediately.  WeRead can expose a deleted review a few seconds later, so
+    the same book must start at 0/0, the harness must wait for propagation,
+    and stale INKBRIDGE_E2E_* notes must be cleaned instead of being counted
+    as "restored" (pre==post) or as a product failure caused by another lane.
+    """
     binary = os.environ.get("INKBRIDGE_E2E_LIVE_BIN", "")
     if not binary or not Path(binary).exists():
         return _blocked(case, "INKBRIDGE_E2E_LIVE_BIN is not set",
@@ -149,42 +185,153 @@ def _live_note_cycle(env, case, repeated=False):
     cred = _ensure_credentials(env)
     if not cred:
         return _res(case, "FAIL", "credential secret could not be materialized",
-                    "invalid WEREAD_CREDENTIALS_B64", [str(env.diagnostics)])
+                    "invalid WEREAD_CREDENTIALS_B64", [str(env.diagnostics)],
+                    source_binary=binary)
     book = _live_book_pool("note_mutation")
     if not book:
-        return _blocked(case, "no no-note book in the live pool",
-                        "Populate tests/e2e/live-books.json note_mutation.")
-    content = "INKBRIDGE_E2E_%s_%s" % (case["id"], int(time.time()))
+        return _blocked(case, "no no-note book in the live pool for this lane",
+                        "Provide at least 3 books in tests/e2e/live-books.json "
+                        "note_mutation so each OS lane gets a disjoint slice.",
+                        source_binary=binary)
     child_env = os.environ.copy()
     child_env["WEREAD_CONFIG_DIR"] = str(cred.parent)
-    docs = []
-    for i in range(2 if repeated else 1):
-        proc = subprocess.run(
-            [binary, "-op", "cycle", "-book", book, "-content", "%s_%d" % (content, i)],
-            env=child_env, text=True, capture_output=True, timeout=180)
+    path = Path(env.run_dir) / ("%s-live.json" % case["id"])
+    stats_error = [""]
+
+    def run_live(op, *extra):
+        argv = [binary, "-op", op, "-book", book] + list(extra)
+        try:
+            proc = subprocess.run(argv, env=child_env, text=True,
+                                  encoding="utf-8", errors="replace",
+                                  capture_output=True, timeout=180)
+        except subprocess.TimeoutExpired as exc:
+            return 124, {"error": "timeout after 180s",
+                         "raw": str(exc.stderr or exc.stdout or "")[-800:]}
         lines = [line for line in proc.stdout.splitlines() if line.strip()]
         try:
             doc = json.loads(lines[-1]) if lines else {}
         except ValueError:
-            doc = {"raw": proc.stdout[-800:]}
-        if proc.returncode != 0 or doc.get("pre_bookmarks") != doc.get("post_bookmarks") or doc.get("pre_reviews") != doc.get("post_reviews"):
-            return _res(case, "FAIL", "live note cycle failed or did not restore state",
-                        json.dumps(doc, ensure_ascii=False)[:1200],
-                        [str(env.diagnostics)], "Inspect inkbridge-e2e-live stderr.")
+            doc = {"raw": proc.stdout[-800:], "stderr": proc.stderr[-800:]}
+        return proc.returncode, doc
+
+    def counts():
+        rc, doc = run_live("stats")
+        if (rc != 0 or not isinstance(doc, dict)
+                or "bookmarks" not in doc or "reviews" not in doc):
+            stats_error[0] = json.dumps(doc, ensure_ascii=False)[:600]
+            return None
+        try:
+            return int(doc["bookmarks"]), int(doc["reviews"])
+        except (TypeError, ValueError):
+            stats_error[0] = json.dumps(doc, ensure_ascii=False)[:600]
+            return None
+
+    def wait_clean(timeout=45):
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            if counts() == (0, 0):
+                return True
+            time.sleep(1)
+        return False
+
+    def cleanup(timeout=45):
+        rc, doc = run_live("list", "-marker", "INKBRIDGE_E2E")
+        if rc == 0 and isinstance(doc, list):
+            for note in doc:
+                if not isinstance(note, dict):
+                    continue
+                review_id = str(note.get("review_id") or "").strip()
+                bookmark_id = str(note.get("bookmark_id") or "").strip()
+                if not review_id:
+                    continue
+                extra = ["-bookmark", bookmark_id] if bookmark_id else []
+                run_live("delete", "-review", review_id, *extra)
+        return wait_clean(timeout)
+
+    def save(error=""):
+        payload = {"book": book, "runs": docs}
+        if error:
+            payload["error"] = error
+        try:
+            path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+                            encoding="utf-8")
+        except OSError:
+            pass
+
+    docs = []
+    before = counts()
+    if before is None:
+        return _blocked(case, "cannot read live book stats",
+                        stats_error[0] or "inkbridge-e2e-live -op stats failed",
+                        source_binary=binary)
+    if before != (0, 0):
+        cleanup()
+        before = counts()
+    if before != (0, 0):
+        reason = ("book %s is not a clean no-note fixture: bookmarks/reviews=%s; "
+                  "clean leftover INKBRIDGE_E2E_* notes and rerun" % (book, before))
+        save(reason)
+        return _res(case, "BLOCKED", "book %s is not a clean no-note fixture" % book,
+                    reason, [str(path), str(env.diagnostics)],
+                    "Delete the stale INKBRIDGE_E2E_* bookmark/review pair on this book.",
+                    source_binary=binary)
+
+    content = "INKBRIDGE_E2E_%s_%s" % (case["id"], time.time_ns())
+    for i in range(2 if repeated else 1):
+        rc, doc = run_live("cycle", "-content", "%s_%d" % (content, i))
+        if not isinstance(doc, dict):
+            doc = {"raw": json.dumps(doc, ensure_ascii=False)[:800]}
+        mismatched = (doc.get("pre_bookmarks") != doc.get("post_bookmarks")
+                      or doc.get("pre_reviews") != doc.get("post_reviews"))
+        dirty = any(doc.get(key) != 0 for key in
+                    ("pre_bookmarks", "pre_reviews", "post_bookmarks", "post_reviews"))
+        if rc != 0 or mismatched or dirty:
+            error = str(doc.get("error") or "")
+            complete = all(key in doc for key in
+                           ("pre_bookmarks", "pre_reviews",
+                            "post_bookmarks", "post_reviews"))
+            # Only a cycle that reached the delete step can be repaired by
+            # waiting: an add/search failure leaves the book at 0/0 and must
+            # not be reclassified as a successful restore.  A malformed or
+            # partial driver response is an ERROR/BLOCKED, never a PASS.
+            restore_error = "was not restored" in error or (complete and mismatched)
+            if restore_error and wait_clean(60):
+                doc = dict(doc)
+                doc["restored_after_wait"] = True
+                doc.update({"pre_bookmarks": 0, "pre_reviews": 0,
+                            "post_bookmarks": 0, "post_reviews": 0})
+            else:
+                # Cleanup repairs the fixture, but a cycle that needed it did
+                # not restore the cloud state and must stay FAIL.
+                cleaned = cleanup()
+                reason = ("live note cycle %s: %s; cleanup=%s"
+                          % ("did not restore state" if restore_error else "did not run",
+                             json.dumps(doc, ensure_ascii=False)[:1200],
+                             "clean" if cleaned else "still dirty"))
+                docs.append(doc)
+                save(reason)
+                status = "FAIL" if restore_error else "BLOCKED"
+                actual = ("live note cycle failed or did not restore state"
+                          if restore_error else "live note cycle did not run")
+                return _res(case, status, actual, reason,
+                            [str(path), str(env.diagnostics)],
+                            "Clean INKBRIDGE_E2E_* notes from book %s, then rerun." % book,
+                            source_binary=os.environ.get("INKBRIDGE_E2E_LIVE_BIN", ""))
         docs.append(doc)
-    path = Path(env.run_dir) / ("%s-live.json" % case["id"])
-    path.write_text(json.dumps({"book": book, "runs": docs}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    save()
     if repeated:
         stable = all(d.get("pre_bookmarks") == docs[0].get("pre_bookmarks")
                      and d.get("pre_reviews") == docs[0].get("pre_reviews") for d in docs)
         if not stable:
+            save("repeated sync changed state")
             return _res(case, "FAIL", "repeated sync changed state",
                         json.dumps(docs, ensure_ascii=False)[:1200], [str(path)],
-                        "Keep the live note cycle deterministic.")
+                        "Keep the live note cycle deterministic.",
+                        source_binary=binary)
         return _res(case, "PASS", "repeated sync made no changes; restored counts=%s" % docs[0],
-                    "", [str(path)], "")
+                    "", [str(path)], "", source_binary=binary)
     return _res(case, "PASS", "annotations changed then restored; live note cycle counts=%s" % docs[0],
-                "", [str(path)], "")
+                "", [str(path)], "", source_binary=binary)
 
 
 def _empty_kindle(env):
@@ -213,10 +360,10 @@ def _no_window(case, env, gui, actual="main window not created"):
     start_error = gui.start_error
     if start_error:
         return _res(case, "BLOCKED", actual, start_error, [], "Build the test GUI binary or unset INKBRIDGE_E2E_GUI_BIN.")
-    if gui.e2e and not IS_WIN and not platform.system() == "Linux":
+    if gui.e2e and not (IS_LINUX or IS_WIN or IS_MAC):
         return _res(case, "BLOCKED", actual,
-                    "e2e window binding requires X11 xdotool or Win32 PID lookup",
-                    [], "Run the e2e GUI lane on Linux/Windows, or add a Quartz owner-PID adapter.")
+                    "e2e window binding requires X11 xdotool, Win32 PID lookup, or Quartz",
+                    [], "Add a window adapter for this platform.")
     if gui.e2e and IS_WIN and gui.pygetwindow is None:
         return _res(case, "BLOCKED", actual,
                     "pygetwindow unavailable; cannot bind a Win32 window to the launched PID",
@@ -478,7 +625,11 @@ def tc010(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install pygetwindow and run in a desktop session.")
-    win = gui.start(local_only=True)
+    # Keep TC-010's state isolated from the earlier logout/guide cases; a
+    # shared state dir makes the window-control clicks start from stale state.
+    state = env.run_dir / ("state-%s" % case["id"].lower())
+    state.mkdir(parents=True, exist_ok=True)
+    win = gui.start(local_only=True, state_dir=state)
     if not win:
         return _no_window(case, env, gui)
     _dismiss_guide(gui)
@@ -726,7 +877,7 @@ def tc013(env, case):
             _stop(gui, env.run_dir)
             return _res(case, "BLOCKED", "card bounds unavailable", "snapshot has no clickable %s" % target, [str(gui.snapshot_path)], "Wait for the catalog to render, then rerun.")
         def sheet_inside(snap):
-            panel = (snap or {}).get("widgets", {}).get("detail_sheet") or {}
+            panel = ((snap or {}).get("widgets") or {}).get("detail_sheet") or {}
             window = (snap or {}).get("window") or {}
             return bool(
                 widget_ready(snap, "detail_sheet") and
@@ -749,7 +900,7 @@ def tc013(env, case):
         _stop(gui, env.run_dir)
         inside = sheet_inside(snap or {})
         if snap and snap.get("detail_open") and inside:
-            return _res(case, "PASS", "edge detail opened; sheet bounds=%s" % ((snap or {}).get("widgets", {}).get("detail_sheet")), "", [str(gui.snapshot_path), str(shot)], "")
+            return _res(case, "PASS", "edge detail opened; sheet bounds=%s" % (((snap or {}).get("widgets") or {}).get("detail_sheet")), "", [str(gui.snapshot_path), str(shot)], "")
         if not snap or not snap.get("detail_open"):
             return _res(case, "BLOCKED", "detail did not open for either edge card",
                         "snapshot has no detail_open after two card clicks", [str(gui.snapshot_path), str(shot)],

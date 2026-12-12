@@ -115,6 +115,7 @@ jobs:
           path: product
           token: ${{ secrets.PRODUCT_TOKEN || github.token }}
       - uses: ./.github/actions/e2e-state
+        id: state
       - name: Prepare WeRead session
         if: env.ONLINE == 'true'
         env:
@@ -136,6 +137,19 @@ jobs:
           echo "INKBRIDGE_TAG=$tag" >> "$GITHUB_ENV"
       - name: Run full-flow suite
         run: scripts/e2e/run-full-flow.sh "$OS_FAMILY"
+      - name: Redact raw report
+        id: redact
+        if: always()
+        run: scripts/e2e/redact.sh "${{ steps.state.outputs.report_dir || 'report' }}"
+      - name: Upload raw report
+        if: always() && steps.redact.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-linux-raw
+          path: ${{ steps.state.outputs.report_dir || 'report' }}/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 14
 
   cleanup:
     needs: [boot, kindle, test]
@@ -157,12 +171,24 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/e2e-state
         id: state
+      - name: Download raw report
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-linux-raw
+          path: ${{ runner.temp }}/e2e-linux-raw
       - name: Resolve report directory
         if: always()
         shell: bash
         run: |
           dir="${{ steps.state.outputs.report_dir }}"
           if [ -z "$dir" ]; then dir="$PWD/report"; fi
+          raw="$RUNNER_TEMP/e2e-linux-raw"
+          if [ -d "$raw" ] && [ -n "$(ls -A "$raw" 2>/dev/null)" ]; then
+            mkdir -p "$dir"
+            cp -a "$raw"/. "$dir"/
+          fi
           mkdir -p "$dir/logs" "$dir/screenshots"
           echo "REPORT_DIR=$dir" >> "$GITHUB_ENV"
       - name: Render report
@@ -185,6 +211,7 @@ jobs:
           name: e2e-linux-report
           path: ${{ steps.state.outputs.report_dir || 'report' }}/
           if-no-files-found: error
+          overwrite: true
           retention-days: 30
 
   gate:

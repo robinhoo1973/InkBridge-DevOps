@@ -50,6 +50,7 @@ jobs:
           name: e2e-windows-preflight
           path: ${{ runner.temp }}/preflight/
           if-no-files-found: warn
+          overwrite: true
           retention-days: 14
 
   build:
@@ -80,6 +81,7 @@ jobs:
           name: e2e-windows-build
           path: ${{ runner.temp }}/build/
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
 
   kindle:
@@ -101,6 +103,7 @@ jobs:
           name: e2e-windows-kindle
           path: ${{ runner.temp }}/kindle/kindle.vhdx
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
 
   test:
@@ -197,16 +200,18 @@ jobs:
           & "$env:GITHUB_WORKSPACE\scripts\windows\suite.ps1"
           exit $LASTEXITCODE
       - name: Redact logs
+        id: redact
         if: always()
         shell: bash
         run: bash scripts/e2e/redact.sh "C:/ib-e2e/report"
       - name: Upload raw report
-        if: always()
+        if: always() && steps.redact.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: e2e-windows-raw
           path: C:\ib-e2e\report\
           if-no-files-found: warn
+          overwrite: true
           retention-days: 14
       - name: Dismount Kindle VHDX
         if: always() && env.KINDLE_VHDX
@@ -249,6 +254,7 @@ jobs:
           name: e2e-windows-report
           path: report/
           if-no-files-found: error
+          overwrite: true
           retention-days: 30
 
   gate:

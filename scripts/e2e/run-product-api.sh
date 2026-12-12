@@ -46,6 +46,15 @@ render_report() {
     [ -f "$OUT/gui.log" ] && cp "$OUT/gui.log" "$REPORT/logs/gui.log" 2>/dev/null || true
     [ -f "$OUT/snapshot.json" ] && cp "$OUT/snapshot.json" "$REPORT/snapshot.json" 2>/dev/null || true
   fi
+  # The workflow uploads product-api/ (not only product-api/report), so both
+  # the report copies and the top-level logs must be redacted before upload.
+  "$ROOT/scripts/e2e/redact.sh" "$REPORT" || true
+  if [ -n "${OUT:-}" ]; then
+    for log in "$OUT/service.log" "$OUT/gui.log" "$OUT/upload.log"; do
+      [ -f "$log" ] || continue
+      "$ROOT/scripts/e2e/redact.sh" "$log" || true
+    done
+  fi
   if ! "$PYTHON" - "${OUT:-}" "$REPORT" "${gui_status:-}" "${gui_detail:-}" "$rc" <<'PY'
 import datetime
 import json
@@ -141,6 +150,10 @@ cleanup() {
   exit "$rc"
 }
 trap cleanup EXIT
+# A job timeout/cancel sends SIGTERM; convert it into a normal exit so the
+# EXIT trap can still render the HTML report.
+trap 'exit 143' SIGTERM
+trap 'exit 130' SIGINT
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 PRODUCT=${PRODUCT_REPO:-$ROOT/product}
 OUT=${1:-$ROOT/report/product-api}

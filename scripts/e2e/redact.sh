@@ -1,11 +1,30 @@
 #!/usr/bin/env bash
 # Redact credential-like strings from captured logs before artifact upload.
+# Accepts a report directory (redacts its logs/) or one log file.
 set -euo pipefail
-dir=${1:?usage: redact.sh <report-dir>}
-[ -d "$dir/logs" ] || exit 0
-for f in "$dir"/logs/*; do
+target=${1:?usage: redact.sh <report-dir|log-file>}
+python=${PYTHON:-}
+if [ -z "$python" ]; then
+  # `command -v python3` can find the Microsoft Store execution alias on
+  # Windows; probe that the interpreter actually runs before using it.
+  for candidate in python3 python; do
+    if command -v "$candidate" >/dev/null 2>&1 \
+        && "$candidate" -c 'import sys' >/dev/null 2>&1; then
+      python=$candidate
+      break
+    fi
+  done
+fi
+[ -n "$python" ] || { echo "python3/python not found" >&2; exit 1; }
+if [ -d "$target" ]; then
+  [ -d "$target/logs" ] || exit 0
+  files=("$target"/logs/*)
+else
+  files=("$target")
+fi
+for f in "${files[@]}"; do
   [ -f "$f" ] || continue
-  python3 - "$f" <<'PY'
+  "$python" - "$f" <<'PY'
 import re, sys
 path = sys.argv[1]
 try:

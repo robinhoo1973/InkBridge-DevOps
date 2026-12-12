@@ -19,6 +19,7 @@ import json
 import os
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -38,6 +39,11 @@ STATUS_FAIL = "FAIL"
 STATUS_ERROR = "ERROR"
 STATUS_BLOCKED = "BLOCKED"
 STATUS_SKIP = "SKIPPED"
+
+
+def _terminate(signum, _frame):
+    """Turn SIGTERM/SIGINT into SystemExit so the finally block can render."""
+    raise SystemExit(128 + signum)
 
 
 def now():
@@ -300,7 +306,10 @@ def select_cases(all_cases, args):
                 raise SystemExit("unknown case: %s" % cid)
             picked.append(cid)
         for phase in args.phase or []:
-            picked += [c["id"] for c in all_cases if str(c["phase"]) == str(phase)]
+            matches = [c["id"] for c in all_cases if str(c["phase"]) == str(phase)]
+            if not matches:
+                raise SystemExit("unknown phase: %s" % phase)
+            picked += matches
     # Dependency closure, preserving plan order.
     wanted = set()
     def add(cid):
@@ -355,6 +364,10 @@ def main():
     ap.add_argument("--keep", action="store_true", help="keep temporary home and evidence")
     ap.add_argument("--render", action="store_true", help="render the self-contained HTML report")
     args = ap.parse_args()
+    # GitHub cancels a timed-out/cancelled job with SIGTERM; a normal exit
+    # still runs the report-rendering finally block.
+    signal.signal(signal.SIGTERM, _terminate)
+    signal.signal(signal.SIGINT, _terminate)
 
     if args.list:
         try:
@@ -377,6 +390,7 @@ def main():
         return abort_report(args, "invalid plan.json: %s" % exc)
 
     run_id = datetime.datetime.now().strftime("%Y%m%dT%H%M%S")
+    started = now()
     # Resolve against the invocation CWD: Env.run forces children to ROOT, so
     # a relative report dir would otherwise split evidence from its directory.
     run_dir = (Path(args.report_dir) / run_id).resolve()
@@ -425,7 +439,7 @@ def main():
         payload = {
             "run_id": run_id,
             "platform": env.platform if env is not None else platform.system(),
-            "started": now(),
+            "started": started,
             "results": results,
         }
         (run_dir / "results.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -440,7 +454,7 @@ def main():
         if env is not None and not args.keep:
             shutil.rmtree(env.home, ignore_errors=True)
         print("report_dir=%s" % run_dir)
-    if render_failed or any(r["result"] in (STATUS_FAIL, STATUS_ERROR) for r in results):
+    if render_failed or not results or any(r["result"] in (STATUS_FAIL, STATUS_ERROR) for r in results):
         return 1
     return 0
 

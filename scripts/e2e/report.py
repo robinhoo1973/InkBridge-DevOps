@@ -328,6 +328,15 @@ def main():
         cases.append(case_record(
             {"name": "security-leak"}, ERROR,
             "credential-like value detected before redaction in %s" % leak, [], ""))
+    if not cases:
+        # A missing raw artifact (test job skipped) must still ship a usable,
+        # self-explanatory HTML report instead of an empty shell that
+        # validate_report.py rejects.
+        cases.append(case_record(
+            {"name": "report"}, ERROR,
+            "no raw suite evidence: the test job produced no cases (suite=%r, %s)"
+            % (suite, manifest_error or "no test cases were recorded"), [], ""))
+    suite = suite or "unavailable"
     failed_phases = [p for p in phases if p["status"] in FAIL_STATUSES]
     verdict, reason, counts = aggregate(failed_phases, cases)
     failed_cases = [c for c in cases if c["verdict"] not in (PASS, SKIPPED)]

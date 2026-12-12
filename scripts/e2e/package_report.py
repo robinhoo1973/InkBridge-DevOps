@@ -130,6 +130,10 @@ def main():
         f.write("\n".join(lines) + "\n")
 
     print("packaged %s: %s, %d case(s)" % (d, verdict, len(rows)))
+    if broken:
+        print("ERROR: screenshots missing while packaging: %s" % ", ".join(broken),
+              file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

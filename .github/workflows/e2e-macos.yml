@@ -51,6 +51,7 @@ jobs:
           name: e2e-macos-preflight
           path: ${{ runner.temp }}/preflight/
           if-no-files-found: warn
+          overwrite: true
           retention-days: 14
 
   build:
@@ -79,6 +80,7 @@ jobs:
           name: e2e-macos-build
           path: ${{ runner.temp }}/build/
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
 
   kindle:
@@ -96,6 +98,7 @@ jobs:
           name: e2e-macos-kindle
           path: ${{ runner.temp }}/kindle/kindle.dmg
           if-no-files-found: error
+          overwrite: true
           retention-days: 14
 
   test:
@@ -168,15 +171,17 @@ jobs:
           REPORT_DIR=/tmp/ib-e2e/report \
           bash /tmp/ib-e2e/suite.sh
       - name: Redact logs
+        id: redact
         if: always()
         run: bash scripts/e2e/redact.sh /tmp/ib-e2e/report
       - name: Upload raw report
-        if: always()
+        if: always() && steps.redact.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: e2e-macos-raw
           path: /tmp/ib-e2e/report/
           if-no-files-found: warn
+          overwrite: true
           retention-days: 14
       - name: Detach Kindle volume
         if: always()
@@ -230,6 +235,7 @@ jobs:
           name: e2e-macos-report
           path: report/
           if-no-files-found: error
+          overwrite: true
           retention-days: 30
 
   gate:

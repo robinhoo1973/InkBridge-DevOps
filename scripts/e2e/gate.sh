@@ -28,9 +28,9 @@ echo "$arg verdict: $verdict"
 
 python=${PYTHON:-}
 if [ -z "$python" ]; then
-  if command -v python3 >/dev/null 2>&1; then
+  if command -v python3 >/dev/null 2>&1 && python3 -c 'import sys' >/dev/null 2>&1; then
     python=python3
-  elif command -v python >/dev/null 2>&1; then
+  elif command -v python >/dev/null 2>&1 && python -c 'import sys' >/dev/null 2>&1; then
     python=python
   else
     echo "python3/python not found" >&2

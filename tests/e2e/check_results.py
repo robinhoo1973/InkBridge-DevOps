@@ -20,6 +20,8 @@ def check(doc: dict) -> list[str]:
     results = doc.get("results")
     if not isinstance(results, list):
         return ["results is not a list"]
+    if not results:
+        return ["results is empty; no cases were executed"]
     for item in results:
         cid = item.get("test_id", "?")
         status = item.get("result")

@@ -42,15 +42,32 @@ def main():
     data = json.loads((d / "results.json").read_text(encoding="utf-8"))
     results = data["results"]
     counts = {s: sum(1 for r in results if r["result"] == s) for s in ("PASS", "FAIL", "ERROR", "BLOCKED", "SKIPPED")}
-    verdict = "PASS" if counts["FAIL"] == 0 and counts["ERROR"] == 0 else "FAIL"
-    if counts["BLOCKED"] and verdict == "PASS":
+    if not results:
+        verdict = "ERROR"
+    elif counts["ERROR"]:
+        verdict = "ERROR"
+    elif counts["FAIL"]:
+        verdict = "FAIL"
+    elif counts["BLOCKED"] and counts["PASS"]:
         verdict = "PASS (with BLOCKED cases)"
+    elif counts["BLOCKED"]:
+        verdict = "BLOCKED"
+    elif not counts["PASS"]:
+        verdict = "ERROR"
+    else:
+        verdict = "PASS"
 
     provenance_counts = {}
     for r in results:
         key = r.get("provenance") or "unknown"
         provenance_counts[key] = provenance_counts.get(key, 0) + 1
     evidence_class = "release" if set(provenance_counts) == {"release"} else "test-build"
+    if os.environ.get("INKBRIDGE_E2E_PROVENANCE") == "test-build":
+        # The plan lane is source-built even when a cross-build failed and the
+        # blocked cases have no per-case source binary.
+        evidence_class = "test-build"
+    data["verdict"] = verdict
+    data["counts"] = counts
     data["evidence_class"] = evidence_class
     data["provenance_counts"] = provenance_counts
     (d / "results.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -146,7 +163,7 @@ def main():
         "InkBridge Test Plan Report\nPlatform: %s\nEvidence class: %s\nVerdict: %s\nOpen index.html in a browser.\n"
         % (data.get("platform"), evidence_class, verdict), encoding="utf-8")
     print(str(d))
-    return 0 if counts["FAIL"] == 0 and counts["ERROR"] == 0 else 1
+    return 0 if results and counts["FAIL"] == 0 and counts["ERROR"] == 0 else 1
 
 
 if __name__ == "__main__":
