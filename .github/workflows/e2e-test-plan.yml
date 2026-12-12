@@ -56,8 +56,50 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  build-macos-e2e:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout product
+        uses: actions/checkout@v4
+        with:
+          repository: robinhoo1973/InkBridge
+          ref: ${{ github.event.inputs.product_ref || github.event.client_payload.product_ref || 'main' }}
+          path: product
+          token: ${{ secrets.PRODUCT_TOKEN || github.token }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.4"
+          cache-dependency-path: product/go/go.sum
+      - name: Build macOS e2e binaries
+        shell: bash
+        run: |
+          mkdir -p e2e-mac
+          cd product/go
+          go mod download github.com/go-gl/glfw/v3.4/glfw
+          GLFW_DIR=$(go list -m -f '{{.Dir}}' github.com/go-gl/glfw/v3.4/glfw)
+          rm -rf "$RUNNER_TEMP/glfw-src"
+          cp -R "$GLFW_DIR" "$RUNNER_TEMP/glfw-src"
+          chmod -R u+w "$RUNNER_TEMP/glfw-src"
+          sed -i '' '/ADD_ATTRIB(NSOpenGLPFAAccelerated);/d' "$RUNNER_TEMP/glfw-src/glfw/src/nsgl_context.m"
+          cp go.mod /tmp/go.mod.orig
+          cp go.sum /tmp/go.sum.orig
+          go mod edit -replace github.com/go-gl/glfw/v3.4/glfw="$RUNNER_TEMP/glfw-src"
+          CGO_ENABLED=1 go build -tags e2e -trimpath -o "$GITHUB_WORKSPACE/e2e-mac/inkbridge-e2e-gui" ./cmd/inkbridge-e2e-gui
+          CGO_ENABLED=0 go build -tags e2e -trimpath -o "$GITHUB_WORKSPACE/e2e-mac/inkbridge-e2e-live" ./cmd/inkbridge-e2e-live
+          mv /tmp/go.mod.orig go.mod
+          mv /tmp/go.sum.orig go.sum
+          ls -lh "$GITHUB_WORKSPACE/e2e-mac"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e2e-macos-e2e
+          path: e2e-mac/
+          if-no-files-found: error
+          retention-days: 14
+
   plan:
-    needs: build-windows-e2e
+    needs: [build-windows-e2e, build-macos-e2e]
     strategy:
       fail-fast: false
       matrix:
@@ -87,6 +129,19 @@ jobs:
         run: |
           "INKBRIDGE_E2E_GUI_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-gui.exe" >> $env:GITHUB_ENV
           "INKBRIDGE_E2E_LIVE_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-live.exe" >> $env:GITHUB_ENV
+      - name: Download macOS e2e binaries
+        if: matrix.name == 'macos'
+        uses: actions/download-artifact@v4
+        with:
+          name: e2e-macos-e2e
+          path: ${{ runner.temp }}/e2e-mac
+      - name: Configure macOS e2e binaries
+        if: matrix.name == 'macos'
+        shell: bash
+        run: |
+          chmod +x "$RUNNER_TEMP/e2e-mac/inkbridge-e2e-gui" "$RUNNER_TEMP/e2e-mac/inkbridge-e2e-live"
+          echo "INKBRIDGE_E2E_GUI_BIN=$RUNNER_TEMP/e2e-mac/inkbridge-e2e-gui" >> "$GITHUB_ENV"
+          echo "INKBRIDGE_E2E_LIVE_BIN=$RUNNER_TEMP/e2e-mac/inkbridge-e2e-live" >> "$GITHUB_ENV"
       - name: Install GUI automation dependencies
         shell: bash
         run: |
@@ -97,6 +152,7 @@ jobs:
           fi
           if [ "${{ matrix.name }}" = "macos" ]; then
             brew install zbar >/dev/null 2>&1 || true
+            python -m pip install --quiet pyobjc-framework-Quartz
           fi
       - name: Prepare Linux virtual display
         if: matrix.name == 'linux'

@@ -421,10 +421,10 @@ def tc009(env, case):
         return _no_window(case, env, gui)
     _dismiss_guide(gui)
     if gui.e2e:
-        if not (IS_LINUX or IS_WIN):
+        if not (IS_LINUX or IS_WIN or IS_MAC):
             _stop(gui, env.run_dir)
-            return _blocked(case, "e2e window controls need X11 or Win32",
-                            "Add a Quartz control adapter, or run the e2e lane on Linux/Windows.")
+            return _blocked(case, "e2e window controls need X11, Win32 or Quartz",
+                            "Add a window control adapter.")
         if not gui.wait_widget_stable("window_maximize", timeout=30):
             shot = gui.screenshot(env.run_dir / "TC-009-window.png")
             _stop(gui, env.run_dir)

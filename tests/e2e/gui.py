@@ -264,6 +264,50 @@ class GUI:
             except Exception:
                 pass
 
+    def _quartz_window(self):
+        if not self.proc:
+            return None
+        try:
+            import Quartz
+        except Exception:
+            return None
+        try:
+            wins = Quartz.CGWindowListCopyWindowInfo(
+                Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID)
+        except Exception:
+            return None
+        best = None
+        for info in wins or []:
+            try:
+                if int(info.get("kCGWindowOwnerPID", -1)) != self.proc.pid:
+                    continue
+                if int(info.get("kCGWindowLayer", 0)) != 0:
+                    continue
+                b = info.get("kCGWindowBounds") or {}
+                w = int(b.get("Width", 0)); h = int(b.get("Height", 0))
+                if w <= 0 or h <= 0:
+                    continue
+                if best is None or w * h > best[0]:
+                    best = (w * h, info, b)
+            except Exception:
+                continue
+        if best is None:
+            return None
+        _, info, b = best
+        win = type("QuartzWindow", (), {})()
+        win.id = info.get("kCGWindowNumber")
+        win.title = "e2e"
+        win.visible = True
+        win.left = int(b.get("X", 0))
+        win.top = int(b.get("Y", 0))
+        win.width = int(b.get("Width", 0))
+        win.height = int(b.get("Height", 0))
+        win.activate = lambda: subprocess.call(
+            ["osascript", "-e",
+             'tell application "System Events" to set frontmost of first process whose unix id is %d to true' % self.proc.pid],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return win
+
     def _window_pid(self, window):
         if not IS_WIN:
             return None
@@ -284,6 +328,8 @@ class GUI:
             return None
         if IS_LINUX:
             return self._x11_window()
+        if IS_MAC:
+            return self._quartz_window()
         if self.pygetwindow is None:
             return None
         try:
@@ -332,6 +378,11 @@ class GUI:
             return None
         # Maximize/restore moves and resizes the X11 client window; the object
         # returned by wait_window keeps the startup geometry.
+        if IS_MAC and self.e2e:
+            w2 = self._quartz_window()
+            if w2 is not None:
+                w = w2
+                self.window = w2
         if IS_LINUX and getattr(w, "id", None):
             try:
                 out = subprocess.check_output(
