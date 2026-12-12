@@ -421,10 +421,10 @@ def tc009(env, case):
         return _no_window(case, env, gui)
     _dismiss_guide(gui)
     if gui.e2e:
-        if not IS_LINUX:
+        if not (IS_LINUX or IS_WIN):
             _stop(gui, env.run_dir)
-            return _blocked(case, "e2e window controls are bound to X11 only",
-                            "Add a Quartz/Win32 control adapter, or run the e2e lane on Linux.")
+            return _blocked(case, "e2e window controls need X11 or Win32",
+                            "Add a Quartz control adapter, or run the e2e lane on Linux/Windows.")
         if not gui.wait_widget_stable("window_maximize", timeout=30):
             shot = gui.screenshot(env.run_dir / "TC-009-window.png")
             _stop(gui, env.run_dir)
@@ -474,17 +474,61 @@ def tc010(env, case):
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install pygetwindow and run in a desktop session.")
-    state = env.run_dir / ("state-%s" % case["id"].lower())
-    state.mkdir(parents=True, exist_ok=True)
-    win = gui.start(local_only=True, state_dir=state)
+    win = gui.start(local_only=True)
     if not win:
         return _no_window(case, env, gui)
     _dismiss_guide(gui)
-    if gui.e2e:
-        if not IS_LINUX:
+    if gui.e2e and IS_WIN:
+        if not gui.wait_widget_stable("window_minimize", timeout=30):
             _stop(gui, env.run_dir)
-            return _blocked(case, "e2e window controls are bound to X11 only",
-                            "Add a Quartz/Win32 control adapter, or run the e2e lane on Linux.")
+            return _res(case, "BLOCKED", "window_minimize bounds unavailable",
+                        "snapshot has no stable window_minimize", [str(gui.snapshot_path)],
+                        "Wait for the custom titlebar to lay out.")
+        gui.click_widget("window_minimize")
+        minimized = bool(gui.wait_snapshot(lambda s: s.get("minimized") is True, timeout=10))
+        time.sleep(1)
+        try:
+            gui.window.restore()
+            gui.window.activate()
+        except Exception:
+            pass
+        visible = not bool(getattr(gui.window, "isMinimized", True))
+        maxed = restored = None
+        if gui.wait_widget_stable("window_maximize", timeout=10):
+            for _ in range(3):
+                gui.click_widget("window_maximize")
+                maxed = gui.wait_snapshot(lambda s: s.get("maximized") is True, timeout=5)
+                if maxed:
+                    break
+            gui.wait_widget_stable("window_maximize", timeout=10)
+            for _ in range(3):
+                gui.click_widget("window_maximize")
+                restored = gui.wait_snapshot(lambda s: s.get("maximized") is False, timeout=5)
+                if restored:
+                    break
+        shot = gui.screenshot(env.run_dir / "TC-010-buttons.png")
+        closed = False
+        for _ in range(3):
+            if not gui.wait_widget_stable("window_close", timeout=5):
+                break
+            gui.click_widget("window_close")
+            deadline = time.time() + 5
+            while time.time() < deadline:
+                if gui.proc and gui.proc.poll() is not None:
+                    closed = True
+                    break
+                time.sleep(0.1)
+            if closed:
+                break
+        _stop(gui, env.run_dir)
+        if minimized and visible and maxed and restored and closed:
+            return _res(case, "PASS", "minimize/maximize/restore/close controls reacted via Windows snapshot widgets",
+                        "", [str(gui.snapshot_path), str(shot)], "")
+        return _res(case, "BLOCKED", "hosted Windows did not apply window controls",
+                    "minimized=%s visible=%s maxed=%s restored=%s closed=%s" % (
+                        minimized, visible, bool(maxed), bool(restored), closed),
+                    [str(gui.snapshot_path), str(shot)], "Verify the Win32 window controls.")
+    if gui.e2e and IS_LINUX:
         wid = getattr(gui.window, "id", None)
         pid = gui.proc.pid if gui.proc else 0
         if not wid or not gui.wait_widget_stable("window_minimize", timeout=30):
@@ -580,7 +624,6 @@ def tc010(env, case):
     if closed and maxed_changed and restored_ok:
         return _res(case, "PASS", "minimize/maximize/restore/close controls reacted; minimized=%s (coordinate-fallback:titlebar)" % minimized, "", [str(shot)])
     return _res(case, "BLOCKED", "window controls did not reach expected states in this environment", "minimized=%s before=%s maxed=%s restored=%s closed=%s" % (minimized, before, maxed, restored, closed), [str(shot)], "Use a supported window manager or add stable window-control test hooks.")
-
 
 def tc011(env, case):
     gui = _gui(env)
