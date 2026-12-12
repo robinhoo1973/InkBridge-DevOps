@@ -24,6 +24,7 @@ class GUIUnavailable(RuntimeError):
 
 def widget_ready(snapshot, name):
     """A widget is clickable only when visible with laid-out bounds."""
+    snapshot = snapshot or {}
     b = (snapshot.get("widgets") or {}).get(name) or {}
     return bool(
         b.get("found")
@@ -429,7 +430,18 @@ class GUI:
 
     def screenshot(self, path):
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-        self.pyautogui.screenshot(str(path))
+        try:
+            self.pyautogui.screenshot(str(path))
+            if Path(path).is_file() and Path(path).stat().st_size > 0:
+                return path
+        except Exception:
+            pass
+        if IS_MAC:
+            subprocess.call(["screencapture", "-x", str(path)],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        elif IS_LINUX:
+            subprocess.call(["import", "-window", "root", str(path)],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return path
 
     def close(self):
