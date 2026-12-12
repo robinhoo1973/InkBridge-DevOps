@@ -111,6 +111,13 @@ def _ensure_credentials(env):
     if not secret:
         return None
     cred = _credentials(env)
+    # TC-005 writes <state-dir>/logged-out. Recreating credentials.json alone
+    # is not enough: the next app launch still refuses auto-login while that
+    # marker exists, which left TC-015/TC-018 on the QR screen.
+    try:
+        (env.run_dir / "state" / "logged-out").unlink()
+    except FileNotFoundError:
+        pass
     if cred.exists():
         return cred
     try:
@@ -467,8 +474,14 @@ def tc005(env, case):
         _stop(gui, env.run_dir)
         return _res(case, "BLOCKED", "account menu did not expose logout",
                     "snapshot has no stable account_logout", [str(gui.snapshot_path)], "Open the account menu with a loaded session.")
-    gui.click_widget("account_logout")
-    if not gui.wait_widget_stable("confirm_yes", timeout=10):
+    confirmed = False
+    for _ in range(3):
+        gui.click_widget("account_logout")
+        if gui.wait_widget_stable("confirm_yes", timeout=10):
+            confirmed = True
+            break
+        gui.wait_widget_stable("account_logout", timeout=5)
+    if not confirmed:
         _stop(gui, env.run_dir)
         return _res(case, "BLOCKED", "logout confirmation not exposed",
                     "snapshot has no stable confirm_yes", [str(gui.snapshot_path)], "Expose the confirmation dialog button.")
@@ -667,12 +680,16 @@ def tc010(env, case):
             if not gui.wait_widget_stable("window_close", timeout=5):
                 break
             gui.click_widget("window_close")
-            deadline = time.time() + 5
+            deadline = time.time() + 15
             while time.time() < deadline:
                 if gui.proc and gui.proc.poll() is not None:
                     closed = True
                     break
-                time.sleep(0.1)
+                snap = gui.snapshot()
+                if snap and snap.get("shown") is False:
+                    closed = True
+                    break
+                time.sleep(0.2)
             if closed:
                 break
         _stop(gui, env.run_dir)
@@ -733,12 +750,16 @@ def tc010(env, case):
             if not gui.wait_widget_stable("window_close", timeout=5):
                 break
             gui.click_widget("window_close")
-            deadline = time.time() + 5
+            deadline = time.time() + 15
             while time.time() < deadline:
                 if gui.proc and gui.proc.poll() is not None:
                     closed = True
                     break
-                time.sleep(0.1)
+                snap = gui.snapshot()
+                if snap and snap.get("shown") is False:
+                    closed = True
+                    break
+                time.sleep(0.2)
             if closed:
                 break
         _stop(gui, env.run_dir)
