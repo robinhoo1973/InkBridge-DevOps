@@ -94,11 +94,20 @@ def _dismiss_guide(gui):
     """Close the first-run coach mark before clicking covered widgets."""
     if not gui.e2e:
         return
-    snap = gui.snapshot()
-    if snap and snap.get("guide_active"):
-        if gui.wait_widget_stable("guide_skip", timeout=5):
+    # The guide appears only after the catalog settles, which can take longer
+    # than the first wait on a hosted runner. Keep checking and retry the skip
+    # click; a guide left open swallows the first notes interaction.
+    deadline = time.time() + 30
+    while time.time() < deadline:
+        snap = gui.snapshot()
+        if snap is None:
+            time.sleep(0.5)
+            continue
+        if not snap.get("guide_active"):
+            return
+        if gui.wait_widget_stable("guide_skip", timeout=3):
             gui.click_widget("guide_skip")
-            gui.wait_snapshot(lambda s: not s.get("guide_active"), timeout=5)
+        time.sleep(0.5)
 
 
 def _ensure_credentials(env):
@@ -486,6 +495,14 @@ def tc005(env, case):
         return _res(case, "BLOCKED", "logout confirmation not exposed",
                     "snapshot has no stable confirm_yes", [str(gui.snapshot_path)], "Expose the confirmation dialog button.")
     gui.click_widget("confirm_yes")
+    if IS_WIN and not gui.wait_snapshot(
+            lambda s: not widget_ready(s, "confirm_yes"), timeout=3):
+        # Fyne modal coordinates can be offset from the Win32 screen origin;
+        # the confirm button is the focused default, so Enter is equivalent.
+        try:
+            gui.pyautogui.press("enter")
+        except Exception:
+            pass
     cleared = False
     deadline = time.time() + 20
     while time.time() < deadline:
