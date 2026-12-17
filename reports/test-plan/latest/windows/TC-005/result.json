@@ -8,18 +8,19 @@
   "depends": [
     "TC-004"
   ],
-  "execution_time": "2026-12-12T07:05:26Z",
-  "duration_ms": 14156,
+  "execution_time": "2026-12-12T08:36:40Z",
+  "duration_ms": 17103,
   "result": "BLOCKED",
   "expected": "重置清除登录态；二维码重现；再次注入可登录",
-  "actual": "logout confirmation not exposed",
-  "failure_reason": "snapshot has no stable confirm_yes",
+  "actual": "logout confirmation click did not register on Windows",
+  "failure_reason": "snapshot still exposes confirm_yes",
   "evidence": [
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\e2e-snapshot-924db6148278.json",
-    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T070437\\TC-005.png"
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T083552\\e2e-snapshot-57a28a79f654.json",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T083552\\TC-005-logout.png",
+    "D:\\a\\InkBridge-DevOps\\InkBridge-DevOps\\plan\\20261212T083552\\TC-005.png"
   ],
   "assertions": [],
   "provenance": "test-build",
   "source_binary": "D:\\a\\_temp\\e2e-win\\inkbridge-e2e-gui.exe",
-  "suggested_fix": "Expose the confirmation dialog button."
+  "suggested_fix": "Use a Win32 client-area click or add a stable confirmation hook."
 }

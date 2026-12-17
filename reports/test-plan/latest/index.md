@@ -1,7 +1,7 @@
 # InkBridge 测试计划报告（含 TC-051）
 
-- 生成时间：2026-12-12T08:10:26Z
-- CI run: [48944788759](https://github.com/robinhoo1973/InkBridge-DevOps/actions/runs/48944788759)
+- 生成时间：2026-12-17T02:39:17Z
+- CI run: [48952870226](https://github.com/robinhoo1973/InkBridge-DevOps/actions/runs/48952870226)
 - Linux live 截图已从公共仓库移除；原始证据在 Actions artifact。
 - 判定由 `tests/e2e/decision.py` 执行；BLOCKED/SKIP 不计 PASS。
 - 本次三个 plan job 均为 success，无 FAIL/ERROR；报告由各 job 正常渲染并上传。

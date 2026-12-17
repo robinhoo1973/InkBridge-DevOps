@@ -8,16 +8,16 @@
   "depends": [
     "TC-001"
   ],
-  "execution_time": "2026-12-12T07:05:44Z",
-  "duration_ms": 3625,
+  "execution_time": "2026-12-12T08:38:04Z",
+  "duration_ms": 6508,
   "result": "PASS",
   "expected": "第一次双击最大化；第二次恢复；尺寸误差在允许范围",
   "actual": "maximize/restore toggled snapshot.maximized via window_maximize",
   "failure_reason": "",
   "evidence": [
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/e2e-snapshot-f484643ebea8.json",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-009-window.png",
-    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T070430/TC-009.png"
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T083629/e2e-snapshot-cdf7c4129920.json",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T083629/TC-009-window.png",
+    "/Users/runner/work/InkBridge-DevOps/InkBridge-DevOps/plan/20261212T083629/TC-009.png"
   ],
   "assertions": [
     {
