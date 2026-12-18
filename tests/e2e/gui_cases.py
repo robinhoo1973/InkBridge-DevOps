@@ -589,15 +589,22 @@ def tc008(env, case):
         return _no_window(case, env, gui)
     how = _click_named(gui, "cloud_chip", 0.812, 0.033)
     time.sleep(0.8)
-    gui.click_rel(0.50, 0.46)  # "打开 Amazon 登录页" in the cloud dialog
-    how += "; coordinate-fallback:cloud-login"
-    deadline = time.time() + 20
+    # The cloud dialog layout differs slightly by OS; try points inside the
+    # wide "打开 Amazon 登录页" button until the browser shim logs a URL.
     args = ""
-    while time.time() < deadline:
-        if log.exists() and "--app=" in log.read_text(errors="replace"):
-            args = log.read_text(errors="replace")
+    for rx, ry in ((0.50, 0.44), (0.50, 0.46), (0.43, 0.436), (0.50, 0.42)):
+        gui.click_rel(rx, ry)
+        deadline = time.time() + 4
+        while time.time() < deadline:
+            if log.exists() and "--app=" in log.read_text(errors="replace"):
+                args = log.read_text(errors="replace")
+                break
+            time.sleep(0.3)
+        if args:
+            how += "; cloud-login@%.3f,%.3f" % (rx, ry)
             break
-        time.sleep(0.5)
+    if not args:
+        how += "; coordinate-fallback:cloud-login"
     shot = gui.screenshot(env.run_dir / "TC-008-cloud-entry.png")
     _stop(gui, env.run_dir)
     if not args:
