@@ -52,6 +52,7 @@ jobs:
           mkdir -p e2e-win
           (cd product/go && CGO_ENABLED=1 GOOS=windows GOARCH=amd64 CC=x86_64-w64-mingw32-gcc go build -tags e2e -trimpath -ldflags "-H=windowsgui" -o "$GITHUB_WORKSPACE/e2e-win/inkbridge-e2e-gui.exe" ./cmd/inkbridge-e2e-gui)
           (cd product/go && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -tags e2e -trimpath -o "$GITHUB_WORKSPACE/e2e-win/inkbridge-e2e-live.exe" ./cmd/inkbridge-e2e-live)
+          (cd tests/e2e/winbrowser && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -o "$GITHUB_WORKSPACE/e2e-win/fake-browser.exe" .)
           curl -fL --retry 3 -o /tmp/mesa.7z "https://github.com/pal1000/mesa-dist-win/releases/download/26.3.1/mesa3d-26.3.1-release-msvc.7z"
           7z e -y -o"$GITHUB_WORKSPACE/e2e-win" /tmp/mesa.7z x64/opengl32.dll x64/libgallium_wgl.dll x64/dxil.dll >/dev/null
           ls -lh e2e-win
@@ -148,6 +149,7 @@ jobs:
         run: |
           "INKBRIDGE_E2E_GUI_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-gui.exe" >> $env:GITHUB_ENV
           "INKBRIDGE_E2E_LIVE_BIN=$env:RUNNER_TEMP\e2e-win\inkbridge-e2e-live.exe" >> $env:GITHUB_ENV
+          "INKBRIDGE_FAKE_BROWSER_BIN=$env:RUNNER_TEMP\e2e-win\fake-browser.exe" >> $env:GITHUB_ENV
       - name: Download macOS e2e binaries
         if: matrix.name == 'macos' && needs.build-macos-e2e.result == 'success'
         continue-on-error: true

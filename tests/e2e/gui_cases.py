@@ -568,17 +568,23 @@ def tc007(env, case):
 
 
 def tc008(env, case):
-    if IS_WIN:
-        return _blocked(case, "fake-browser capture is implemented only on POSIX hosts", "Use a test browser shim on Windows.")
     gui = _gui(env)
     if isinstance(gui, str):
         return _blocked(case, gui, "Install GUI automation and run in a desktop session.")
     log = Path(env.run_dir) / "browser-args.log"
-    shim = Path(env.run_dir) / "fake-browser.sh"
-    shim.write_text("#!/bin/sh\nprintf '%%s\\n' \"$@\" >>'%s'\nexit 0\n" % log, encoding="utf-8")
-    shim.chmod(0o755)
-    os.environ["INKBRIDGE_BROWSER"] = str(shim)
-    win = gui.start(local_only=True, env_extra={"INKBRIDGE_BROWSER": str(shim)})
+    if IS_WIN:
+        shim = Path(os.environ.get("INKBRIDGE_FAKE_BROWSER_BIN", ""))
+        if not shim.is_file():
+            return _blocked(case, "Windows fake-browser binary is not available",
+                            "Build tests/e2e/winbrowser for Windows and set INKBRIDGE_FAKE_BROWSER_BIN.")
+        env_extra = {"INKBRIDGE_BROWSER": str(shim), "E2E_BROWSER_LOG": str(log)}
+    else:
+        shim = Path(env.run_dir) / "fake-browser.sh"
+        shim.write_text("#!/bin/sh\nprintf '%%s\\n' \"$@\" >>'%s'\nexit 0\n" % log, encoding="utf-8")
+        shim.chmod(0o755)
+        env_extra = {"INKBRIDGE_BROWSER": str(shim)}
+    os.environ["INKBRIDGE_BROWSER"] = env_extra["INKBRIDGE_BROWSER"]
+    win = gui.start(local_only=True, env_extra=env_extra)
     if not win:
         return _no_window(case, env, gui)
     how = _click_named(gui, "cloud_chip", 0.812, 0.033)
