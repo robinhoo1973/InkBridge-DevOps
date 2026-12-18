@@ -396,6 +396,23 @@ class GUI:
                 w.height = int(vals.get("HEIGHT", w.height))
             except Exception:
                 pass
+        if IS_WIN and self.e2e:
+            # pygetwindow snapshots geometry when the window is enumerated,
+            # before Fyne finishes centering it; refresh the real rect so
+            # modal/titlebar clicks land on the widget.
+            hwnd = getattr(w, "_hWnd", None)
+            if hwnd:
+                try:
+                    import ctypes
+                    import ctypes.wintypes as wt
+                    rc = wt.RECT()
+                    if ctypes.windll.user32.GetWindowRect(hwnd, ctypes.byref(rc)):
+                        w.left = int(rc.left)
+                        w.top = int(rc.top)
+                        w.width = int(rc.right - rc.left)
+                        w.height = int(rc.bottom - rc.top)
+                except Exception:
+                    pass
         return {"left": int(w.left), "top": int(w.top), "width": int(w.width), "height": int(w.height)}
 
     def click_rel(self, rx, ry, clicks=1):
